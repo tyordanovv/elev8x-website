@@ -90,6 +90,7 @@ function freight() {
   ${circle(700, 120, 50, 'none', `stroke="${C.ink}" stroke-width="5"`)}
   <path d="M700,120 L700,82 M700,120 L728,132" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
   ${circle(700, 120, 6, C.ink)}
+  ${dots('M716,214 C736,250 760,262 790,262')}
 `;
   const blobs = circle(1010, 110, 170, C.amberSoft, 'opacity="0.55"') + circle(150, 90, 90, '#EFE7DA');
   return frame(W, H, body, blobs);
@@ -169,33 +170,35 @@ function autolensio() {
   return frame(W, H, body, blobs);
 }
 
-// Homepage: routine work comes in (email, documents, invoices), we take it over, it leaves done.
+// Home hero, still version: the Elev8x mark made of amber dots, grey work drifting
+// towards it and green finished work leaving on the right. The home page draws the
+// moving version on a canvas (src/lib/hero-particles.ts); this file is the fallback
+// without JavaScript and the default picture for detail pages.
 function hero() {
-  const W = 640, H = 560;
-  const inbox = (x, y, rot, icon) =>
-    `<g transform="rotate(${rot} ${x + 100} ${y + 55})">${card(x, y, 200, 110)}${icon(x, y)}${bars(x + 76, y + 34, [96, 70, 84], 20, C.line, 10)}</g>`;
-  const envelope = (x, y) => rect(x + 22, y + 34, 40, 30, 6, C.blueSoft) + `<path d="M${x + 24},${y + 38} l18,14 l18,-14" fill="none" stroke="${C.blue}" stroke-width="4" stroke-linejoin="round"/>`;
-  const doc = (x, y) => `<path d="M${x + 24},${y + 26} h24 l12,12 v34 h-36 z" fill="${C.amberSoft}"/>` + rect(x + 30, y + 46, 20, 6, 3, C.amber) + rect(x + 30, y + 58, 14, 6, 3, C.amber);
-  const coinIcon = (x, y) => circle(x + 42, y + 54, 20, C.greenSoft) + rect(x + 38, y + 42, 8, 24, 4, C.green);
-  const done = (x, y) => card(x, y, 176, 72) + tick(x + 38, y + 36, 17) + bars(x + 68, y + 24, [84, 60], 20, C.line, 10);
+  const W = 640, H = 560, CX = 320, CY = 280;
+  let seed = 8;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const MH = 400, s = MH / MARK_H, MW = MARK_W * s;
+  const markT = `translate(${(CX - MW / 2).toFixed(2)} ${(CY - MH / 2).toFixed(2)}) scale(${s.toFixed(4)}) translate(-316.15 0)`;
+  const markD = markPath.match(/ d="([^"]+)"/)[1];
+  let drift = '';
+  for (let i = 0; i < 26; i++) {
+    const x = 20 + rnd() * 190, y = 40 + rnd() * 480;
+    drift += circle(x.toFixed(1), y.toFixed(1), (2.2 + rnd() * 2.4).toFixed(1), rnd() < 0.3 ? '#6F86D6' : '#B0A79E', `opacity="${(0.5 + rnd() * 0.4).toFixed(2)}"`);
+  }
+  let done = '';
+  [0, 1, 2].forEach((j) => { done += circle(440 + j * 58, 212 - j * 6, 5 - j * 0.8, C.green, `opacity="${(1 - j * 0.25).toFixed(2)}"`); });
   const body = `
-  ${inbox(34, 92, -7, envelope)}
-  ${inbox(52, 232, 5, doc)}
-  ${inbox(36, 372, -3, coinIcon)}
-  ${dots('M238,150 C276,170 270,230 282,252')}
-  ${dots('M252,290 C262,290 266,290 272,290')}
-  ${dots('M238,420 C276,400 270,346 282,328')}
-  ${circle(330, 290, 78, C.paper, 'filter="url(#lift)"')}
-  ${circle(330, 290, 62, C.amberSoft)}
-  ${mark(330, 290, 96)}
-  ${dots('M408,290 C420,290 424,290 430,290')}
-  ${dots('M392,236 C412,206 418,186 432,180')}
-  ${dots('M392,344 C412,374 418,394 432,400')}
-  ${done(436, 144)}
-  ${done(436, 254)}
-  ${done(436, 364)}`;
-  const blobs = circle(520, 90, 150, C.amberSoft, 'opacity="0.55"') + circle(90, 520, 120, '#EFE7DA');
-  return frame(W, H, body, blobs);
+  <defs>
+    <pattern id="dotsDeep" width="9" height="7.8" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="3.9" r="2.5" fill="#EE8608"/></pattern>
+    <pattern id="dotsLight" width="9" height="7.8" patternUnits="userSpaceOnUse" patternTransform="translate(4.5 0)"><circle cx="4.5" cy="3.9" r="2" fill="#FDC870"/></pattern>
+  </defs>
+  ${drift}
+  <clipPath id="heroMark"><path d="${markD}" transform="${markT} translate(-132.54 -175.09)"/></clipPath>
+  <rect width="${W}" height="${H}" fill="url(#dotsLight)" clip-path="url(#heroMark)"/>
+  <rect width="${W}" height="${H}" fill="url(#dotsDeep)" clip-path="url(#heroMark)"/>
+  ${done}`;
+  return frame(W, H, body, circle(CX, CY, 230, C.amberSoft, 'opacity="0.3"'));
 }
 
 // Digital worker: an AI colleague with a badge, keeping an eye on the processes around it.

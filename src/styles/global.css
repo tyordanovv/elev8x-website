@@ -561,6 +561,46 @@ h3,
 .hero--page {
   padding: 150px 0 72px;
 }
+/* Home hero: the grid lights up in amber around the cursor (set by hero-particles.ts). */
+.hero--home {
+  position: relative;
+  isolation: isolate;
+}
+.hero__spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background-image: linear-gradient(rgba(249, 161, 27, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 161, 27, 0.5) 1px, transparent 1px),
+    radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(249, 161, 27, 0.12), transparent 70%);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+}
+.hero--home.is-lit .hero__spot {
+  opacity: 1;
+}
+/* The highlighter stroke under the headline is drawn in once on load. */
+.hero--home .mark {
+  background-repeat: no-repeat;
+  animation: mark-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+}
+@keyframes mark-in {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--home .mark {
+    animation: none;
+  }
+}
 .hero__grid {
   display: flex;
   flex-wrap: wrap;

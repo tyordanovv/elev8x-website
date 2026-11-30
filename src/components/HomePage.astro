@@ -6,6 +6,7 @@ import PageCard from './PageCard.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import Icon from './Icon.astro';
+import HeroParticles from './HeroParticles.astro';
 
 interface Props {
   page: Page;
@@ -38,7 +39,8 @@ const serviceCards = await Promise.all(
 );
 ---
 
-<section class="hero" id="top">
+<section class="hero hero--home" id="top">
+  <div class="hero__spot" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="hero-pill">{h.pill}</p>
@@ -51,7 +53,7 @@ const serviceCards = await Promise.all(
       <p class="hero__tagline">{h.tagline}</p>
     </div>
     <div class="hero__picture">
-      <img src="/assets/illustrations/hero.svg" alt={h.heroAlt} width="640" height="560" fetchpriority="high" decoding="async" />
+      <HeroParticles label={h.heroAlt} />
     </div>
   </div>
 </section>

@@ -26,5 +26,6 @@
   <path d="M700,120 L700,82 M700,120 L728,132" stroke="#231F20" stroke-width="7" stroke-linecap="round"/>
   <circle cx="700" cy="120" r="6" fill="#231F20" />
   <path d="M716,214 C736,250 760,262 790,262" fill="none" stroke="#9A9288" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 12"/>
+
 </g>
 </svg>
