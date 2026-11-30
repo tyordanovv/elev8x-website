@@ -5,42 +5,28 @@ type: role
 path: /de/loesungen/rechnungspruefung/
 parent: solutions
 order: 3
-title: "Frachtrechnungsprüfung automatisieren | Elev8x"
-description: "Der digitale Rechnungsprüfer gleicht jede Rechnung von Frachtführern und Lieferanten mit Aufträgen, Abliefernachweisen und Vertragspreisen ab, ohne neues TMS."
-nav: "Digitaler Rechnungsprüfer"
+title: "Frachtrechnungsprüfung automatisieren: jede Rechnung geprüft | Elev8x"
+description: "Jede Rechnung von Frachtführern und Lieferanten wird vor der Zahlung mit Aufträgen, Abliefernachweisen und Vertragspreisen abgeglichen. Kein neues TMS nötig."
+nav: "Rechnungsprüfung"
 summary: "Prüft jede Rechnung gegen Aufträge und vereinbarte Preise, bevor sie bezahlt wird."
+miniFlow: ["Rechnung", "Geprüft", "Freigegeben"]
 badge: "Beispiellösung"
 eyebrow: "Lösung"
-h1: "Digitaler Rechnungsprüfer: automatisierte Frachtrechnungsprüfung"
-lead: "Prüft jede Rechnung von Frachtführern und Lieferanten gegen Aufträge, Abliefernachweise und vereinbarte Preise, bevor sie bezahlt wird, auf den Systemen, die Sie bereits haben."
-steps:
-  title: "Was der digitale Rechnungsprüfer macht"
-  items:
-    - "Ordnet Rechnungen den Aufträgen und Abliefernachweisen zu"
-    - "Prüft jede Position gegen vereinbarte Preise und Zuschläge"
-    - "Gibt Übereinstimmungen frei und hält Abweichungen mit Begründung an"
-    - "Fordert fehlende CMR- und Ablieferbelege an"
-owners:
-  code: "Zuordnung, Preisprüfung, Freigaben innerhalb der Limits"
-  ai: "Gescannte Rechnungen und Abliefernachweise lesen"
-  team: "Reklamationen und Verhandlungen mit Lieferanten"
-related: ["transport-companies", "freight-forwarding", "order-intake", "decision-automation"]
+h1: "Jede Rechnung eines Frachtführers geprüft, bevor sie bezahlt wird"
+lead: "Jede Position wird mit Auftrag, Abliefernachweis und Ihren vereinbarten Tarifen abgeglichen. Übereinstimmungen werden freigegeben, Abweichungen mit Grund angehalten und fehlende Belege angefordert."
+diagram: invoice
+benefits:
+  - { title: "Jede Rechnung geprüft", text: "Keine Stichprobe, denn die Prüfung kostet bei jeder Menge gleich viel." }
+  - { title: "Überzahlungen erkannt", text: "Vor der Zahlung, nicht Monate später." }
+  - { title: "Schnelle Klärung", text: "Jede Abweichung kommt mit genauer Position und Grund." }
+  - { title: "Belege angefordert", text: "Fehlende CMR werden beim Frachtführer angefordert." }
+worksWith: ["E-Mail", "Lieferantenportale", "Gescannte Rechnungen", "Ihre Buchhaltung"]
+related: ["order-intake", "transport-companies"]
 faq:
   - q: "Kann er gescannte Rechnungen lesen?"
-    a: "Ja. KI liest gescannte Rechnungen und Abliefernachweise, die Preisprüfung selbst läuft als Code."
+    a: "Ja, gescannte Rechnungen und PDFs sowie Abliefernachweise."
   - q: "Brauchen wir dafür ein neues TMS?"
     a: "Nein. Der Rechnungsprüfer liest Rechnungen dort, wo sie ankommen, und prüft sie gegen die Daten, die Sie bereits haben."
   - q: "Wer gibt Zahlungen frei?"
     a: "Übereinstimmungen innerhalb Ihrer Limits werden automatisch freigegeben. Alles andere wird mit Begründung angehalten und von einem Menschen entschieden."
 ---
-
-## Was sich für Ihr Unternehmen ändert
-
-- **Überhöhte Rechnungen werden vor der Zahlung erkannt**, nicht erst Monate später.
-- **Jede Rechnung wird geprüft**, nicht nur Stichproben, weil die Prüfung bei jedem Volumen gleich viel kostet.
-- **Reklamationen gehen schnell**, weil jede Abweichung mit Position und Begründung angehalten wird.
-- **Fehlende Belege werden automatisch angefordert**, Rechnungen warten nicht mehr auf eine CMR.
-
-## Läuft auf Ihrem bestehenden TMS
-
-Sie müssen weder Ihr Transportmanagementsystem ersetzen noch eine eigene Prüfplattform kaufen. Der Rechnungsprüfer liest Rechnungen aus Ihrem Postfach oder Portal, vergleicht sie mit den Aufträgen und Vertragspreisen, die Sie bereits führen, und stellt das Ergebnis dort bereit, wo Ihre Buchhaltung arbeitet.

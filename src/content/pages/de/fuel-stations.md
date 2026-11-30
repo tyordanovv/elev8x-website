@@ -27,7 +27,7 @@ caseKey: "fuel-station-back-office"
 related: ["station-back-office", "fuel-station-back-office", "digital-worker", "decision-automation"]
 faq:
   - q: "Unsere Lieferscheine sind auf Papier. Funktioniert das?"
-    a: "Ja. KI liest Lieferscheine auf Papier und als PDF, der Abgleich läuft als Code."
+    a: "Ja, Lieferscheine auf Papier und als PDF, damit nichts abgetippt werden muss."
   - q: "Brauchen wir neue Tankstellensoftware?"
     a: "Nein. Wir arbeiten mit den Systemen und Berichten, die Ihre Standorte bereits erzeugen."
   - q: "Wie schnell sehen wir Differenzen?"
@@ -38,9 +38,9 @@ faq:
 
 Das [digitale Tankstellen-Backoffice](/de/loesungen/tankstellen-backoffice/) fasst die Tagesberichte aller Standorte zusammen, verbucht Kraftstofflieferungen und gleicht sie mit den Bestellungen ab, erfasst die Bargeldabholungen, meldet Kassen- und Bestandsdifferenzen am selben Tag und schickt dem Inhaber jeden Morgen eine Übersicht.
 
-## Was sich für Ihr Unternehmen ändert
+## Was Sie bekommen
 
-- **6 Stunden pro Woche zurück** bei einem Betreiber mit mehreren Standorten, gemessen gegen die frühere Routine.
-- **Probleme werden erkannt, solange sie frisch sind.** Differenzen werden am selben Tag markiert, nicht erst zum Monatsende.
-- **Alle Standorte auf einen Blick**, jeden Morgen, ohne Telefonate und Tabellen.
-- **Wachstum ohne mehr Papierkram.** Jeder neue Standort bekommt automatisch dieselben Prüfungen.
+- 6 Stunden pro Woche zurück bei einem Betreiber mit mehreren Standorten, gemessen gegen die frühere Routine.
+- Probleme werden erkannt, solange sie frisch sind. Differenzen werden am selben Tag markiert, nicht erst zum Monatsende.
+- Alle Standorte auf einen Blick, jeden Morgen, ohne Telefonate und Tabellen.
+- Wachstum ohne mehr Papierkram. Jeder neue Standort bekommt automatisch dieselben Prüfungen.

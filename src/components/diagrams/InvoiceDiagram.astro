@@ -1,0 +1,130 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+import { money } from './fmt';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const m = (n: number) => money(n, lang);
+
+const T = {
+  en: {
+    label: 'How each carrier invoice is checked',
+    invoice: 'Carrier invoice',
+    lines: ['Freight', 'Fuel surcharge', 'Waiting time'],
+    total: 'Total',
+    from: 'From your mailbox or portal',
+    table: 'Checked line by line',
+    cols: ['Line', 'Order', 'CMR', 'Rate'],
+    missing: 'missing',
+    tableFoot: 'Against the orders and rates you already keep',
+    o1: `Approved for payment: freight ${m(1140)}`,
+    o1Text: 'Matches the order, the CMR and your rate',
+    o2: `Held: fuel surcharge ${m(84)} over your rate`,
+    o2Text: 'Your team decides, with the line and the reason attached',
+    o3: 'CMR requested from the carrier',
+    o3Text: 'Waiting time is paid once the proof arrives',
+  },
+  de: {
+    label: 'So wird jede Rechnung eines Frachtführers geprüft',
+    invoice: 'Rechnung des Frachtführers',
+    lines: ['Fracht', 'Treibstoffzuschlag', 'Standzeit'],
+    total: 'Summe',
+    from: 'Aus Ihrem Postfach oder Portal',
+    table: 'Zeile für Zeile geprüft',
+    cols: ['Position', 'Auftrag', 'CMR', 'Tarif'],
+    missing: 'fehlt',
+    tableFoot: 'Gegen die Aufträge und Tarife, die Sie bereits haben',
+    o1: `Zur Zahlung freigegeben: Fracht ${m(1140)}`,
+    o1Text: 'Passt zu Auftrag, CMR und Tarif',
+    o2: `Angehalten: Treibstoffzuschlag ${m(84)} über Tarif`,
+    o2Text: 'Ihr Team entscheidet, mit Position und Grund',
+    o3: 'CMR beim Frachtführer angefordert',
+    o3Text: 'Die Standzeit wird bezahlt, sobald der Nachweis da ist',
+  },
+  bg: {
+    label: 'Как се проверява всяка фактура от превозвач',
+    invoice: 'Фактура от превозвач',
+    lines: ['Навло', 'Горивна добавка', 'Престой'],
+    total: 'Общо',
+    from: 'От пощата или портала ви',
+    table: 'Проверена ред по ред',
+    cols: ['Ред', 'Поръчка', 'CMR', 'Тарифа'],
+    missing: 'липсва',
+    tableFoot: 'Спрямо поръчките и тарифите, които вече имате',
+    o1: `Одобрена за плащане: навло ${m(1140)}`,
+    o1Text: 'Съвпада с поръчката, CMR и тарифата ви',
+    o2: `Задържана: горивна добавка с ${m(84)} над тарифата`,
+    o2Text: 'Екипът ви решава, с реда и причината',
+    o3: 'CMR е поискан от превозвача',
+    o3Text: 'Престоят се плаща, щом пристигне доказателството',
+  },
+}[lang];
+
+const amounts = [1140, 212, 90];
+// One row per invoice line: order, CMR, rate. true = matches, a string = what is wrong.
+const checks: (true | string)[][] = [
+  [true, true, true],
+  [true, true, `+${m(84)}`],
+  [true, T.missing, true],
+];
+const edges: Edge[] = [
+  { from: 'inv', to: 'tbl' },
+  { from: 'tbl', to: 'o1', tone: 'done', only: 'wide' },
+  { from: 'tbl', to: 'o2', tone: 'team', only: 'wide' },
+  { from: 'tbl', to: 'o3', tone: 'info', only: 'wide' },
+  { from: 'tbl', to: 'outs', only: 'narrow' },
+];
+---
+
+<Dg name="invoice" label={T.label} edges={edges}>
+  <div class="dg-card dg-card--in n-inv" data-n="inv">
+    <p class="dg-kicker"><I name="doc" />{T.invoice}</p>
+    <dl class="dg-bill">
+      {T.lines.map((l, i) => (
+        <div><dt>{l}</dt><dd>{m(amounts[i])}</dd></div>
+      ))}
+      <div class="dg-bill__total"><dt>{T.total}</dt><dd>{m(1442)}</dd></div>
+    </dl>
+    <p class="dg-foot">{T.from}</p>
+  </div>
+
+  <div class="dg-card n-tbl" data-n="tbl">
+    <p class="dg-title">{T.table}</p>
+    <table class="dg-table">
+      <thead>
+        <tr>{T.cols.map((c) => <th scope="col">{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {T.lines.map((l, i) => (
+          <tr>
+            <th scope="row">{l}</th>
+            {checks[i].map((c) => (
+              <td>{c === true ? <I name="ok" /> : <span class={`dg-tag ${c === T.missing ? '' : 'dg-tag--warn'}`}>{c}</span>}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="dg-foot">{T.tableFoot}</p>
+  </div>
+
+  <div class="dg-outs n-outs" data-n="outs">
+    <div class="dg-card dg-card--done dg-card--row n-o1" data-n="o1">
+      <I name="okFilled" size={18} />
+      <div><p class="dg-title">{T.o1}</p><p class="dg-text">{T.o1Text}</p></div>
+    </div>
+    <div class="dg-card dg-card--team dg-card--row n-o2" data-n="o2">
+      <I name="warn" size={18} />
+      <div><p class="dg-title">{T.o2}</p><p class="dg-text">{T.o2Text}</p></div>
+    </div>
+    <div class="dg-card dg-card--info dg-card--row n-o3" data-n="o3">
+      <I name="mail" size={18} />
+      <div><p class="dg-title">{T.o3}</p><p class="dg-text">{T.o3Text}</p></div>
+    </div>
+  </div>
+</Dg>

@@ -3,8 +3,8 @@ lang: en
 key: home
 type: home
 path: /
-title: "Process automation agency for logistics and operations | Elev8x"
-description: "Elev8x automates the routine decisions in logistics and back-office work: rules as code, AI where it pays, a digital worker that reports to you. Fixed price, EU-hosted."
+title: "Automating freight, order and back-office work | Elev8x"
+description: "Elev8x automates routine work in logistics and back offices: freight enquiries, orders, invoices and station paperwork, with a digital worker that reports to you."
 nav: "Home"
 h1: "We take the routine work off your team."
 faq:
@@ -12,7 +12,7 @@ faq:
     a: "No. We connect to your TMS, ERP, mailbox and portals. Where a system has no interface, we work through its screens."
   - q: "How is it priced?"
     a: "A fixed price for each build, agreed before we start. After go-live, one monthly fee covers running and monitoring it, plus ongoing improvements."
-  - q: "What happens when the AI is unsure?"
+  - q: "What happens when a case is unclear?"
     a: "It does not guess. Every decision has limits, and anything outside them goes to a person with the context attached."
   - q: "Where does our data live?"
     a: "On EU servers, under a GDPR data processing agreement. On request, everything runs on your own infrastructure."
@@ -23,9 +23,8 @@ faq:
   - q: "Which languages do you work in?"
     a: "English, German and Bulgarian, both with your team and in the messages the automations send."
 home:
-  pill: "Automation agency for logistics and operations"
   h1: ["We take the ", "routine work", " off your team."]
-  lead: "We find the decisions your team repeats every day, automate them with code and AI, and keep everything running for a monthly fee. You see the result in hours saved, measured against a baseline."
+  lead: "We find the decisions your team repeats every day, automate them and keep everything running for a monthly fee. You see the result in hours saved, measured against a baseline."
   ctaSecondary: "See client results"
   tagline: "Fixed price for the build. A monthly fee for running it. Hosted in the EU."
   heroAlt: "Emails, documents and invoices come in, Elev8x takes care of them, and they leave done"
@@ -43,15 +42,15 @@ home:
     lead: "Every project starts with a baseline, so the result is measured, not estimated."
     items:
       - { value: "17 min", label: "per freight enquiry instead of 2 hours, for a freight forwarder", case: "freight-enquiries" }
-      - { value: "6 h a week", label: "back for a fuel-station group across 2 sites, with fuel deliveries and cash collections booked automatically", case: "fuel-station-back-office" }
-      - { value: "Call to release", label: "on Autolensio, customer calls become approved tasks that AI agents fix, test and deploy", case: "autolensio" }
+      - { value: "6 h a week", label: "back for a fuel-station group: a digital worker replaced the Excel tables across 2 sites", case: "fuel-station-back-office" }
+      - { value: "Call to release", label: "on Autolensio, customer calls become tasks without anyone writing them, and AI builds the approved fixes", case: "autolensio" }
   services:
     eyebrow: "What we do"
     title: "Three ways we take work off your team."
     lead: "We start with one decision, add a digital worker that watches it, and take over whole areas of work once the numbers prove it."
     cards:
-      - { key: "decision-automation", icon: "decision", title: "Decision automation", text: "We turn the decisions your team makes every day into software: which carrier gets the load, whether an order is complete, whether an invoice is right. Clear rules run as code, messy input goes to AI, exceptions go to a person." }
-      - { key: "digital-worker", icon: "orchestrator", title: "Digital worker", text: "An AI colleague that watches all your automations, passes exceptions to the right person and sends your managers a short report every morning. We set it up and look after it." }
+      - { key: "decision-automation", icon: "decision", title: "Decision automation", text: "We turn the decisions your team makes every day into software: which carrier gets the load, whether an order is complete, whether an invoice is right. Routine cases run on their own, exceptions go to a person." }
+      - { key: "digital-worker", icon: "orchestrator", title: "Digital worker", text: "Watches all your automations, passes exceptions to the right person and sends your managers a short report every morning. We set it up and look after it." }
       - { key: "solutions", icon: "roles", title: "Solutions", text: "When most of a job is routine, we automate it end to end: freight enquiries, order intake, invoice checks, fuel-station back office and customer follow-up. Your team keeps the exceptions." }
   process:
     eyebrow: "How we work"
@@ -67,7 +66,7 @@ home:
     link: "How we work and pricing"
   worker:
     eyebrow: "Digital worker"
-    title: "An AI colleague that keeps an eye on everything."
+    title: "One digital worker watches every process."
     lead: "As automations multiply, someone has to watch them. Your digital worker checks every run, flags what looks wrong and tells your managers each morning what was decided and what needs them. We set it up and look after it."
     items:
       - { k: "Watches", v: "every run, queue and error, around the clock." }
@@ -99,7 +98,7 @@ home:
     title: "We start with the decision, not the tool."
     paras:
       - "Most AI projects begin with a tool and go looking for a problem. We begin with a decision your team makes every day: who makes it, how often, with which information, and what a wrong call costs."
-      - "Where the logic is clear, we write it as code. Code is cheaper to run, gives the same answer every time and can be checked line by line. We bring in AI only where people today read messy emails and documents or weigh options, and we put firm limits around it."
+      - "Then we automate it with firm limits. Routine cases run on their own, and anything outside the limits goes to a person with the context attached."
       - "Above everything sits one digital worker. It watches each process and tells your manager, in plain language, what was decided and what needs a person."
     signRole: "Founder, Elev8x"
   team:

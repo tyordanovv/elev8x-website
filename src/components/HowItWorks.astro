@@ -1,0 +1,72 @@
+---
+// "How it works" band on case study and solution pages: the diagram, its colour key,
+// and an optional before/after bar drawn to scale.
+import type { Lang } from '../config/site';
+import { t } from '../i18n/ui';
+import FreightDiagram from './diagrams/FreightDiagram.astro';
+import FuelDiagram from './diagrams/FuelDiagram.astro';
+import AutolensioDiagram from './diagrams/AutolensioDiagram.astro';
+import InvoiceDiagram from './diagrams/InvoiceDiagram.astro';
+import OrderIntakeDiagram from './diagrams/OrderIntakeDiagram.astro';
+import ClaudeCodeDiagram from './diagrams/ClaudeCodeDiagram.astro';
+
+export type DiagramKey = 'freight' | 'fuel' | 'autolensio' | 'invoice' | 'orders' | 'claude-code';
+
+interface Props {
+  lang: Lang;
+  diagram: DiagramKey;
+  compare?: {
+    title: string;
+    before: { label: string; value: string; minutes: number };
+    after: { label: string; value: string; minutes: number };
+    delta: string;
+  };
+}
+const { lang, diagram, compare } = Astro.props;
+const s = t(lang);
+// Diagrams that show made-up prices, names or questions say so under the drawing.
+const sample = ['freight', 'fuel', 'invoice', 'claude-code'].includes(diagram);
+const pct = compare ? Math.max(2, (compare.after.minutes / compare.before.minutes) * 100) : 0;
+---
+
+<section class="section section--compact section--alt hiw" aria-labelledby="hiw-title">
+  <div class="container">
+    <div class="hiw__head">
+      <h2 class="h2" id="hiw-title">{s.howItWorks}</h2>
+      <ul class="dg-legend">
+        <li>{s.legendProgress}</li>
+        <li class="is-team">{s.legendTeam}</li>
+        <li class="is-done">{s.legendDone}</li>
+      </ul>
+    </div>
+
+    {diagram === 'freight' && <FreightDiagram lang={lang} />}
+    {diagram === 'fuel' && <FuelDiagram lang={lang} />}
+    {diagram === 'autolensio' && <AutolensioDiagram lang={lang} />}
+    {diagram === 'invoice' && <InvoiceDiagram lang={lang} />}
+    {diagram === 'orders' && <OrderIntakeDiagram lang={lang} />}
+    {diagram === 'claude-code' && <ClaudeCodeDiagram lang={lang} />}
+
+    {compare && (
+      <div class="bars">
+        <p class="bars__title">{compare.title}</p>
+        <div class="bars__row">
+          <span class="bars__label">{compare.before.label}</span>
+          <div class="bars__track">
+            <span class="bars__bar" style="width:100%">{compare.before.value}</span>
+          </div>
+        </div>
+        <div class="bars__row">
+          <span class="bars__label">{compare.after.label}</span>
+          <div class="bars__track">
+            <span class="bars__bar bars__bar--after" style={`width:${pct.toFixed(1)}%`}></span>
+            <span class="bars__value">{compare.after.value}</span>
+            <span class="bars__delta">{compare.delta}</span>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {sample && <p class="hiw__note">{s.sampleData}</p>}
+  </div>
+</section>

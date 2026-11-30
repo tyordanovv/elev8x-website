@@ -1,0 +1,114 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'How Claude Code is set up for your company',
+    srcLabel: 'What you already have',
+    sources: ['Private docs', 'Confluence', 'Figma', 'Existing MCP servers'],
+    mode: 'Company or private',
+    hubText: 'Set up for your team, with your knowledge connected',
+    ask: 'Where is the spec for checkout v3?',
+    found: ['Confluence · Checkout spec', 'Figma · Checkout v3', 'Internal docs · 2 matches'],
+    builtKicker: 'Built for you',
+    built: 'Internal MCP servers and RAG',
+    builtText: 'Your own systems and documents, ready to use',
+    gate: 'Team onboarding',
+    gateText: 'Every person set up and trained',
+    result: 'Your team works with company knowledge',
+    resultText: 'Answers from your own docs, designs and tools',
+  },
+  de: {
+    label: 'So wird Claude Code für Ihr Unternehmen eingerichtet',
+    srcLabel: 'Was Sie schon haben',
+    sources: ['Interne Dokumente', 'Confluence', 'Figma', 'Vorhandene MCP-Server'],
+    mode: 'Firma oder privat',
+    hubText: 'Für Ihr Team eingerichtet, mit Ihrem Wissen verbunden',
+    ask: 'Wo ist die Spezifikation für Checkout v3?',
+    found: ['Confluence · Checkout-Spezifikation', 'Figma · Checkout v3', 'Interne Dokumente · 2 Treffer'],
+    builtKicker: 'Für Sie gebaut',
+    built: 'Interne MCP-Server und RAG',
+    builtText: 'Ihre eigenen Systeme und Dokumente, sofort nutzbar',
+    gate: 'Team-Onboarding',
+    gateText: 'Jede Person eingerichtet und geschult',
+    result: 'Ihr Team arbeitet mit dem Wissen der Firma',
+    resultText: 'Antworten aus Ihren eigenen Dokumenten, Designs und Tools',
+  },
+  bg: {
+    label: 'Как Claude Code се настройва за вашата компания',
+    srcLabel: 'Какво вече имате',
+    sources: ['Вътрешни документи', 'Confluence', 'Figma', 'Съществуващи MCP сървъри'],
+    mode: 'Фирмено или лично',
+    hubText: 'Настроен за екипа ви и свързан с вашите знания',
+    ask: 'Къде е спецификацията за checkout v3?',
+    found: ['Confluence · Спецификация на checkout', 'Figma · Checkout v3', 'Вътрешни документи · 2 съвпадения'],
+    builtKicker: 'Изградено за вас',
+    built: 'Вътрешни MCP сървъри и RAG',
+    builtText: 'Вашите системи и документи, готови за ползване',
+    gate: 'Обучение на екипа',
+    gateText: 'Всеки е настроен и обучен',
+    result: 'Екипът ви работи със знанията на компанията',
+    resultText: 'Отговори от вашите документи, дизайни и инструменти',
+  },
+}[lang];
+
+const icons = ['file', 'book', 'frame', 'plug'] as const;
+const edges: Edge[] = [
+  ...icons.map((_, i) => ({ from: `s${i + 1}`, to: 'hub', only: 'wide' as const, dot: i % 2 === 0 })),
+  { from: 'srcs', to: 'built', only: 'narrow' },
+  { from: 'built', to: 'hub', ws: ['t', 'b'] },
+  { from: 'hub', to: 'gate' },
+  { from: 'gate', to: 'res', tone: 'done' },
+];
+---
+
+<Dg name="cc" label={T.label} edges={edges}>
+  <div class="dg-stack n-srcs" data-n="srcs">
+    <p class="dg-label">{T.srcLabel}</p>
+    <div class="dg-chips">
+      {T.sources.map((t, i) => (
+        <div class="dg-chip dg-chip--icon" data-n={`s${i + 1}`}><I name={icons[i]} /><span>{t}</span></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="dg-card dg-card--in dg-card--built n-built" data-n="built">
+    <I name="db" size={20} />
+    <div>
+      <p class="dg-kicker">{T.builtKicker}</p>
+      <p class="dg-title">{T.built}</p>
+      <p class="dg-text">{T.builtText}</p>
+    </div>
+  </div>
+
+  <div class="dg-card dg-card--hero n-hub" data-n="hub">
+    <p class="dg-head">
+      <span class="dg-title dg-title--lg dg-title--icon"><I name="terminal" size={20} />Claude Code</span>
+      <span class="dg-tag dg-tag--blue">{T.mode}</span>
+    </p>
+    <p class="dg-sub">{T.hubText}</p>
+    <div class="dg-term">
+      <p class="dg-term__ask">› {T.ask}</p>
+      {T.found.map((f) => <p>{f}</p>)}
+    </div>
+  </div>
+
+  <div class="dg-card dg-card--gate n-gate" data-n="gate">
+    <p class="dg-title dg-title--icon"><I name="group" size={18} />{T.gate}</p>
+    <p class="dg-text">{T.gateText}</p>
+  </div>
+
+  <div class="dg-card dg-card--done n-res" data-n="res">
+    <I name="okFilled" size={22} />
+    <p class="dg-title">{T.result}</p>
+    <p class="dg-text">{T.resultText}</p>
+  </div>
+</Dg>

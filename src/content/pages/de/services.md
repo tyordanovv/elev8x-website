@@ -21,9 +21,9 @@ Wählen Sie die Entscheidung, die Ihr Team am häufigsten und nach den klarsten 
 
 ## Was jede Leistung enthält
 
-- **Eine Ausgangsmessung vor dem Aufbau**, damit das Ergebnis in Stunden und Fehlern gemessen und nicht geschätzt wird.
-- **Mit Ihnen vereinbarte Leitplanken**: Limits, Freigaben und Rückfallebenen stehen fest, bevor etwas selbstständig läuft.
-- **Einen digitalen Mitarbeiter darüber**, der jeden Lauf überwacht und Ihren Führungskräften einen verständlichen Tagesbericht schickt.
-- **EU-Hosting** mit Auftragsverarbeitungsvertrag nach DSGVO oder Ihre eigenen Server.
+- Eine Ausgangsmessung vor dem Aufbau, damit das Ergebnis in Stunden und Fehlern gemessen und nicht geschätzt wird.
+- Mit Ihnen vereinbarte Leitplanken: Limits, Freigaben und Rückfallebenen stehen fest, bevor etwas selbstständig läuft.
+- Einen digitalen Mitarbeiter darüber, der jeden Lauf überwacht und Ihren Führungskräften einen verständlichen Tagesbericht schickt.
+- EU-Hosting mit Auftragsverarbeitungsvertrag nach DSGVO oder Ihre eigenen Server.
 
 > Wenn eine Automatisierung nicht mehr spart, als sie kostet, sagen wir es Ihnen, bevor Sie etwas bezahlen.

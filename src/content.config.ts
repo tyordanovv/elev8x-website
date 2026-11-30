@@ -4,14 +4,6 @@ import { glob } from 'astro/loaders';
 // One collection holds every page in every language.
 // Pages that are translations of each other share the same `key`.
 
-const owner = z.enum(['code', 'ai', 'team', 'user']);
-
-const flowStep = z.object({
-  name: z.string(),
-  owner,
-  who: z.string().optional(), // custom owner label, e.g. "Customer manager"
-});
-
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
@@ -42,24 +34,20 @@ const pages = defineCollection({
 
     // Structured blocks
     steps: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
-    owners: z.object({ code: z.string(), ai: z.string(), team: z.string() }).optional(),
-    flow: z
+    // "How it works" diagram (src/components/diagrams) and the numbers around it
+    diagram: z.enum(['freight', 'fuel', 'autolensio', 'invoice', 'orders', 'claude-code']).optional(),
+    compare: z
       .object({
         title: z.string(),
-        caption: z.string(),
-        before: z.object({ label: z.string(), metric: z.string(), who: z.string() }),
-        after: z.object({ label: z.string(), metric: z.string() }),
-        steps: z.array(flowStep).min(3).max(6),
-        exception: z.object({ title: z.string(), text: z.string() }),
+        before: z.object({ label: z.string(), value: z.string(), minutes: z.number() }),
+        after: z.object({ label: z.string(), value: z.string(), minutes: z.number() }),
+        delta: z.string(),
       })
       .optional(),
-    pipeline: z
-      .object({
-        title: z.string(),
-        caption: z.string(),
-        lanes: z.array(z.object({ label: z.string(), steps: z.array(flowStep) })),
-      })
-      .optional(),
+    benefits: z.array(z.object({ title: z.string(), text: z.string() })).max(4).optional(),
+    worksWith: z.array(z.string()).optional(),
+    // Three or four short steps shown on the page's card, e.g. Request → Checks → Booked
+    miniFlow: z.array(z.string()).min(2).max(4).optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     children: z.array(z.string()).optional(),
     related: z.array(z.string()).optional(),

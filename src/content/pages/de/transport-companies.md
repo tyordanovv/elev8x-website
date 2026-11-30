@@ -31,14 +31,14 @@ faq:
 
 ## Was wir für Transportunternehmen automatisieren
 
-- **[Auftragserfassung](/de/loesungen/auftragserfassung/):** Aufträge in jedem Format ins TMS übertragen, unklare Aufträge mit den fehlenden Angaben zurück an den Absender.
-- **[Rechnungsprüfung](/de/loesungen/rechnungspruefung/):** jede Rechnung vor der Zahlung mit Aufträgen, Preisen und Abliefernachweisen abgeglichen.
-- **Statusmeldungen an Kunden:** Kunden zu festgelegten Zeitpunkten informiert, ohne dass jemand E-Mails tippt.
-- **[Frachtanfragen](/de/loesungen/disponent/):** für Transportunternehmen, die auch Ladungen vermitteln, Anfragen und Angebote innerhalb Ihrer Limits.
+- [Auftragserfassung](/de/loesungen/auftragserfassung/): Aufträge in jedem Format ins TMS übertragen, unklare Aufträge mit den fehlenden Angaben zurück an den Absender.
+- [Rechnungsprüfung](/de/loesungen/rechnungspruefung/): jede Rechnung vor der Zahlung mit Aufträgen, Preisen und Abliefernachweisen abgeglichen.
+- Statusmeldungen an Kunden: Kunden zu festgelegten Zeitpunkten informiert, ohne dass jemand E-Mails tippt.
+- [Frachtanfragen](/de/loesungen/disponent/): für Transportunternehmen, die auch Ladungen vermitteln, Anfragen und Angebote innerhalb Ihrer Limits.
 
-## Was sich für Ihr Unternehmen ändert
+## Was Sie bekommen
 
-- **Die Büroarbeit wächst mit Ihrer Flotte, ohne Neueinstellungen** für Routineaufgaben.
-- **Weniger Fehler in Aufträgen und Rechnungen**, weil jeder Datensatz geprüft wird, bevor er angelegt oder bezahlt wird.
-- **Weniger „Wo ist meine Ladung?“-Anrufe**, weil Kunden informiert sind, bevor sie fragen.
-- **Ein Morgenbericht** vom digitalen Mitarbeiter, statt jede Warteschlange von Hand zu prüfen.
+- Die Büroarbeit wächst mit Ihrer Flotte, ohne Neueinstellungen für Routineaufgaben.
+- Weniger Fehler in Aufträgen und Rechnungen, weil jeder Datensatz geprüft wird, bevor er angelegt oder bezahlt wird.
+- Weniger „Wo ist meine Ladung?“-Anrufe, weil Kunden informiert sind, bevor sie fragen.
+- Ein Morgenbericht vom digitalen Mitarbeiter, statt jede Warteschlange von Hand zu prüfen.

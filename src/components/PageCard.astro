@@ -19,6 +19,16 @@ const more = d.type === 'case' ? s.readCase : s.viewPage;
   {!status && d.badge && d.type === 'role' && <span class="badge" style="align-self:flex-start">{d.badge}</span>}
   <h3 class="card__title">{d.nav}</h3>
   {d.summary && <p class="card__text">{d.summary}</p>}
+  {d.miniFlow && (
+    <p class="mini-flow">
+      {d.miniFlow.map((m, i) => (
+        <>
+          {i > 0 && <i aria-hidden="true">→</i>}
+          <span class={i === d.miniFlow!.length - 1 ? 'is-done' : undefined}>{m}</span>
+        </>
+      ))}
+    </p>
+  )}
   {d.type === 'case' && d.results?.length ? (
     <div class="card__stats">
       {d.results.slice(0, 2).map((r) => (

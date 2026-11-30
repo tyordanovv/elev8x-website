@@ -3,8 +3,8 @@ lang: de
 key: home
 type: home
 path: /de/
-title: "Agentur für Prozessautomatisierung in der Logistik | Elev8x"
-description: "Elev8x automatisiert die Routineentscheidungen in Logistik und Verwaltung: Regeln als Code, KI, wo sie sich lohnt, und ein digitaler Mitarbeiter. Festpreis, EU-Hosting."
+title: "Frachtanfragen, Aufträge und Backoffice automatisiert | Elev8x"
+description: "Elev8x automatisiert Routinearbeit in Logistik und Backoffice: Frachtanfragen, Aufträge, Rechnungen und Tankstellenbelege, mit einem digitalen Mitarbeiter."
 nav: "Start"
 h1: "Wir nehmen Ihrem Team die Routinearbeit ab."
 faq:
@@ -12,7 +12,7 @@ faq:
     a: "Nein. Wir verbinden uns mit Ihrem TMS, ERP, Postfach und Ihren Portalen. Wo ein System keine Schnittstelle hat, arbeiten wir über die Bildschirmoberfläche."
   - q: "Wie wird abgerechnet?"
     a: "Ein Festpreis für jeden Aufbau, vereinbart vor dem Start. Nach dem Go-live deckt eine Monatsgebühr den Betrieb, die Überwachung und laufende Verbesserungen ab."
-  - q: "Was passiert, wenn die KI unsicher ist?"
+  - q: "Was passiert, wenn ein Fall unklar ist?"
     a: "Sie rät nicht. Jede Entscheidung hat Grenzen, und alles außerhalb davon geht mit dem vollen Kontext an einen Menschen."
   - q: "Wo liegen unsere Daten?"
     a: "Auf Servern in der EU, mit einem Auftragsverarbeitungsvertrag nach DSGVO. Auf Wunsch läuft alles auf Ihrer eigenen Infrastruktur."
@@ -23,9 +23,8 @@ faq:
   - q: "In welchen Sprachen arbeiten Sie?"
     a: "Deutsch, Englisch und Bulgarisch, sowohl mit Ihrem Team als auch in den Nachrichten, die die Automatisierungen versenden."
 home:
-  pill: "Agentur für Prozessautomatisierung in Logistik und Verwaltung"
   h1: ["Wir nehmen Ihrem Team die ", "Routinearbeit", " ab."]
-  lead: "Wir finden die Entscheidungen, die Ihr Team jeden Tag wiederholt, automatisieren sie mit Code und KI und halten alles gegen eine Monatsgebühr am Laufen. Das Ergebnis sehen Sie in eingesparten Stunden, gemessen an einer Ausgangsmessung."
+  lead: "Wir finden die Entscheidungen, die Ihr Team jeden Tag wiederholt, automatisieren sie und halten alles gegen eine Monatsgebühr am Laufen. Das Ergebnis sehen Sie in eingesparten Stunden, gemessen an einer Ausgangsmessung."
   ctaSecondary: "Kundenergebnisse ansehen"
   tagline: "Festpreis für den Aufbau. Monatsgebühr für den Betrieb. Gehostet in der EU."
   heroAlt: "E-Mails, Dokumente und Rechnungen kommen herein, Elev8x kümmert sich darum, und sie gehen erledigt hinaus"
@@ -43,15 +42,15 @@ home:
     lead: "Jedes Projekt beginnt mit einer Ausgangsmessung, damit das Ergebnis gemessen und nicht geschätzt wird."
     items:
       - { value: "17 min", label: "pro Frachtanfrage statt 2 Stunden, für eine Spedition", case: "freight-enquiries" }
-      - { value: "6 h pro Woche", label: "zurück für einen Tankstellenbetreiber an 2 Standorten, mit automatisch verbuchten Kraftstofflieferungen und Bargeldabholungen", case: "fuel-station-back-office" }
-      - { value: "Vom Gespräch zum Release", label: "bei Autolensio werden Kundengespräche zu freigegebenen Aufgaben, die KI-Agenten umsetzen, testen und ausrollen", case: "autolensio" }
+      - { value: "6 h pro Woche", label: "zurück für einen Tankstellenbetreiber: ein digitaler Mitarbeiter ersetzt die Excel-Tabellen an 2 Standorten", case: "fuel-station-back-office" }
+      - { value: "Vom Gespräch zum Release", label: "bei Autolensio werden aus Kundengesprächen Aufgaben, ohne dass jemand sie schreibt, und KI baut die freigegebenen Fixes", case: "autolensio" }
   services:
     eyebrow: "Was wir machen"
     title: "Drei Wege, wie wir Ihrem Team Arbeit abnehmen."
     lead: "Wir beginnen mit einer Entscheidung, setzen einen digitalen Mitarbeiter darüber, der sie überwacht, und übernehmen ganze Aufgabenbereiche, sobald die Zahlen es belegen."
     cards:
-      - { key: "decision-automation", icon: "decision", title: "Entscheidungsautomatisierung", text: "Wir machen aus den Entscheidungen, die Ihr Team jeden Tag trifft, Software: welcher Frachtführer die Ladung bekommt, ob ein Auftrag vollständig ist, ob eine Rechnung stimmt. Klare Regeln laufen als Code, unstrukturierte Eingaben gehen an die KI, Ausnahmen an einen Menschen." }
-      - { key: "digital-worker", icon: "orchestrator", title: "Digitaler Mitarbeiter", text: "Ein KI-Kollege, der alle Ihre Automatisierungen im Blick behält, Ausnahmen an die richtige Person weitergibt und Ihren Führungskräften jeden Morgen einen kurzen Bericht schickt. Wir richten ihn ein und betreuen ihn." }
+      - { key: "decision-automation", icon: "decision", title: "Entscheidungsautomatisierung", text: "Wir machen aus den Entscheidungen, die Ihr Team jeden Tag trifft, Software: welcher Frachtführer die Ladung bekommt, ob ein Auftrag vollständig ist, ob eine Rechnung stimmt. Routinefälle laufen von selbst, Ausnahmen gehen an einen Menschen." }
+      - { key: "digital-worker", icon: "orchestrator", title: "Digitaler Mitarbeiter", text: "Er behält alle Ihre Automatisierungen im Blick, gibt Ausnahmen an die richtige Person weiter und schickt Ihren Führungskräften jeden Morgen einen kurzen Bericht. Wir richten ihn ein und betreuen ihn." }
       - { key: "solutions", icon: "roles", title: "Lösungen", text: "Wenn ein Aufgabenbereich überwiegend aus Routine besteht, automatisieren wir ihn von Anfang bis Ende: Frachtanfragen, Auftragserfassung, Rechnungsprüfung, Tankstellen-Backoffice und Kundenbetreuung. Ihr Team behält die Ausnahmen." }
   process:
     eyebrow: "So arbeiten wir"
@@ -67,7 +66,7 @@ home:
     link: "Ablauf und Preise"
   worker:
     eyebrow: "Digitaler Mitarbeiter"
-    title: "Ein KI-Kollege, der alles im Blick behält."
+    title: "Ein digitaler Mitarbeiter überwacht jeden Prozess."
     lead: "Je mehr Automatisierungen laufen, desto wichtiger ist, dass jemand sie im Blick behält. Ihr digitaler Mitarbeiter prüft jeden Lauf, meldet, was auffällig ist, und sagt Ihren Führungskräften jeden Morgen, was entschieden wurde und was sie braucht. Wir richten ihn ein und betreuen ihn."
     items:
       - { k: "Überwacht", v: "jeden Lauf, jede Warteschlange und jeden Fehler, rund um die Uhr." }
@@ -99,7 +98,7 @@ home:
     title: "Wir beginnen mit der Entscheidung, nicht mit dem Werkzeug."
     paras:
       - "Die meisten KI-Projekte beginnen mit einem Werkzeug und suchen dann ein Problem. Wir beginnen mit einer Entscheidung, die Ihr Team jeden Tag trifft: wer sie trifft, wie oft, mit welchen Informationen und was eine Fehlentscheidung kostet."
-      - "Wo die Logik klar ist, schreiben wir sie als Code. Code ist günstiger im Betrieb, liefert jedes Mal dasselbe Ergebnis und lässt sich Zeile für Zeile prüfen. KI setzen wir nur dort ein, wo Menschen heute unstrukturierte E-Mails und Dokumente lesen oder Optionen abwägen, und wir setzen ihr klare Grenzen."
+      - "Dann automatisieren wir sie mit klaren Grenzen. Routinefälle laufen von selbst, und alles außerhalb der Grenzen geht mit dem Kontext an einen Menschen."
       - "Über allem steht ein digitaler Mitarbeiter. Er überwacht jeden Prozess und sagt Ihrer Führungskraft in klarer Sprache, was entschieden wurde und was einen Menschen braucht."
     signRole: "Gründer, Elev8x"
   team:
