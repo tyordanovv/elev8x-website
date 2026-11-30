@@ -25,7 +25,7 @@ interface Props {
 const { lang, diagram, compare } = Astro.props;
 const s = t(lang);
 // Diagrams that show made-up prices, names or questions say so under the drawing.
-const sample = ['freight', 'fuel', 'invoice', 'claude-code'].includes(diagram);
+const sample = ['freight', 'fuel', 'autolensio', 'invoice', 'claude-code'].includes(diagram);
 const pct = compare ? Math.max(2, (compare.after.minutes / compare.before.minutes) * 100) : 0;
 ---
 
