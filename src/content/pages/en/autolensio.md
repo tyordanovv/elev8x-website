@@ -20,7 +20,7 @@ steps:
   items:
     - "No tasks written by hand after customer calls"
     - "Routine fixes built, tested and released by AI once they are approved"
-    - "Every new sign-up gets a welcome and follow-ups based on what they search"
+    - "Each user gets content picked from what they search and open, so they have a reason to come back"
 facts:
   - { label: "Product", value: "Autolensio, data platform for car dealers" }
   - { label: "Users", value: "Car dealers in Bulgaria" }

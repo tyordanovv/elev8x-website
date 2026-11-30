@@ -23,12 +23,26 @@ const T = {
     impl: 'Implemented by AI',
     steps: ['Written', 'Tested', 'Live'],
     benefits: ['No tasks written by hand', 'AI builds and tests the routine fixes', 'The customer manager stays with customers'],
-    stripLabel: 'Every new sign-up',
-    strip: [
-      ['Welcome email', 'As soon as they register'],
-      ['Follow-ups', 'Based on what each user searches'],
-      ['Suggested searches', 'By email and in the app'],
-    ],
+    back: {
+      label: 'How users are brought back to the platform',
+      title: 'Bringing users back',
+      strike: 'Same email for everyone',
+      join: 'New sign-up',
+      joinText: 'A dealer creates an account',
+      prof: 'Behaviour profile',
+      profText: 'What they search and open',
+      chips: ['BMW 3 Series', '2017–2020', 'Diesel', '€15–25k'],
+      cont: 'Content picked for them',
+      items: [
+        ['calendar', '3 Series diesels now sell in 24\u00a0days'],
+        ['euro', 'Prices in the €15–25k range fell 3%'],
+        ['search', 'Suggested search: 320d, 2019, under 100,000\u00a0km'],
+      ],
+      contFoot: 'In the app, and as an alert when something changes',
+      ret: 'Comes back',
+      retText: 'Opens the platform to see what is new',
+      note: 'Every visit sharpens the profile',
+    },
   },
   de: {
     label: 'So werden aus Kundengesprächen ausgelieferte Fixes',
@@ -43,12 +57,26 @@ const T = {
     impl: 'Von KI umgesetzt',
     steps: ['Geschrieben', 'Getestet', 'Live'],
     benefits: ['Keine Aufgaben mehr von Hand', 'KI baut und testet die Routine-Fixes', 'Der Customer Manager bleibt bei den Kunden'],
-    stripLabel: 'Jede neue Registrierung',
-    strip: [
-      ['Willkommens-E-Mail', 'Direkt nach der Registrierung'],
-      ['Folge-E-Mails', 'Passend zu dem, was jeder Nutzer sucht'],
-      ['Vorgeschlagene Suchen', 'Per E-Mail und in der App'],
-    ],
+    back: {
+      label: 'So kommen Nutzer auf die Plattform zurück',
+      title: 'Damit Nutzer wiederkommen',
+      strike: 'Dieselbe E-Mail für alle',
+      join: 'Neue Registrierung',
+      joinText: 'Ein Händler legt ein Konto an',
+      prof: 'Verhaltensprofil',
+      profText: 'Was er sucht und öffnet',
+      chips: ['BMW 3er', '2017–2020', 'Diesel', '15–25\u00a0Tsd.\u00a0€'],
+      cont: 'Für ihn ausgewählte Inhalte',
+      items: [
+        ['calendar', 'Diesel-3er verkaufen sich jetzt in 24\u00a0Tagen'],
+        ['euro', 'Preise von 15–25\u00a0Tsd.\u00a0€ um 3\u00a0% gesunken'],
+        ['search', 'Suchvorschlag: 320d, 2019, unter 100.000\u00a0km'],
+      ],
+      contFoot: 'In der App und als Hinweis, wenn sich etwas ändert',
+      ret: 'Kommt zurück',
+      retText: 'Schaut nach, was neu ist',
+      note: 'Jeder Besuch schärft das Profil',
+    },
   },
   bg: {
     label: 'Как разговорите с клиенти стават пуснати поправки',
@@ -63,12 +91,26 @@ const T = {
     impl: 'Изпълнено от AI',
     steps: ['Написано', 'Тествано', 'Пуснато'],
     benefits: ['Без ръчно писане на задачи', 'AI прави и тества рутинните поправки', 'Мениджърът остава при клиентите'],
-    stripLabel: 'Всяка нова регистрация',
-    strip: [
-      ['Имейл за добре дошли', 'Веднага след регистрацията'],
-      ['Последващи имейли', 'Според това, което търси всеки потребител'],
-      ['Предложени търсения', 'По имейл и в приложението'],
-    ],
+    back: {
+      label: 'Как потребителите се връщат в платформата',
+      title: 'Връщане на потребителите',
+      strike: 'Един и същ имейл за всички',
+      join: 'Нова регистрация',
+      joinText: 'Дилър създава акаунт',
+      prof: 'Профил на поведението',
+      profText: 'От това, което търси и отваря',
+      chips: ['BMW Серия 3', '2017–2020', 'Дизел', '15–25\u00a0хил.\u00a0€'],
+      cont: 'Съдържание, подбрано за него',
+      items: [
+        ['calendar', 'Серия 3 дизел вече се продава за 24\u00a0дни'],
+        ['euro', 'Цените между 15 и 25\u00a0хил.\u00a0€ паднаха с 3%'],
+        ['search', 'Предложено търсене: 320d, 2019, до 100\u00a0000\u00a0км'],
+      ],
+      contFoot: 'В приложението и като известие, когато нещо се промени',
+      ret: 'Връща се',
+      retText: 'Отваря платформата, за да види какво е ново',
+      note: 'Всяко посещение прецизира профила',
+    },
   },
 }[lang];
 
@@ -78,10 +120,16 @@ const loop: Edge[] = [
   { from: 'appr', to: 'impl', ws: ['l', 'r'] },
   { from: 'impl', to: 'call', ws: ['t', 'b'], tone: 'done', only: 'wide' },
 ];
-const strip: Edge[] = [
-  { from: 'w1', to: 'w2' },
-  { from: 'w2', to: 'w3', tone: 'done' },
+// Sign-up feeds the profile; the profile picks the content; the user comes back,
+// and the visit goes back into the profile.
+const ret: Edge[] = [
+  { from: 'join', to: 'prof' },
+  { from: 'prof', to: 'cont' },
+  { from: 'cont', to: 'back', tone: 'done' },
+  { from: 'back', to: 'note', ws: ['b', 'r'], tone: 'done' },
+  { from: 'note', to: 'prof', ws: ['l', 'b'], tone: 'done', only: 'wide' },
 ];
+const B = T.back;
 ---
 
 <Dg name="loop" label={T.label} edges={loop}>
@@ -117,12 +165,38 @@ const strip: Edge[] = [
   </ul>
 </Dg>
 
-<p class="dg-label dg-label--strip">{T.stripLabel}</p>
-<Dg name="strip" label={T.stripLabel} edges={strip}>
-  {T.strip.map(([title, text], i) => (
-    <div class={`dg-card ${i === 2 ? 'dg-card--done' : ''}`} data-n={`w${i + 1}`}>
-      <p class="dg-title">{title}</p>
-      <p class="dg-text">{text}</p>
-    </div>
-  ))}
+<div class="dg-loophead">
+  <p class="dg-mid">{B.title}</p>
+  <s class="dg-strike">{B.strike}</s>
+</div>
+<Dg name="return" label={B.label} edges={ret}>
+  <div class="dg-card n-join" data-n="join">
+    <p class="dg-title dg-title--icon"><I name="userPlus" />{B.join}</p>
+    <p class="dg-text">{B.joinText}</p>
+  </div>
+
+  <div class="dg-card n-prof" data-n="prof">
+    <p class="dg-title dg-title--icon"><I name="activity" />{B.prof}</p>
+    <p class="dg-text">{B.profText}</p>
+    <ul class="dg-chips dg-chips--tags">
+      {B.chips.map((c) => <li class="dg-chip">{c}</li>)}
+    </ul>
+  </div>
+
+  <div class="dg-card n-cont" data-n="cont">
+    <p class="dg-title dg-title--icon"><I name="bell" />{B.cont}</p>
+    <ul class="dg-list dg-list--rule">
+      {B.items.map(([icon, text]) => (
+        <li><I name={icon as 'calendar' | 'euro' | 'search'} /><span>{text}</span></li>
+      ))}
+    </ul>
+    <p class="dg-foot">{B.contFoot}</p>
+  </div>
+
+  <div class="dg-card dg-card--done n-back" data-n="back">
+    <p class="dg-title dg-title--icon"><I name="okFilled" size={18} />{B.ret}</p>
+    <p class="dg-text">{B.retText}</p>
+  </div>
+
+  <p class="dg-loopnote n-note" data-n="note"><I name="refresh" />{B.note}</p>
 </Dg>

@@ -22,7 +22,7 @@ Dann automatisieren wir sie mit klaren Grenzen: Routinefälle laufen von selbst,
 
 ## Wir nutzen es selbst
 
-Unser eigenes Produkt [Autolensio](/de/referenzen/autolensio/), eine Datenplattform für Autohändler, läuft nach demselben Ansatz: Onboarding-E-Mails, Gesprächsanalyse, die Feedback in Aufgaben verwandelt, und KI-Agenten, die freigegebene Arbeit umsetzen, testen und ausrollen.
+Unser eigenes Produkt [Autolensio](/de/referenzen/autolensio/), eine Datenplattform für Autohändler, läuft nach demselben Ansatz: Vorschläge aus dem Verhalten jedes Nutzers, die ihn zurückholen, Gesprächsanalyse, die Feedback in Aufgaben verwandelt, und KI-Agenten, die freigegebene Arbeit umsetzen, testen und ausrollen.
 
 ## Unternehmensangaben
 

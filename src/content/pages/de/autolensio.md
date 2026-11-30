@@ -20,7 +20,7 @@ steps:
   items:
     - "Nach Kundengesprächen schreibt niemand mehr Aufgaben von Hand"
     - "Routine-Fixes werden nach der Freigabe von KI gebaut, getestet und veröffentlicht"
-    - "Jede neue Registrierung bekommt eine Begrüßung und Follow-ups passend zu ihren Suchen"
+    - "Jeder Nutzer bekommt Inhalte passend zu dem, was er sucht und öffnet, und damit einen Grund wiederzukommen"
 facts:
   - { label: "Produkt", value: "Autolensio, Datenplattform für den Autohandel" }
   - { label: "Nutzer", value: "Autohändler in Bulgarien" }

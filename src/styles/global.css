@@ -2082,11 +2082,56 @@ a.result:hover {
   line-height: 1.45;
   color: var(--text);
 }
-.dg-label--strip {
-  margin: 56px 0 0;
+/* Autolensio: bringing users back */
+.dg-loophead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
 }
-.dg--strip {
-  margin-top: 14px;
+.dg--return {
+  margin-top: 24px;
+}
+.dg-chips--tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.dg-chips--tags .dg-chip {
+  min-height: 0;
+  padding: 6px 10px;
+  background: var(--blue-soft);
+  border-color: var(--blue-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  text-align: center;
+}
+.dg-loopnote {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+  margin: 0;
+  padding: 8px 14px;
+  background: #fff;
+  border: 1px solid #b9dfc6;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+.dg-loopnote > svg {
+  flex: none;
+  color: var(--green);
 }
 
 /* Claude Code */
@@ -2251,11 +2296,19 @@ a.result:hover {
   .dg--loop .n-appr { grid-area: appr; }
   .dg--loop .n-impl { grid-area: impl; }
   .dg--loop .n-ben { grid-area: ben; margin-left: 12px; }
-  .dg--strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 72px;
-    align-items: stretch;
+  .dg--return {
+    grid-template-columns: 0.8fr 1.1fr 1.7fr 0.9fr;
+    grid-template-areas:
+      'join prof cont back'
+      '. . note .';
+    column-gap: 56px;
+    row-gap: 34px;
   }
+  .dg--return .n-join { grid-area: join; align-self: center; }
+  .dg--return .n-prof { grid-area: prof; align-self: stretch; }
+  .dg--return .n-cont { grid-area: cont; align-self: stretch; }
+  .dg--return .n-back { grid-area: back; align-self: center; }
+  .dg--return .n-note { grid-area: note; }
 
   .dg--invoice {
     grid-template-columns: 1.1fr 1.9fr 1.75fr;

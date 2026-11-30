@@ -51,7 +51,7 @@ home:
     cards:
       - { key: "decision-automation", icon: "decision", title: "Decision automation", text: "We turn the decisions your team makes every day into software: which carrier gets the load, whether an order is complete, whether an invoice is right. Routine cases run on their own, exceptions go to a person." }
       - { key: "digital-worker", icon: "orchestrator", title: "Digital worker", text: "Watches all your automations, passes exceptions to the right person and sends your managers a short report every morning. We set it up and look after it." }
-      - { key: "solutions", icon: "roles", title: "Solutions", text: "When most of a job is routine, we automate it end to end: freight enquiries, order intake, invoice checks, fuel-station back office and customer follow-up. Your team keeps the exceptions." }
+      - { key: "solutions", icon: "roles", title: "Solutions", text: "When most of a job is routine, we automate it end to end: freight enquiries, order intake, invoice checks, fuel-station back office and customer success. Your team keeps the exceptions." }
   process:
     eyebrow: "How we work"
     title: "From the first call to an automation that runs."

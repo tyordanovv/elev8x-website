@@ -22,7 +22,7 @@ Then we automate it with firm limits: routine cases run on their own, and anythi
 
 ## We run it ourselves
 
-Our own product, [Autolensio](/case-studies/autolensio/), a data platform for car dealers, runs on the same approach: onboarding emails, call analysis that turns feedback into tasks, and AI agents that fix, test and deploy the approved work.
+Our own product, [Autolensio](/case-studies/autolensio/), a data platform for car dealers, runs on the same approach: suggestions built from each user’s behaviour that bring them back, call analysis that turns feedback into tasks, and AI agents that fix, test and deploy the approved work.
 
 ## Company details
 
