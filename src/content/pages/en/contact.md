@@ -5,18 +5,25 @@ type: page
 path: /contact/
 parent: home
 order: 6
-title: "Book a free analysis | Elev8x"
-description: "Tell us which decision costs your team the most hours. In a 30-minute call we map it, and you get a fixed price to automate it. No slides, no obligation."
+title: "How automatable is your business? 60-second check | Elev8x"
+description: "Answer 7 quick questions and see your automation score, the hours you could get back and your top 3 opportunities. Free, instant, no email needed."
 nav: "Contact"
 eyebrow: "Contact"
-h1: "Book a free analysis"
-lead: "Tell us which decision costs your team the most hours. In a 30-minute call we map it, and you get a fixed price to automate it. No slides, no obligation."
+h1: "How can we help?"
+lead: "See in about 60 seconds how much of your work could run on its own. Or write to us directly: a person replies within one working day."
+faq:
+  - q: "Is the check really free?"
+    a: "Yes. You see your result straight away, without giving an email address. If you want the plan, we write it for free and without obligation."
+  - q: "What happens with my answers?"
+    a: "The check is calculated in your browser. We only receive your answers when you send the form, and we use them only to reply to you. No newsletter, no advertising."
+  - q: "Do I have to book a call?"
+    a: "No. You get the plan by email. If an idea fits, we map it in a free 30-minute call and give you a fixed price, or an honest answer if it wouldn’t pay off."
 ---
 
 ## What happens next
 
-1. **A 30-minute call** about the decision that costs your team the most time.
-2. **A map of that decision**: who makes it, how often, with which information, and what it costs today.
-3. **A fixed price** to automate it, and an honest answer if it wouldn’t pay off.
+1. **We read your answers or your message.** A person, not a bot.
+2. **Within one working day** you get a reply by email, with concrete ideas.
+3. **A free 30-minute call** if an idea fits: we map the process and give you a fixed price to automate it, or an honest answer if it wouldn’t pay off.
 
 We work in English, German and Bulgarian.

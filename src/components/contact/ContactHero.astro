@@ -1,0 +1,410 @@
+---
+// Contact page hero: the page heading on the left, the "How can we help?" card on the right.
+// The card offers two paths: the 7-question automation check (instant result, then the
+// visitor can request a free plan) or a short message. Logic lives in check.ts.
+import type { Lang } from '../../config/site';
+import { site } from '../../config/site';
+import { t } from '../../i18n/ui';
+import { absolute, href, pagesByKeys } from '../../lib/pages';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import RadioStep from './RadioStep.astro';
+import { checkCopy, model, QUESTIONS } from './check-data';
+import './check.css';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  crumbs: { name: string; path: string }[];
+  eyebrow?: string;
+  h1: string;
+  lead?: string;
+}
+const { lang, path, crumbs, eyebrow, h1, lead } = Astro.props;
+const c = checkCopy[lang];
+const en = checkCopy.en;
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? '');
+
+// Real pages in this language, used as proof and "see how it works" links on the result.
+const casePages = await pagesByKeys([...new Set(Object.values(model.industryCase))] as string[], lang);
+const solutionPages = await pagesByKeys([...new Set(Object.values(model.taskPage))] as string[], lang);
+const cases = Object.fromEntries(
+  casePages.map((p) => [
+    p.data.key,
+    {
+      title: p.data.nav,
+      path: p.data.path,
+      value: p.data.results?.[0]?.value ?? '',
+      label: p.data.results?.[0]?.label ?? p.data.summary ?? '',
+    },
+  ]),
+);
+const pages = Object.fromEntries(solutionPages.map((p) => [p.data.key, { title: p.data.nav, path: p.data.path }]));
+const casesHub = await href('case-studies', lang);
+const privacyPath = await href('privacy', lang);
+
+// Everything the browser needs. Submissions use English labels so every enquiry reads the same.
+const data = {
+  lang,
+  htmlLang: t(lang).htmlLang,
+  email: site.email,
+  formKey: site.formAccessKey,
+  pageUrl: absolute(path),
+  shareUrl: `${absolute(path)}#check`,
+  questions: QUESTIONS,
+  model,
+  copy: {
+    nav: c.nav,
+    q: { industry: c.q.industry.options, size: c.q.size.options, hours: c.q.hours.options },
+    tasks: c.tasks,
+    result: c.result,
+    lead: c.lead,
+    sent: c.sent,
+  },
+  en: {
+    industry: en.q.industry.options,
+    size: en.q.size.options,
+    tasks: Object.fromEntries(Object.entries(en.tasks).map(([k, v]) => [k, v.label])),
+    hours: en.q.hours.options,
+    data: en.q.data.options,
+    flow: en.q.flow.options,
+    goal: en.q.goal.options,
+    timing: en.lead.timingOptions,
+    archetypes: Object.fromEntries(Object.entries(en.result.archetypes).map(([k, v]) => [k, v.name])),
+  },
+  cases,
+  pages,
+  casesHub,
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+
+const icons: Record<string, string> = {
+  truck: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/>',
+  pump: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h4"/>',
+  cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/>',
+  factory: '<path d="M2 21h20"/><path d="M4 21V9l6 4V9l6 4V4h4v17"/><path d="M8 17h2M13 17h2"/>',
+  car: '<path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2"/><path d="M7 14h.01M17 14h.01"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  building: '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M2 21h20"/><path d="M8 7h4M8 11h4M8 15h4"/>',
+  bed: '<path d="M3 18V6"/><path d="M3 14h18v4"/><path d="M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/>',
+  code: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/>',
+  dots: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  arrow: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+  back: '<path d="M15 18l-6-6 6-6"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+};
+const svg = (name: string, cls = '') =>
+  `<svg class="ck-i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+
+const opts = (q: 'size' | 'hours' | 'flow' | 'goal', ids: string[]): [string, string][] =>
+  ids.map((id) => [id, c.q[q].options[id]]);
+const optionalTag = `(${c.lead.optional})`;
+---
+
+<div class="contact-hero">
+  <div class="contact-hero__copy">
+    <div class="contact-hero__head">
+      <Breadcrumbs lang={lang} items={crumbs} />
+      {eyebrow && <p class="eyebrow" style="margin-top:20px">{eyebrow}</p>}
+      <h1 class="h1">{h1}</h1>
+      {lead && <p class="lead lead--lg">{lead}</p>}
+    </div>
+    <div class="contact-hero__trust">
+      <ul class="ck-trust">
+        {c.trust.map((item) => <li><Fragment set:html={svg('check')} />{item}</li>)}
+      </ul>
+      <p class="ck-mail"><Fragment set:html={svg('mail')} />{c.emailLead} <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      {site.bookingUrl && (
+        <p class="ck-mail"><Fragment set:html={svg('calendar')} /><a href={site.bookingUrl} rel="noopener">{t(lang).bookCall}</a></p>
+      )}
+    </div>
+  </div>
+
+  <div class="ck" id="check" data-ck>
+    <div class="ck__bar" data-ck-bar hidden>
+      <button type="button" class="ck__back" data-ck-back><Fragment set:html={svg('back')} /><span>{c.nav.back}</span></button>
+      <p class="ck__count" data-ck-count aria-live="polite"></p>
+      <div class="ck__track" data-ck-track role="progressbar" aria-label={c.nav.progress} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-ck-fill></span></div>
+    </div>
+
+    <div class="ck__body">
+      <!-- Start: pick a path -->
+      <div class="ck__step" data-step="start">
+        <h2 class="ck-q" tabindex="-1">{c.start.title}</h2>
+        <div class="ck-paths">
+          <button type="button" class="ck-path ck-path--main" data-go="industry">
+            <span class="ck-path__badge">{c.start.recommended}</span>
+            <span class="ck-path__icon" set:html={svg('bolt')} />
+            <span class="ck-path__body">
+              <span class="ck-path__title">{c.start.check.title}</span>
+              <span class="ck-path__text">{c.start.check.text}</span>
+              <span class="ck-path__meta">{c.start.check.meta.map((m) => <span>{m}</span>)}</span>
+            </span>
+            <span class="ck-path__go" set:html={svg('arrow')} />
+          </button>
+          <button type="button" class="ck-path" data-go="message">
+            <span class="ck-path__icon" set:html={svg('mail')} />
+            <span class="ck-path__body">
+              <span class="ck-path__title">{c.start.message.title}</span>
+              <span class="ck-path__text">{c.start.message.text}</span>
+              <span class="ck-path__meta">{c.start.message.meta.map((m) => <span>{m}</span>)}</span>
+            </span>
+            <span class="ck-path__go" set:html={svg('arrow')} />
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Industry -->
+      <fieldset class="ck__step" data-step="industry" data-q="industry" data-single hidden>
+        <legend class="ck-legend"><span class="ck-q" tabindex="-1">{c.q.industry.title}</span></legend>
+        <div class="ck-opts ck-opts--tiles">
+          {model.industries.map((i) => (
+            <label class="ck-opt ck-opt--tile">
+              <input type="radio" name="ck-industry" value={i.id} />
+              <span class="ck-opt__icon" set:html={svg(i.icon)} />
+              <span class="ck-opt__label">{c.q.industry.options[i.id]}</span>
+            </label>
+          ))}
+        </div>
+        <div class="ck__actions">
+          <button type="button" class="btn btn--primary ck-next" data-ck-next hidden>{c.nav.next}<Fragment set:html={svg('arrow')} /></button>
+          <button type="button" class="ck-link" data-go="message">{c.nav.orWrite}</button>
+        </div>
+      </fieldset>
+
+      <!-- 2. Team size -->
+      <RadioStep q="size" title={c.q.size.title} options={opts('size', model.sizes)} next={c.nav.next} arrow={svg('arrow')} />
+
+      <!-- 3. Recurring tasks: the list is filled for the chosen industry by check.ts -->
+      <fieldset class="ck__step" data-step="tasks" data-q="tasks" hidden>
+        <legend class="ck-legend"><span class="ck-q" tabindex="-1">{c.q.tasks.title}</span></legend>
+        <p class="ck-hint"><span class="ck-tailored">{c.nav.tailored} <b data-ck-tailored></b></span> {c.q.tasks.hint}</p>
+        <div class="ck-opts" data-ck-tasks>
+          <label class="ck-opt" data-ck-other-opt>
+            <input type="checkbox" name="ck-tasks" value="other" />
+            <span class="ck-opt__mark" aria-hidden="true"></span>
+            <span class="ck-opt__label">{c.q.tasks.other}</span>
+          </label>
+        </div>
+        <div class="ck-field ck-other" data-ck-other hidden>
+          <label for="ck-other-text">{c.q.tasks.otherLabel}</label>
+          <input id="ck-other-text" type="text" maxlength="140" autocomplete="off" data-ck-other-text />
+        </div>
+        <div class="ck__actions">
+          <button type="button" class="btn btn--primary ck-next" data-ck-next>{c.nav.next}<Fragment set:html={svg('arrow')} /></button>
+          <p class="ck-err" data-ck-pick hidden>{c.nav.pickOne}</p>
+        </div>
+      </fieldset>
+
+      <!-- 4. Hours per week -->
+      <RadioStep q="hours" title={c.q.hours.title} hint={c.q.hours.hint} options={opts('hours', model.hours)} next={c.nav.next} arrow={svg('arrow')} />
+
+      <!-- 5. Where the information lives -->
+      <fieldset class="ck__step" data-step="data" data-q="data" hidden>
+        <legend class="ck-legend"><span class="ck-q" tabindex="-1">{c.q.data.title}</span></legend>
+        <p class="ck-hint">{c.q.data.hint}</p>
+        <div class="ck-opts">
+          {model.data.map((id) => (
+            <label class="ck-opt">
+              <input type="checkbox" name="ck-data" value={id} />
+              <span class="ck-opt__mark" aria-hidden="true"></span>
+              <span class="ck-opt__label">{c.q.data.options[id]}</span>
+            </label>
+          ))}
+        </div>
+        <div class="ck__actions">
+          <button type="button" class="btn btn--primary ck-next" data-ck-next>{c.nav.next}<Fragment set:html={svg('arrow')} /></button>
+          <p class="ck-err" data-ck-pick hidden>{c.nav.pickOne}</p>
+        </div>
+      </fieldset>
+
+      <!-- 6. How systems are connected, 7. What the time is for -->
+      <RadioStep q="flow" title={c.q.flow.title} options={opts('flow', model.flow)} next={c.nav.next} arrow={svg('arrow')} />
+      <RadioStep q="goal" title={c.q.goal.title} options={opts('goal', model.goals)} next={c.nav.next} arrow={svg('arrow')} />
+
+      <!-- Analysing -->
+      <div class="ck__step ck-analysing" data-step="analysing" hidden>
+        <div class="ck-spin" aria-hidden="true"></div>
+        <h2 class="ck-q" tabindex="-1">{c.analysing.title}</h2>
+        <ul class="ck-lines">
+          {c.analysing.lines.map((l) => <li><span class="ck-lines__tick" set:html={svg('check')} />{l}</li>)}
+        </ul>
+      </div>
+
+      <!-- Result and plan request -->
+      <div class="ck__step ck-res" data-step="result" hidden>
+        <div class="ck-res__head">
+          <div class="ck-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ck-ring__bg" cx="60" cy="60" r="52" />
+              <circle class="ck-ring__fg" cx="60" cy="60" r="52" data-ck-ring />
+            </svg>
+            <p class="ck-ring__num"><span data-ck-score>0</span><small>/100</small></p>
+          </div>
+          <div class="ck-res__title">
+            <p class="ck-res__eyebrow">{c.result.eyebrow}</p>
+            <h2 class="ck-res__name" tabindex="-1" data-ck-arch></h2>
+            <p class="ck-res__label">{c.result.scoreLabel}: <b data-ck-band></b></p>
+          </div>
+          <p class="ck-res__text" data-ck-arch-text></p>
+          <div class="ck-bars">
+            <div class="ck-bar"><span>{c.result.barWork}</span><b data-ck-p></b><i><span data-ck-pbar></span></i></div>
+            <div class="ck-bar"><span>{c.result.barReady}</span><b data-ck-r></b><i><span data-ck-rbar></span></i></div>
+          </div>
+        </div>
+
+        <div class="ck-res__block">
+          <h3 class="ck-sub">{c.result.timeTitle}</h3>
+          <div class="ck-stats">
+            <div class="ck-stat"><b data-ck-hours></b><span>{c.result.perWeek}</span></div>
+            <div class="ck-stat"><b data-ck-days></b><span>{c.result.perYear}</span></div>
+            <div class="ck-stat ck-stat--money"><b data-ck-money></b><span>{c.result.perYearMoney}, <span data-ck-ratenote></span></span></div>
+          </div>
+          <label class="ck-rate">
+            <span>{c.result.rateLabel}</span>
+            <input type="range" min="8" max="120" step="1" data-ck-rate />
+          </label>
+          <p class="ck-goal" data-ck-goal></p>
+        </div>
+
+        <div class="ck-res__block">
+          <h3 class="ck-sub">{c.result.oppTitle}</h3>
+          <ol class="ck-opps" data-ck-opps></ol>
+        </div>
+
+        <a class="ck-proof" href={casesHub} data-ck-proof>
+          <span class="ck-proof__eyebrow" data-ck-proof-eyebrow></span>
+          <span class="ck-proof__title" data-ck-proof-title></span>
+          <span class="ck-proof__stat" data-ck-proof-stat></span>
+          <span class="ck-proof__link"><span data-ck-proof-link></span><Fragment set:html={svg('arrow')} /></span>
+        </a>
+
+        <form class="ck-form ck-form--lead" data-ck-form="lead" novalidate>
+          <h3 class="ck-form__title">{c.lead.title}</h3>
+          <p class="ck-form__text">{c.lead.text}</p>
+          <p class="ck-chips"><span class="ck-chips__label">{c.lead.basedOn}</span><span data-ck-chips></span></p>
+          <div class="ck-grid">
+            <div class="ck-field">
+              <label for="ck-lead-name">{c.lead.name}</label>
+              <input id="ck-lead-name" name="name" type="text" autocomplete="name" required data-req aria-describedby="ck-lead-name-err" />
+              <p class="ck-field__err" id="ck-lead-name-err" hidden></p>
+            </div>
+            <div class="ck-field">
+              <label for="ck-lead-email">{c.lead.email}</label>
+              <input id="ck-lead-email" name="email" type="email" autocomplete="email" inputmode="email" required data-req aria-describedby="ck-lead-email-err" />
+              <p class="ck-field__err" id="ck-lead-email-err" hidden></p>
+            </div>
+            <div class="ck-field">
+              <label for="ck-lead-company">{c.lead.company} <span class="ck-optional">{optionalTag}</span></label>
+              <input id="ck-lead-company" name="company" type="text" autocomplete="organization" />
+            </div>
+            <div class="ck-field">
+              <label for="ck-lead-phone">{c.lead.phone} <span class="ck-optional">{optionalTag}</span></label>
+              <input id="ck-lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+          </div>
+          <fieldset class="ck-timing">
+            <legend>{c.lead.timing} <span class="ck-optional">{optionalTag}</span></legend>
+            <div class="ck-pills">
+              {model.timing.map((id) => (
+                <label class="ck-pill"><input type="radio" name="timing" value={id} /><span>{c.lead.timingOptions[id]}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <details class="ck-notebox">
+            <summary><Fragment set:html={svg('plus')} />{c.lead.addNote}</summary>
+            <div class="ck-field">
+              <label for="ck-lead-note">{c.lead.note}</label>
+              <textarea id="ck-lead-note" name="note" rows="3" maxlength="2000"></textarea>
+            </div>
+          </details>
+          <input class="ck-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn--accent btn--lg ck-submit" data-label={c.lead.submit}>{c.lead.submit}<Fragment set:html={svg('arrow')} /></button>
+          <p class="ck-err ck-err--send" role="alert" data-ck-send-err hidden></p>
+          <p class="ck-fine">{c.lead.fine} <a href={privacyPath}>{c.lead.privacy}</a></p>
+        </form>
+
+        <p class="ck-estimate">{c.result.estimateNote}</p>
+        <p class="ck-retake"><button type="button" class="ck-link" data-go="industry">{c.result.retake}</button></p>
+      </div>
+
+      <!-- Direct message -->
+      <div class="ck__step" data-step="message" hidden>
+        <h2 class="ck-q" tabindex="-1">{c.message.title}</h2>
+        <p class="ck-hint">{c.message.text}</p>
+        <form class="ck-form" data-ck-form="message" novalidate>
+          <div class="ck-grid">
+            <div class="ck-field">
+              <label for="ck-msg-name">{c.lead.name}</label>
+              <input id="ck-msg-name" name="name" type="text" autocomplete="name" required data-req aria-describedby="ck-msg-name-err" />
+              <p class="ck-field__err" id="ck-msg-name-err" hidden></p>
+            </div>
+            <div class="ck-field">
+              <label for="ck-msg-email">{c.lead.email}</label>
+              <input id="ck-msg-email" name="email" type="email" autocomplete="email" inputmode="email" required data-req aria-describedby="ck-msg-email-err" />
+              <p class="ck-field__err" id="ck-msg-email-err" hidden></p>
+            </div>
+          </div>
+          <div class="ck-field">
+            <label for="ck-msg-company">{c.lead.company} <span class="ck-optional">{optionalTag}</span></label>
+            <input id="ck-msg-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="ck-field">
+            <label for="ck-msg-text">{c.message.label}</label>
+            <textarea id="ck-msg-text" name="message" rows="5" maxlength="4000" placeholder={c.message.placeholder} required data-req aria-describedby="ck-msg-text-err"></textarea>
+            <p class="ck-field__err" id="ck-msg-text-err" hidden></p>
+          </div>
+          <input class="ck-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn--primary btn--lg ck-submit" data-label={c.message.submit}>{c.message.submit}<Fragment set:html={svg('arrow')} /></button>
+          <p class="ck-err ck-err--send" role="alert" data-ck-send-err hidden></p>
+          <p class="ck-fine">{c.lead.fine} <a href={privacyPath}>{c.lead.privacy}</a></p>
+        </form>
+        <p class="ck-retake"><button type="button" class="ck-link" data-go="industry">{c.nav.orCheck}</button></p>
+      </div>
+
+      <!-- Sent -->
+      <div class="ck__step ck-sent" data-step="sent" hidden>
+        <div class="ck-sent__icon" set:html={svg('check')} />
+        <h2 class="ck-q" tabindex="-1" data-ck-sent-title></h2>
+        <p class="ck-hint" data-ck-sent-text></p>
+        <div class="ck-mailbox" data-ck-mailbox hidden>
+          <p data-ck-mail-fallback></p>
+          <pre data-ck-mail-text></pre>
+          <button type="button" class="btn btn--secondary btn--sm" data-ck-copy><Fragment set:html={svg('copy')} /><span>{c.sent.copyText}</span></button>
+        </div>
+        <ol class="ck-steps">
+          {c.sent.next.map((n) => <li>{n}</li>)}
+        </ol>
+        <p class="ck-tip">{fill(c.sent.tip, { email: site.email })}</p>
+        <div class="ck-share">
+          <p data-ck-share-title>{c.sent.shareTitle}</p>
+          <button type="button" class="btn btn--secondary" data-ck-share><Fragment set:html={svg('share')} /><span>{c.sent.shareBtn}</span></button>
+          <button type="button" class="btn btn--primary" data-go="industry" data-ck-sent-check hidden>{c.sent.checkCta}<Fragment set:html={svg('arrow')} /></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ck-sticky" data-ck-sticky hidden>
+      <button type="button" class="btn btn--accent btn--lg" data-ck-jump>{c.lead.sticky}<Fragment set:html={svg('arrow')} /></button>
+    </div>
+
+    <script type="application/json" data-ck-data set:html={json} />
+  </div>
+  <noscript>
+    <style>.ck{display:none}</style>
+    <div class="ck-noscript">
+      <p>{fill(c.noscript, { email: site.email })}</p>
+      <a class="btn btn--primary" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </noscript>
+</div>
+
+<script>
+  import { initCheck } from './check';
+  document.querySelectorAll<HTMLElement>('[data-ck]').forEach(initCheck);
+</script>

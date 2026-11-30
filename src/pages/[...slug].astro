@@ -20,7 +20,9 @@ const { page } = Astro.props;
 const d = page.data;
 const alts = await alternates(page);
 const crumbs = await breadcrumbs(page);
-const schema = pageSchema(page, crumbs, absolute(`/og/${d.lang}.png`));
+// The contact page is shared on social media as the automation check: own preview image.
+const ogImagePath = d.key === 'contact' ? `/og/contact-${d.lang}.png` : `/og/${d.lang}.png`;
+const schema = pageSchema(page, crumbs, absolute(ogImagePath));
 ---
 
 <Base
@@ -32,6 +34,7 @@ const schema = pageSchema(page, crumbs, absolute(`/og/${d.lang}.png`));
   noindex={d.noindex}
   schema={schema}
   ogType={d.type === 'case' ? 'article' : 'website'}
+  ogImagePath={ogImagePath}
 >
   {d.type === 'home' ? <HomePage page={page} /> : <DetailPage page={page} crumbs={crumbs} />}
 </Base>

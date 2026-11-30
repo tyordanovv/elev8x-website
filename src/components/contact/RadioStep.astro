@@ -1,0 +1,30 @@
+---
+// One single-choice question of the automation check. Picking an answer moves on by itself;
+// the Continue button only shows once an answer is picked (e.g. after going back).
+interface Props {
+  q: string;
+  title: string;
+  hint?: string;
+  options: [string, string][];
+  next: string;
+  arrow: string;
+}
+const { q, title, hint, options, next, arrow } = Astro.props;
+---
+
+<fieldset class="ck__step" data-step={q} data-q={q} data-single hidden>
+  <legend class="ck-legend"><span class="ck-q" tabindex="-1">{title}</span></legend>
+  {hint && <p class="ck-hint">{hint}</p>}
+  <div class="ck-opts">
+    {options.map(([id, label]) => (
+      <label class="ck-opt">
+        <input type="radio" name={`ck-${q}`} value={id} />
+        <span class="ck-opt__mark ck-opt__mark--radio" aria-hidden="true"></span>
+        <span class="ck-opt__label">{label}</span>
+      </label>
+    ))}
+  </div>
+  <div class="ck__actions">
+    <button type="button" class="btn btn--primary ck-next" data-ck-next hidden>{next}<Fragment set:html={arrow} /></button>
+  </div>
+</fieldset>
