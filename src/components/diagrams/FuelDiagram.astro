@@ -1,0 +1,182 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'How the digital worker runs the fuel-station back office',
+    site: 'Site',
+    report: 'Daily report',
+    note: 'Paper delivery note',
+    cash: 'Cash collection',
+    dw: 'Digital worker',
+    running: 'Running',
+    dwSub: 'Runs the back office for both sites, every day',
+    replaces: 'Replaces',
+    excel: 'Excel tables',
+    imports: 'Manual imports',
+    reads: 'Reads every report, delivery note and cash collection',
+    tracks: 'Tracks all data coming in from both sites',
+    keeps: 'Keeps stock, sales, deliveries and cash in one place',
+    prepares: 'Prepares petrol and diesel orders',
+    routine: 'Done on its own',
+    booked: 'Deliveries booked and matched',
+    recorded: 'Cash collections recorded',
+    flagged: 'Stock and cash gaps flagged',
+    summary: 'Morning summary to the manager',
+    summaryText: 'Reports, deliveries, cash and stock for both sites in one message.',
+    check: '1 thing to check: Site 2, diesel stock',
+    order: 'Petrol or diesel order',
+    orderText: 'Prepared and ready to send',
+    critical: 'Critical task',
+    gate: 'Manager approves',
+    gateNote: 'Only critical tasks wait for a person',
+    sent: 'Order sent',
+    sentText: 'to the supplier',
+  },
+  de: {
+    label: 'So führt der digitale Mitarbeiter das Tankstellen-Backoffice',
+    site: 'Standort',
+    report: 'Tagesbericht',
+    note: 'Lieferschein auf Papier',
+    cash: 'Bargeldabholung',
+    dw: 'Digitaler Mitarbeiter',
+    running: 'Läuft',
+    dwSub: 'Führt das Backoffice beider Standorte, jeden Tag',
+    replaces: 'Ersetzt',
+    excel: 'Excel-Tabellen',
+    imports: 'Manuelle Importe',
+    reads: 'Liest jeden Bericht, Lieferschein und jede Bargeldabholung',
+    tracks: 'Erfasst alle Daten beider Standorte',
+    keeps: 'Bestand, Verkäufe, Lieferungen und Kasse an einem Ort',
+    prepares: 'Bereitet Benzin- und Dieselbestellungen vor',
+    routine: 'Erledigt sich von selbst',
+    booked: 'Lieferungen gebucht und abgeglichen',
+    recorded: 'Bargeldabholungen erfasst',
+    flagged: 'Bestands- und Kassendifferenzen gemeldet',
+    summary: 'Morgenbericht an die Leitung',
+    summaryText: 'Berichte, Lieferungen, Kasse und Bestand beider Standorte in einer Nachricht.',
+    check: '1 Punkt zu prüfen: Standort 2, Dieselbestand',
+    order: 'Benzin- oder Dieselbestellung',
+    orderText: 'Vorbereitet und bereit zum Versand',
+    critical: 'Kritische Aufgabe',
+    gate: 'Leitung gibt frei',
+    gateNote: 'Nur kritische Aufgaben warten auf einen Menschen',
+    sent: 'Bestellung gesendet',
+    sentText: 'an den Lieferanten',
+  },
+  bg: {
+    label: 'Как дигиталният работник води бек офиса на бензиностанциите',
+    site: 'Обект',
+    report: 'Дневен отчет',
+    note: 'Хартиен документ за доставка',
+    cash: 'Инкасо',
+    dw: 'Дигитален работник',
+    running: 'Работи',
+    dwSub: 'Води бек офиса на двата обекта, всеки ден',
+    replaces: 'Заменя',
+    excel: 'Excel таблици',
+    imports: 'Ръчно въвеждане',
+    reads: 'Чете всеки отчет, документ за доставка и инкасо',
+    tracks: 'Следи всички данни от двата обекта',
+    keeps: 'Наличности, продажби, доставки и каса на едно място',
+    prepares: 'Подготвя поръчките за бензин и дизел',
+    routine: 'Става автоматично',
+    booked: 'Доставките са заведени и сверени',
+    recorded: 'Инкасото е записано',
+    flagged: 'Разликите в наличности и каса са отбелязани',
+    summary: 'Сутрешно резюме за управителя',
+    summaryText: 'Отчети, доставки, каса и наличности за двата обекта в едно съобщение.',
+    check: '1 нещо за проверка: обект 2, наличност дизел',
+    order: 'Поръчка за бензин или дизел',
+    orderText: 'Подготвена и готова за изпращане',
+    critical: 'Критична задача',
+    gate: 'Управителят одобрява',
+    gateNote: 'Само критичните задачи чакат човек',
+    sent: 'Поръчката е изпратена',
+    sentText: 'до доставчика',
+  },
+}[lang];
+
+const edges: Edge[] = [
+  { from: 's1', to: 'dw', only: 'wide' },
+  { from: 's2', to: 'dw', only: 'wide' },
+  { from: 'sites', to: 'dw', only: 'narrow' },
+  { from: 'dw', to: 'rt', tone: 'done' },
+  { from: 'dw', to: 'ord', only: 'wide' },
+  { from: 'rt', to: 'sum', tone: 'done' },
+  { from: 'ord', to: 'gate' },
+  { from: 'gate', to: 'sent', tone: 'done' },
+];
+const sites = [1, 2];
+---
+
+<Dg name="fuel" label={T.label} edges={edges}>
+  <div class="dg-pair n-sites" data-n="sites">
+    {sites.map((n) => (
+      <div class={`dg-card dg-card--in n-s${n}`} data-n={`s${n}`}>
+        <p class="dg-title dg-title--icon"><I name="pump" />{T.site} {n}</p>
+        <ul class="dg-list">
+          <li><I name="file" size={14} />{T.report}</li>
+          <li><I name="truck" size={14} />{T.note}</li>
+          <li><I name="cash" size={14} />{T.cash}</li>
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="dg-card dg-card--hero n-dw" data-n="dw">
+    <p class="dg-head">
+      <span class="dg-title dg-title--lg dg-title--icon"><I name="activity" size={20} />{T.dw}</span>
+      <span class="dg-live">{T.running}</span>
+    </p>
+    <p class="dg-sub">{T.dwSub}</p>
+    <p class="dg-replaces">
+      <span>{T.replaces}</span><s class="dg-strike">{T.excel}</s><s class="dg-strike">{T.imports}</s>
+    </p>
+    <ul class="dg-list dg-list--rule">
+      <li><I name="doc" />{T.reads}</li>
+      <li><I name="flow" />{T.tracks}</li>
+      <li><I name="db" />{T.keeps}</li>
+      <li><I name="pump" />{T.prepares}</li>
+    </ul>
+  </div>
+
+  <div class="dg-card dg-card--done n-rt" data-n="rt">
+    <p class="dg-title">{T.routine}</p>
+    <ul class="dg-list dg-list--ok">
+      <li><I name="ok" />{T.booked}</li>
+      <li><I name="ok" />{T.recorded}</li>
+      <li><I name="ok" />{T.flagged}</li>
+    </ul>
+  </div>
+
+  <div class="dg-card n-sum" data-n="sum">
+    <p class="dg-title dg-title--icon"><I name="mail" />{T.summary}</p>
+    <p class="dg-text">{T.summaryText}</p>
+    <p class="dg-flag">{T.check}</p>
+  </div>
+
+  <div class="dg-card n-ord" data-n="ord">
+    <p class="dg-title dg-title--icon"><I name="pump" />{T.order}</p>
+    <p class="dg-text">{T.orderText}</p>
+    <p class="dg-tag dg-tag--amber">{T.critical}</p>
+  </div>
+
+  <div class="dg-gate-wrap n-gate">
+    <p class="dg-gate" data-n="gate"><I name="person" />{T.gate}</p>
+    <p class="dg-gate-note">{T.gateNote}</p>
+  </div>
+
+  <div class="dg-card dg-card--done n-sent" data-n="sent">
+    <p class="dg-title dg-title--icon"><I name="okFilled" size={18} />{T.sent}</p>
+    <p class="dg-text">{T.sentText}</p>
+  </div>
+</Dg>

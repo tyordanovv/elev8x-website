@@ -5,12 +5,12 @@ type: service
 path: /de/leistungen/digitaler-mitarbeiter/
 parent: services
 order: 2
-title: "Digitaler Mitarbeiter: ein KI-Kollege für alle Prozesse | Elev8x"
+title: "Digitaler Mitarbeiter: überwacht jeden Prozess und berichtet | Elev8x"
 description: "Der digitale Mitarbeiter von Elev8x überwacht jede Automatisierung und jeden KI-Agenten, leitet echte Ausnahmen weiter und berichtet Ihren Führungskräften täglich."
 nav: "Digitaler Mitarbeiter"
-summary: "Ein KI-Kollege über all Ihren Automatisierungen: Er überwacht, leitet Ausnahmen weiter, steuert Agenten und berichtet Ihren Führungskräften."
+summary: "Steht über all Ihren Automatisierungen: Er überwacht, leitet Ausnahmen weiter, steuert Agenten und berichtet Ihren Führungskräften."
 eyebrow: "Leistung"
-h1: "Der digitale Mitarbeiter: ein KI-Kollege, der jeden Prozess im Blick hat"
+h1: "Der digitale Mitarbeiter überwacht jeden Prozess und berichtet Ihnen"
 lead: "Je mehr Automatisierungen laufen, desto wichtiger ist, dass jemand sie im Blick behält. Ihr digitaler Mitarbeiter prüft jeden Lauf, gibt Ausnahmen an die richtige Person weiter, übergibt Aufgaben an KI-Agenten und schickt Ihren Führungskräften jeden Tag einen kurzen Bericht. Wir richten ihn ein und betreuen ihn für Sie."
 badge: "Im Einsatz bei Autolensio: vom Kundengespräch bis zum ausgerollten Fix"
 steps:
@@ -34,10 +34,10 @@ faq:
 
 ## Was das für Ihr Unternehmen bedeutet
 
-- **Ein kurzer Bericht statt fünf Dashboards.** Führungskräfte lesen in klarer Sprache, was entschieden wurde und was sie braucht.
-- **Probleme werden erkannt, wenn sie entstehen**, nicht erst, wenn ein Kunde sich beschwert.
-- **Jede Entscheidung ist nachvollziehbar**: die Eingabe, die Regel oder das Modell, das Ergebnis und wer sie freigegeben hat.
-- **Wachstum ohne mehr Kontrollaufwand.** Neue Automatisierungen berichten an denselben digitalen Mitarbeiter, die zehnte kostet Ihre Führungskräfte nicht mehr Zeit als die erste.
+- Ein kurzer Bericht statt fünf Dashboards. Führungskräfte lesen in klarer Sprache, was entschieden wurde und was sie braucht.
+- Probleme werden erkannt, wenn sie entstehen, nicht erst, wenn ein Kunde sich beschwert.
+- Jede Entscheidung ist nachvollziehbar: die Eingabe, die Regel oder das Modell, das Ergebnis und wer sie freigegeben hat.
+- Wachstum ohne mehr Kontrollaufwand. Neue Automatisierungen berichten an denselben digitalen Mitarbeiter, die zehnte kostet Ihre Führungskräfte nicht mehr Zeit als die erste.
 
 ## Er steuert auch KI-Agenten
 

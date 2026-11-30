@@ -1,0 +1,128 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'How customer calls turn into released fixes',
+    mid: 'From call to release',
+    strike: 'Writing tasks by hand',
+    call: 'Customer call',
+    callText: 'Your customer manager talks to a dealer',
+    tasks: 'Tasks created for you',
+    tasksText: 'From the conversation. No one writes them by hand.',
+    approve: 'Manager approves',
+    approveText: 'Accepts or adjusts each task before anything is built',
+    impl: 'Implemented by AI',
+    steps: ['Written', 'Tested', 'Live'],
+    benefits: ['No tasks written by hand', 'AI builds and tests the routine fixes', 'The customer manager stays with customers'],
+    stripLabel: 'Every new sign-up',
+    strip: [
+      ['Welcome email', 'As soon as they register'],
+      ['Follow-ups', 'Based on what each user searches'],
+      ['Suggested searches', 'By email and in the app'],
+    ],
+  },
+  de: {
+    label: 'So werden aus Kundengesprächen ausgelieferte Fixes',
+    mid: 'Vom Gespräch zum Release',
+    strike: 'Aufgaben von Hand schreiben',
+    call: 'Kundengespräch',
+    callText: 'Ihr Customer Manager spricht mit einem Händler',
+    tasks: 'Aufgaben automatisch erstellt',
+    tasksText: 'Aus dem Gespräch. Niemand schreibt sie von Hand.',
+    approve: 'Customer Manager gibt frei',
+    approveText: 'Übernimmt oder ändert jede Aufgabe, bevor etwas gebaut wird',
+    impl: 'Von KI umgesetzt',
+    steps: ['Geschrieben', 'Getestet', 'Live'],
+    benefits: ['Keine Aufgaben mehr von Hand', 'KI baut und testet die Routine-Fixes', 'Der Customer Manager bleibt bei den Kunden'],
+    stripLabel: 'Jede neue Registrierung',
+    strip: [
+      ['Willkommens-E-Mail', 'Direkt nach der Registrierung'],
+      ['Folge-E-Mails', 'Passend zu dem, was jeder Nutzer sucht'],
+      ['Vorgeschlagene Suchen', 'Per E-Mail und in der App'],
+    ],
+  },
+  bg: {
+    label: 'Как разговорите с клиенти стават пуснати поправки',
+    mid: 'От разговор до пускане',
+    strike: 'Ръчно писане на задачи',
+    call: 'Разговор с клиент',
+    callText: 'Мениджърът по работа с клиенти говори с дилър',
+    tasks: 'Задачите се създават сами',
+    tasksText: 'От разговора. Никой не ги пише ръчно.',
+    approve: 'Мениджърът одобрява',
+    approveText: 'Приема или коригира всяка задача, преди нещо да се прави',
+    impl: 'Изпълнено от AI',
+    steps: ['Написано', 'Тествано', 'Пуснато'],
+    benefits: ['Без ръчно писане на задачи', 'AI прави и тества рутинните поправки', 'Мениджърът остава при клиентите'],
+    stripLabel: 'Всяка нова регистрация',
+    strip: [
+      ['Имейл за добре дошли', 'Веднага след регистрацията'],
+      ['Последващи имейли', 'Според това, което търси всеки потребител'],
+      ['Предложени търсения', 'По имейл и в приложението'],
+    ],
+  },
+}[lang];
+
+const loop: Edge[] = [
+  { from: 'call', to: 'tasks' },
+  { from: 'tasks', to: 'appr', ws: ['b', 't'] },
+  { from: 'appr', to: 'impl', ws: ['l', 'r'] },
+  { from: 'impl', to: 'call', ws: ['t', 'b'], tone: 'done', only: 'wide' },
+];
+const strip: Edge[] = [
+  { from: 'w1', to: 'w2' },
+  { from: 'w2', to: 'w3', tone: 'done' },
+];
+---
+
+<Dg name="loop" label={T.label} edges={loop}>
+  <div class="n-mid">
+    <p class="dg-mid">{T.mid}</p>
+    <s class="dg-strike">{T.strike}</s>
+  </div>
+
+  <div class="dg-card dg-card--in n-call" data-n="call">
+    <p class="dg-title dg-title--icon"><I name="phone" />{T.call}</p>
+    <p class="dg-text">{T.callText}</p>
+  </div>
+
+  <div class="dg-card n-tasks" data-n="tasks">
+    <p class="dg-title dg-title--icon"><I name="list" />{T.tasks}</p>
+    <p class="dg-text">{T.tasksText}</p>
+  </div>
+
+  <div class="dg-card dg-card--gate n-appr" data-n="appr">
+    <p class="dg-title dg-title--icon"><I name="person" />{T.approve}</p>
+    <p class="dg-text">{T.approveText}</p>
+  </div>
+
+  <div class="dg-card dg-card--done n-impl" data-n="impl">
+    <p class="dg-title dg-title--icon"><I name="okFilled" size={18} />{T.impl}</p>
+    <p class="dg-steps">{T.steps.map((s) => <span>{s}</span>)}</p>
+  </div>
+
+  <ul class="dg-benefits n-ben">
+    {T.benefits.map((b) => (
+      <li><I name="ok" size={18} /><span>{b}</span></li>
+    ))}
+  </ul>
+</Dg>
+
+<p class="dg-label dg-label--strip">{T.stripLabel}</p>
+<Dg name="strip" label={T.stripLabel} edges={strip}>
+  {T.strip.map(([title, text], i) => (
+    <div class={`dg-card ${i === 2 ? 'dg-card--done' : ''}`} data-n={`w${i + 1}`}>
+      <p class="dg-title">{title}</p>
+      <p class="dg-text">{text}</p>
+    </div>
+  ))}
+</Dg>

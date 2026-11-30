@@ -21,9 +21,9 @@ Pick the decision your team makes most often and with the clearest rules: a carr
 
 ## What every service includes
 
-- **A baseline before we build**, so the result is measured in hours and errors, not estimated.
-- **Guardrails agreed with you**: limits, approvals and fallbacks are set before anything runs on its own.
-- **The digital worker on top**, watching every run and sending your managers one short report in plain language.
-- **EU hosting** under a GDPR data processing agreement, or your own servers.
+- A baseline before we build, so the result is measured in hours and errors, not estimated.
+- Guardrails agreed with you: limits, approvals and fallbacks are set before anything runs on its own.
+- The digital worker on top, watching every run and sending your managers one short report in plain language.
+- EU hosting under a GDPR data processing agreement, or your own servers.
 
 > If an automation won’t save more than it costs, we tell you before you pay for anything.

@@ -43,7 +43,7 @@ const serviceCards = await Promise.all(
   <div class="hero__spot" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="hero-pill">{h.pill}</p>
+      {h.pill && <p class="hero-pill">{h.pill}</p>}
       <h1 class="h1 h1--hero">{h.h1[0]}<span class="mark">{h.h1[1]}</span>{h.h1[2]}</h1>
       <p class="lead lead--lg">{h.lead}</p>
       <div class="btn-row">

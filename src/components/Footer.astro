@@ -23,7 +23,7 @@ const cols = [
   { title: s.navServices, items: await links(['services', 'decision-automation', 'digital-worker', 'solutions']) },
   {
     title: s.navRoles,
-    items: await links(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success']),
+    items: await links(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success', 'claude-code']),
   },
   { title: s.navIndustries, items: await links(['industries', 'freight-forwarding', 'transport-companies', 'fuel-stations']) },
   { title: s.footerCompany, items: await links(['case-studies', 'how-we-work', 'about', 'contact', 'imprint', 'privacy']) },
@@ -38,7 +38,6 @@ const holder = site.legalName ? `${site.name} · ${legal.shortName}, ${legal.cit
   <div class="container footer__grid">
     <div class="footer__brand">
       <img src="/assets/elev8x-logo.svg" alt="Elev8x" width="90" height="32" loading="lazy" />
-      <p>{s.footerTagline}</p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
     {cols.map((c) => (

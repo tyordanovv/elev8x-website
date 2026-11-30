@@ -57,119 +57,6 @@ const frame = (w, h, body, blobs = '') => `<svg xmlns="http://www.w3.org/2000/sv
 </svg>
 `;
 
-// Freight forwarder: a truck, carrier quotes compared, and a clock showing 17 of 60 minutes.
-function freight() {
-  const W = 1200, H = 500;
-  const wedge = (cx, cy, r, minutes) => {
-    const a = (minutes / 60) * 2 * Math.PI;
-    const x = cx + r * Math.sin(a), y = cy - r * Math.cos(a);
-    return `<path d="M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)} Z" fill="${C.amberSoft}"/>`;
-  };
-  const quote = (x, y, chosen) =>
-    card(x, y, 270, 88) +
-    circle(x + 46, y + 44, 24, chosen ? C.amberSoft : C.blueSoft) +
-    rect(x + 34, y + 36, 24, 14, 4, chosen ? C.amber : C.blue) +
-    bars(x + 88, y + 28, [chosen ? 120 : 140, 80], 22, C.line, 11) +
-    (chosen ? tick(x + 236, y + 44, 20) : rect(x + 214, y + 36, 40, 16, 8, C.line));
-  const body = `
-  ${rect(0, 404, W, 96, 0, C.ground)}
-  ${Array.from({ length: 12 }, (_, i) => rect(30 + i * 110, 448, 60, 7, 3.5, C.paper)).join('')}
-  ${rect(120, 206, 420, 176, 18, C.paper, 'filter="url(#lift)"')}
-  ${rect(120, 352, 420, 16, 0, C.amber)}
-  ${mark(330, 280, 104)}
-  ${rect(536, 340, 34, 22, 4, C.ink2)}
-  <path d="M566,384 L566,292 Q566,262 596,262 L660,262 Q684,262 694,284 L716,336 Q722,350 722,364 L722,384 Z" fill="${C.ink}"/>
-  <path d="M600,282 L652,282 Q664,282 669,292 L684,330 L600,330 Z" fill="${C.glass}"/>
-  ${rect(704, 350, 26, 22, 6, C.ink2)}
-  ${wheel(200, 392)}${wheel(282, 392)}${wheel(470, 392)}${wheel(644, 392)}
-  ${quote(800, 64, false)}
-  ${quote(836, 176, true)}
-  ${quote(800, 288, false)}
-  ${circle(700, 120, 64, C.paper, 'filter="url(#lift)"')}
-  ${wedge(700, 120, 50, 17)}
-  ${circle(700, 120, 50, 'none', `stroke="${C.ink}" stroke-width="5"`)}
-  <path d="M700,120 L700,82 M700,120 L728,132" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>
-  ${circle(700, 120, 6, C.ink)}
-  ${dots('M716,214 C736,250 760,262 790,262')}
-`;
-  const blobs = circle(1010, 110, 170, C.amberSoft, 'opacity="0.55"') + circle(150, 90, 90, '#EFE7DA');
-  return frame(W, H, body, blobs);
-}
-
-// Fuel-station group: the station, a fuel delivery, the cash collection and the morning report.
-function fuel() {
-  const W = 1200, H = 500;
-  const pump = (x) =>
-    rect(x, 268, 84, 140, 14, C.paper, 'filter="url(#lift)"') +
-    rect(x + 14, 286, 56, 32, 7, C.amberSoft) +
-    rect(x + 14, 330, 34, 10, 5, C.line) +
-    rect(x + 72, 330, 16, 40, 5, C.ink) +
-    `<path d="M88 370 Q100 420 64 420" transform="translate(${x} 0)" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`;
-  const coin = (cx, cy) => `<ellipse cx="${cx}" cy="${cy}" rx="30" ry="10" fill="${C.amber}"/><ellipse cx="${cx}" cy="${cy - 4}" rx="30" ry="10" fill="#FBBF55"/>`;
-  const body = `
-  ${rect(0, 408, W, 92, 0, C.ground)}
-  ${rect(86, 104, 568, 54, 14, C.ink)}
-  ${rect(86, 158, 568, 16, 0, C.amber)}
-  ${rect(146, 174, 22, 236, 0, C.grey)}${rect(572, 174, 22, 236, 0, C.grey)}
-  ${rect(230, 402, 320, 12, 6, C.grey)}
-  ${pump(258)}${pump(412)}
-  <path d="M690,316 C660,350 664,420 730,420 C796,420 800,350 770,316 Z" fill="#E7D5B5"/>
-  <path d="M700,300 L760,300 L748,320 L712,320 Z" fill="#E7D5B5"/>
-  ${rect(702, 310, 56, 12, 6, C.green)}
-  ${circle(730, 372, 22, C.paper, 'opacity="0.85"')}
-  ${rect(726, 358, 8, 28, 4, C.green)}
-  ${coin(642, 406)}${coin(642, 392)}${coin(642, 378)}
-  ${rect(812, 300, 268, 100, 50, C.paper, 'filter="url(#lift)"')}
-  ${rect(812, 344, 268, 14, 0, C.blueSoft)}
-  ${rect(1070, 352, 26, 22, 4, C.ink2)}
-  <path d="M1092,404 L1092,330 Q1092,314 1108,314 L1148,314 Q1164,314 1170,330 L1182,370 L1182,404 Z" fill="${C.amber}"/>
-  ${rect(1112, 328, 42, 28, 6, C.glass)}
-  ${wheel(866, 404, 26)}${wheel(1010, 404, 26)}${wheel(1140, 404, 26)}
-  ${card(880, 58, 220, 170)}
-  ${bars(908, 88, [110, 150, 130], 24, C.line, 11)}
-  ${rect(908, 168, 30, 36, 6, C.blueSoft)}${rect(948, 150, 30, 54, 6, C.amberSoft)}${rect(988, 132, 30, 72, 6, C.amber)}
-  ${tick(1082, 76, 22)}
-  ${dots('M1000,236 C1000,262 1000,272 990,292')}`;
-  const blobs = circle(340, 70, 150, C.amberSoft, 'opacity="0.5"') + circle(1100, 470, 120, '#EFE7DA');
-  return frame(W, H, body, blobs);
-}
-
-// Autolensio: a customer call becomes tasks, agents write and test the fix, the release goes out.
-function autolensio() {
-  const W = 1200, H = 500;
-  const task = (x, y, flag) =>
-    card(x, y, 240, 76) +
-    rect(x + 24, y + 26, 24, 24, 6, 'none', `stroke="${C.blue}" stroke-width="4"`) +
-    bars(x + 66, y + 22, [130, 90], 22, C.line, 11) +
-    circle(x + 214, y + 38, 9, flag);
-  const body = `
-  ${rect(0, 410, W, 90, 0, C.ground)}
-  <path d="M96,388 L96,346 Q96,322 120,318 L170,312 L214,262 Q226,250 244,250 L346,250 Q364,250 378,262 L428,312 L452,318 Q474,324 474,348 L474,388 Z" fill="${C.amber}"/>
-  <path d="M230,268 L298,268 L298,312 L194,312 Z M314,268 L344,268 Q352,268 358,274 L396,312 L314,312 Z" fill="${C.glass}"/>
-  ${rect(96, 360, 378, 14, 0, '#E89512')}
-  ${wheel(176, 392, 32)}${wheel(394, 392, 32)}
-  ${card(150, 70, 270, 120)}
-  <path d="M206,188 L224,226 L246,188 Z" fill="${C.paper}"/>
-  ${circle(200, 130, 26, C.blueSoft)}
-  <path d="M190,120 q2,-6 8,-4 l4,6 q2,4 -2,7 q4,8 12,12 q3,-4 7,-2 l6,4 q2,6 -4,8 q-20,0 -31,-31 z" fill="${C.blue}"/>
-  ${bars(244, 104, [140, 110, 80], 24, C.line, 11)}
-  ${task(520, 120, C.amber)}
-  ${task(520, 220, C.blue)}
-  ${task(520, 320, C.amber)}
-  ${rect(840, 92, 300, 210, 20, C.ink, 'filter="url(#lift)"')}
-  ${circle(868, 118, 7, '#E5534B')}${circle(890, 118, 7, C.amber)}${circle(912, 118, 7, C.green)}
-  ${bars(868, 150, [150, 200, 120, 170, 90], 26, '#4A4446', 10)}
-  ${rect(868, 150, 70, 10, 5, C.amber)}${rect(868, 202, 96, 10, 5, C.glass)}${rect(868, 254, 60, 10, 5, C.amber)}
-  ${rect(866, 326, 220, 54, 27, C.greenSoft)}
-  ${tick(896, 353, 17)}
-  ${bars(926, 347, [130], 0, '#9BD3B1', 12)}
-  ${tick(1128, 96, 24)}
-  ${dots('M424,130 C470,130 480,158 512,158')}
-  ${dots('M764,258 C800,258 806,214 832,214')}`;
-  const blobs = circle(1040, 420, 170, C.amberSoft, 'opacity="0.5"') + circle(120, 60, 110, '#EFE7DA');
-  return frame(W, H, body, blobs);
-}
-
 // Home hero, still version: the Elev8x mark made of amber dots, grey work drifting
 // towards it and green finished work leaving on the right. The home page draws the
 // moving version on a canvas (src/lib/hero-particles.ts); this file is the fallback
@@ -237,9 +124,6 @@ function worker() {
 }
 
 const files = {
-  'case-freight.svg': freight(),
-  'case-fuel.svg': fuel(),
-  'case-autolensio.svg': autolensio(),
   'hero.svg': hero(),
   'digital-worker.svg': worker(),
 };

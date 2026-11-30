@@ -5,12 +5,12 @@ type: service
 path: /services/digital-worker/
 parent: services
 order: 2
-title: "Digital worker: an AI colleague that watches every process | Elev8x"
+title: "Digital worker: watches every process and reports to you | Elev8x"
 description: "The Elev8x digital worker watches every automation and AI agent, passes real exceptions to the right person and sends your managers a short report every day."
 nav: "Digital worker"
-summary: "An AI colleague above all your automations: it watches, passes on exceptions, coordinates agents and reports to your managers."
+summary: "Sits above all your automations: it watches, passes on exceptions, coordinates agents and reports to your managers."
 eyebrow: "Service"
-h1: "The digital worker: an AI colleague that watches every process"
+h1: "The digital worker watches every process and reports to you"
 lead: "The more automations you run, the more someone has to keep an eye on them. Your digital worker checks every run, passes exceptions to the right person, hands tasks to AI agents and sends your managers a short report every day. We set it up and look after it for you."
 badge: "Running on Autolensio: from customer call to deployed fix"
 steps:
@@ -34,10 +34,10 @@ faq:
 
 ## What it means for the business
 
-- **One short report instead of five dashboards.** Managers read what was decided and what needs them, in plain language.
-- **Problems are caught when they happen**, not when a customer complains.
-- **Every decision can be traced**: the input, the rule or model that decided, the outcome and who approved it.
-- **Growth without more supervision.** New automations report to the same digital worker, so the tenth one takes no more of your managers’ time than the first.
+- One short report instead of five dashboards. Managers read what was decided and what needs them, in plain language.
+- Problems are caught when they happen, not when a customer complains.
+- Every decision can be traced: the input, the rule or model that decided, the outcome and who approved it.
+- Growth without more supervision. New automations report to the same digital worker, so the tenth one takes no more of your managers’ time than the first.
 
 ## It coordinates AI agents too
 

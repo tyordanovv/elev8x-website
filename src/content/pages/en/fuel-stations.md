@@ -27,7 +27,7 @@ caseKey: "fuel-station-back-office"
 related: ["station-back-office", "fuel-station-back-office", "digital-worker", "decision-automation"]
 faq:
   - q: "Our delivery notes are on paper. Does that work?"
-    a: "Yes. AI reads paper and PDF delivery notes; the reconciliation runs as code."
+    a: "Yes, paper and PDF delivery notes, so nothing has to be typed in."
   - q: "Do we need new station software?"
     a: "No. We work with the systems and reports your sites already produce."
   - q: "How quickly do we see differences?"
@@ -38,9 +38,9 @@ faq:
 
 The [digital station back office](/solutions/station-back-office/) consolidates the daily reports from every station, books fuel deliveries and reconciles them against orders, records the cash collections, flags cash and stock differences the same day and sends the owner one summary every morning.
 
-## What changes for the business
+## What you get
 
-- **6 hours a week back** at a multi-site operator, measured against the old routine.
-- **Problems found while they are still fresh.** Differences are flagged the same day, not at month-end.
-- **One view of all sites** each morning, without phone calls or spreadsheets.
-- **Growth without more paperwork.** Each new site gets the same checks automatically.
+- 6 hours a week back at a multi-site operator, measured against the old routine.
+- Problems found while they are still fresh. Differences are flagged the same day, not at month-end.
+- One view of all sites each morning, without phone calls or spreadsheets.
+- Growth without more paperwork. Each new site gets the same checks automatically.

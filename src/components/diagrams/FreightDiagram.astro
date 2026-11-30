@@ -1,0 +1,162 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+import { money } from './fmt';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'How a freight enquiry runs',
+    newRequest: 'New request',
+    msg: ['Hi, we need a truck for ', '12 t', ' of pallets, ', 'Sofia → Munich', ', loading ', 'Thursday', '.'],
+    channels: 'Email, PDF or customer portal',
+    carriers: 'Your carriers + TIMOCOM',
+    carrier: 'Carrier',
+    noReply: 'no reply',
+    checks: 'Every offer checked',
+    fuel: 'Fuel: stops, prices, availability',
+    seller: 'Seller validated',
+    tolls: 'Tolls on the route',
+    road: 'Road quality',
+    closures: 'Closures and roadworks',
+    oneRoute: '1 route',
+    more: 'More checks',
+    best: 'Best offer',
+    bestSub: 'Ranked on price, transit time and the checks',
+    days: (n: number) => `${n} days`,
+    gate: 'You approve',
+    booked: 'Load booked',
+    bookedText: 'Carrier confirmed, customer updated',
+    exc: 'Your team takes over',
+    excText: 'Over your price limit, a new customer or a dispute',
+  },
+  de: {
+    label: 'So läuft eine Frachtanfrage',
+    newRequest: 'Neue Anfrage',
+    msg: ['Hallo, wir brauchen einen LKW für ', '12 t', ' Paletten, ', 'Sofia → München', ', Ladung am ', 'Donnerstag', '.'],
+    channels: 'E-Mail, PDF oder Kundenportal',
+    carriers: 'Ihre Frachtführer + TIMOCOM',
+    carrier: 'Frachtführer',
+    noReply: 'keine Antwort',
+    checks: 'Jedes Angebot geprüft',
+    fuel: 'Kraftstoff: Tankstopps, Preise, Verfügbarkeit',
+    seller: 'Verkäufer geprüft',
+    tolls: 'Maut auf der Strecke',
+    road: 'Straßenqualität',
+    closures: 'Sperrungen und Baustellen',
+    oneRoute: '1 Strecke',
+    more: 'Weitere Prüfungen',
+    best: 'Bestes Angebot',
+    bestSub: 'Sortiert nach Preis, Laufzeit und Prüfergebnis',
+    days: (n: number) => `${n} Tage`,
+    gate: 'Sie geben frei',
+    booked: 'Ladung gebucht',
+    bookedText: 'Frachtführer bestätigt, Kunde informiert',
+    exc: 'Ihr Team übernimmt',
+    excText: 'Über Ihrem Preislimit, ein neuer Kunde oder ein Streitfall',
+  },
+  bg: {
+    label: 'Как минава едно запитване за превоз',
+    newRequest: 'Ново запитване',
+    msg: ['Здравейте, търсим камион за ', '12 т', ' палети, ', 'София → Мюнхен', ', товарене в ', 'четвъртък', '.'],
+    channels: 'Имейл, PDF или клиентски портал',
+    carriers: 'Вашите превозвачи + TIMOCOM',
+    carrier: 'Превозвач',
+    noReply: 'без отговор',
+    checks: 'Всяка оферта е проверена',
+    fuel: 'Гориво: зареждане, цени, наличност',
+    seller: 'Продавачът е проверен',
+    tolls: 'Пътни такси по маршрута',
+    road: 'Качество на пътя',
+    closures: 'Затворени пътища и ремонти',
+    oneRoute: '1 маршрут',
+    more: 'Още проверки',
+    best: 'Най-добра оферта',
+    bestSub: 'Подредени по цена, срок за доставка и проверките',
+    days: (n: number) => `${n} дни`,
+    gate: 'Вие одобрявате',
+    booked: 'Товарът е резервиран',
+    bookedText: 'Превозвачът е потвърден, клиентът е уведомен',
+    exc: 'Вашият екип поема',
+    excText: 'Над ценовия ви лимит, нов клиент или спор',
+  },
+}[lang];
+
+const carriers = [1180, 1260, 1090, 1140, 0, 1210];
+const replied = ['c1', 'c2', 'c3', 'c4', 'c6'];
+const edges: Edge[] = [
+  ...carriers.map((_, i) => ({ from: 'req', to: `c${i + 1}`, only: 'wide' as const, dot: [0, 2, 5].includes(i) })),
+  ...replied.map((c, i) => ({ from: c, to: 'chk', only: 'wide' as const, dot: i % 2 === 1 })),
+  { from: 'req', to: 'car', only: 'narrow' },
+  { from: 'car', to: 'chk', only: 'narrow' },
+  { from: 'chk', to: 'best', ws: ['b', 't'] },
+  { from: 'best', to: 'gate' },
+  { from: 'gate', to: 'done', tone: 'done' },
+  { from: 'best', to: 'exc', ws: ['b', 't'], tone: 'team', only: 'wide', dot: false },
+];
+---
+
+<Dg name="freight" label={T.label} edges={edges}>
+  <div class="dg-card dg-card--in n-req" data-n="req">
+    <p class="dg-kicker"><I name="mail" />{T.newRequest}</p>
+    <p class="dg-msg">
+      {T.msg[0]}<mark class="dg-hl">{T.msg[1]}</mark>{T.msg[2]}<mark class="dg-hl">{T.msg[3]}</mark>{T.msg[4]}<mark class="dg-hl">{T.msg[5]}</mark>{T.msg[6]}
+    </p>
+    <p class="dg-foot">{T.channels}</p>
+  </div>
+
+  <div class="dg-stack n-car" data-n="car">
+    <p class="dg-label">{T.carriers}</p>
+    <div class="dg-chips">
+      {carriers.map((p, i) => (
+        <div class={`dg-chip ${p ? '' : 'dg-chip--muted'}`} data-n={`c${i + 1}`}>
+          <span>{T.carrier} {i + 1}</span>
+          <span class="dg-chip__value">{p ? money(p, lang) : T.noReply}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="dg-card n-chk" data-n="chk">
+    <p class="dg-title">{T.checks}</p>
+    <ul class="dg-rows">
+      <li><I name="pump" /><span>{T.fuel}</span><I name="ok" /></li>
+      <li><I name="shield" /><span>{T.seller}</span><I name="ok" /></li>
+      <li><I name="euro" /><span>{T.tolls}</span><I name="ok" /></li>
+      <li><I name="road" /><span>{T.road}</span><I name="ok" /></li>
+      <li><I name="cone" /><span>{T.closures}</span><span class="dg-tag">{T.oneRoute}</span></li>
+      <li class="is-muted"><I name="plus" /><span>{T.more}</span></li>
+    </ul>
+  </div>
+
+  <div class="dg-card n-best" data-n="best">
+    <p class="dg-title">{T.best}</p>
+    <p class="dg-sub">{T.bestSub}</p>
+    <ol class="dg-rank">
+      <li class="is-top"><span>1 · {T.carrier} 4</span><span>{money(1140, lang)} · {T.days(2)}</span></li>
+      <li><span>2 · {T.carrier} 1</span><span>{money(1180, lang)} · {T.days(2)}</span></li>
+      <li><span>3 · {T.carrier} 3</span><span>{money(1090, lang)} · {T.days(4)}</span></li>
+    </ol>
+  </div>
+
+  <div class="dg-gate-wrap n-gate">
+    <p class="dg-gate" data-n="gate"><I name="person" />{T.gate}</p>
+  </div>
+
+  <div class="dg-card dg-card--done n-done" data-n="done">
+    <I name="okFilled" size={22} />
+    <p class="dg-title">{T.booked}</p>
+    <p class="dg-text">{T.bookedText}</p>
+  </div>
+
+  <div class="dg-card dg-card--team n-exc" data-n="exc">
+    <p class="dg-title">{T.exc}</p>
+    <p class="dg-text">{T.excText}</p>
+  </div>
+</Dg>

@@ -5,14 +5,14 @@ type: hub
 path: /solutions/
 parent: services
 order: 3
-title: "Automation solutions for logistics and fuel retail | Elev8x"
-description: "Automation solutions for routine work: freight dispatching, order intake, invoice checks, fuel-station back office and customer success."
+title: "Automation solutions for logistics, fuel retail and teams | Elev8x"
+description: "Solutions for routine work: freight dispatching, order intake, invoice checks, fuel-station back office, customer success and a Claude Code setup for your team."
 nav: "Solutions"
-summary: "Whole areas of routine work automated end to end, from reading the request to closing the case."
+summary: "Whole areas of routine work automated, from reading the request to closing the case."
 eyebrow: "Solutions"
 h1: "Solutions that take over whole areas of routine work"
 lead: "Some jobs consist mostly of routine decisions made from emails, PDFs and portals. We automate that work end to end, and your team keeps the exceptions and the customer relationships."
-children: ["freight-dispatcher", "order-intake", "invoice-checker", "station-back-office", "customer-success"]
+children: ["freight-dispatcher", "order-intake", "invoice-checker", "station-back-office", "customer-success", "claude-code"]
 related: ["digital-worker", "case-studies"]
 faq:
   - q: "What happens to the people who did this work?"
@@ -23,15 +23,8 @@ faq:
     a: "English, German and Bulgarian, both in what it reads and in the messages it sends."
 ---
 
-## What changes for the business
-
-- **Volume grows without hiring for routine work.** The automation handles the repetitive cases at any hour.
-- **Response times drop.** A freight enquiry that took 2 hours now takes 17 minutes.
-- **People move to higher-value work**: exceptions, key customers and growth.
-- **Every case is documented**, because the digital worker records each decision and who approved it.
-
 ## How we introduce a solution
 
-1. **Free analysis:** we map the work, its decisions and what they cost today.
-2. **Pilot with limits:** the automation takes the routine cases, and your team approves everything outside the limits.
-3. **More autonomy as results prove it:** limits widen once the numbers are in, and the digital worker keeps watching.
+1. A free analysis maps the work, its decisions and what they cost today.
+2. A pilot with limits takes over the routine cases, and your team approves everything outside them.
+3. The limits widen once the numbers prove it, and the digital worker keeps watching.

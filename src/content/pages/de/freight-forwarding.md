@@ -35,16 +35,16 @@ faq:
 
 ## Was wir für Speditionen automatisieren
 
-- **[Frachtanfragen und Angebote](/de/loesungen/disponent/):** Anfragen gelesen, Frachtführer angefragt, Angebote verglichen und innerhalb Ihrer Limits gebucht.
-- **[Auftragserfassung](/de/loesungen/auftragserfassung/):** Aufträge aus E-Mail, PDF und Excel ohne Abtippen ins TMS übertragen.
-- **[Rechnungsprüfung](/de/loesungen/rechnungspruefung/):** Rechnungen von Frachtführern vor der Zahlung mit Aufträgen und Vertragspreisen abgeglichen.
+- [Frachtanfragen und Angebote](/de/loesungen/disponent/): Anfragen gelesen, Frachtführer angefragt, Angebote verglichen und innerhalb Ihrer Limits gebucht.
+- [Auftragserfassung](/de/loesungen/auftragserfassung/): Aufträge aus E-Mail, PDF und Excel ohne Abtippen ins TMS übertragen.
+- [Rechnungsprüfung](/de/loesungen/rechnungspruefung/): Rechnungen von Frachtführern vor der Zahlung mit Aufträgen und Vertragspreisen abgeglichen.
 
-## Was sich für Ihr Unternehmen ändert
+## Was Sie bekommen
 
-- **Mehr Anfragen mit demselben Team.** Jede braucht 17 Minuten Aufmerksamkeit statt 2 Stunden.
-- **Schnellere Angebote an Kunden**, und damit Ladungen, die an den Schnellsten gehen.
-- **Geschützte Margen**, weil Buchungen innerhalb Ihrer Preislimits bleiben.
-- **Weniger Überzahlungen**, weil jede Rechnungsposition gegen den vereinbarten Preis geprüft wird.
+- Mehr Anfragen mit demselben Team. Jede braucht 17 Minuten Aufmerksamkeit statt 2 Stunden.
+- Schnellere Angebote an Kunden, und damit Ladungen, die an den Schnellsten gehen.
+- Geschützte Margen, weil Buchungen innerhalb Ihrer Preislimits bleiben.
+- Weniger Überzahlungen, weil jede Rechnungsposition gegen den vereinbarten Preis geprüft wird.
 
 ## Gebaut um Ihre Systeme
 

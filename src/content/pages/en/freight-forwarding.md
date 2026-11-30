@@ -35,16 +35,16 @@ faq:
 
 ## What we automate for forwarding teams
 
-- **[Freight enquiries and carrier quotes](/solutions/freight-dispatcher/):** requests read, carriers asked, quotes compared and booked within your limits.
-- **[Order intake](/solutions/order-intake/):** orders from email, PDF and Excel posted into your TMS without retyping.
-- **[Invoice checks](/solutions/invoice-checker/):** carrier invoices matched to orders and agreed rates before payment.
+- [Freight enquiries and carrier quotes](/solutions/freight-dispatcher/): requests read, carriers asked, quotes compared and booked within your limits.
+- [Order intake](/solutions/order-intake/): orders from email, PDF and Excel posted into your TMS without retyping.
+- [Invoice checks](/solutions/invoice-checker/): carrier invoices matched to orders and agreed rates before payment.
 
-## What changes for the business
+## What you get
 
-- **More enquiries with the same team.** Each one needs 17 minutes of attention instead of 2 hours.
-- **Faster quotes to customers**, which wins loads that go to whoever answers first.
-- **Margins protected**, because bookings stay inside your price limits.
-- **Fewer overpayments**, because every invoice line is checked against the agreed rate.
+- More enquiries with the same team. Each one needs 17 minutes of attention instead of 2 hours.
+- Faster quotes to customers, which wins loads that go to whoever answers first.
+- Margins protected, because bookings stay inside your price limits.
+- Fewer overpayments, because every invoice line is checked against the agreed rate.
 
 ## Built around your systems
 

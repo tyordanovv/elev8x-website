@@ -4,9 +4,7 @@ import { site, missingLegalFields, legalFor } from '../config/site';
 import { t } from '../i18n/ui';
 import { childrenOf, pagesByKeys, href, type Page } from '../lib/pages';
 import Breadcrumbs from './Breadcrumbs.astro';
-import Owners from './Owners.astro';
-import FlowDiagram from './FlowDiagram.astro';
-import Pipeline from './Pipeline.astro';
+import HowItWorks from './HowItWorks.astro';
 import PageCard from './PageCard.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
@@ -31,18 +29,13 @@ const status =
   d.status === 'live' ? s.statusLive : d.status === 'progress' ? s.statusProgress : d.status === 'own' ? s.statusOwn : null;
 const isLegal = d.type === 'legal';
 const isPlain = d.type === 'page' || isLegal;
-const hasAside = Boolean(d.owners || d.facts || (!isPlain && d.type !== 'hub'));
+// Case studies and solutions: short hero, the diagram, then results or benefits. No long text.
+const isStory = d.type === 'case' || d.type === 'role';
+const hasAside = !isStory && Boolean(d.facts || (!isPlain && d.type !== 'hub'));
 const missing = d.key === 'imprint' ? missingLegalFields() : [];
 const legal = legalFor(lang);
 const mailSubject = encodeURIComponent(s.bookCheck);
-
-// Illustration shown with each case study's diagram (files in public/assets/illustrations/).
-const caseImages: Record<string, string> = {
-  'freight-enquiries': '/assets/illustrations/case-freight.svg',
-  'fuel-station-back-office': '/assets/illustrations/case-fuel.svg',
-  autolensio: '/assets/illustrations/case-autolensio.svg',
-};
-const illustration = caseImages[d.key] ?? '/assets/illustrations/hero.svg';
+const shownRelated = isStory ? related.slice(0, 2) : related;
 ---
 
 <section class="hero hero--page">
@@ -84,16 +77,59 @@ const illustration = caseImages[d.key] ?? '/assets/illustrations/hero.svg';
   </section>
 )}
 
-{(d.flow || d.pipeline) && (
-  <section class="section section--compact section--alt">
-    <div class="container">
-      {d.flow && <FlowDiagram lang={lang} image={illustration} flow={d.flow} />}
-      {d.pipeline && <Pipeline lang={lang} image={illustration} pipeline={d.pipeline} />}
+{d.diagram && <HowItWorks lang={lang} diagram={d.diagram} compare={d.compare} />}
+
+{isStory && (d.steps || d.facts) && (
+  <section class="section section--compact">
+    <div class={`container ${d.steps && d.facts ? 'outcome' : ''}`}>
+      {d.steps && (
+        <div>
+          <h2 class="h2">{d.steps.title}</h2>
+          <ul class="checklist">
+            {d.steps.items.map((i) => (
+              <li><Icon name="check" /><span>{i}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {d.facts && (
+        <dl class="facts facts--row">
+          {d.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   </section>
 )}
 
-<section class={`section ${kids.length || d.flow || d.pipeline ? 'section--compact' : ''}`}>
+{isStory && d.benefits && (
+  <section class="section section--compact">
+    <div class="container">
+      <h2 class="h2">{s.whatYouGet}</h2>
+      <div class="benefits">
+        {d.benefits.map((b) => (
+          <div class="benefit">
+            <p class="benefit__title">{b.title}</p>
+            <p class="benefit__text">{b.text}</p>
+          </div>
+        ))}
+      </div>
+      {d.worksWith && (
+        <p class="works">
+          <span class="works__label">{s.worksWith}</span>
+          {d.worksWith.map((w) => <span class="works__chip">{w}</span>)}
+        </p>
+      )}
+    </div>
+  </section>
+)}
+
+{!isStory && (
+<section class={`section ${kids.length || d.diagram ? 'section--compact' : ''}`}>
   <div class={`container ${hasAside ? 'detail' : 'container--text'}`}>
     <div>
       {d.steps && (
@@ -208,7 +244,6 @@ const illustration = caseImages[d.key] ?? '/assets/illustrations/hero.svg';
             </dl>
           </div>
         )}
-        {d.owners && <Owners lang={lang} owners={d.owners} />}
         {!isPlain && (
           <div class="panel">
             <p style="margin:0;font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.25">{s.ctaTitle}</p>
@@ -220,13 +255,14 @@ const illustration = caseImages[d.key] ?? '/assets/illustrations/hero.svg';
     )}
   </div>
 </section>
+)}
 
-{related.length > 0 && (
+{shownRelated.length > 0 && (
   <section class="section section--compact section--alt">
     <div class="container">
       <p class="eyebrow">{s.related}</p>
       <div class="related" style="margin-top:20px">
-        {related.map((r) => <PageCard page={r} />)}
+        {shownRelated.map((r) => <PageCard page={r} />)}
       </div>
     </div>
   </section>

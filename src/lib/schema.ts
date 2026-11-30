@@ -17,7 +17,6 @@ function organization() {
     founder: { '@id': FOUNDER_ID },
     areaServed: site.areaServed,
     knowsLanguage: [...site.languages],
-    slogan: 'Code first. AI where it pays.',
   };
   if (site.legalName) org.legalName = site.legalNameRegistered.replace(/[„“]/g, '');
   if (site.vatId) org.vatID = site.vatId;

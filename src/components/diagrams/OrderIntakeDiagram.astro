@@ -1,0 +1,106 @@
+---
+import type { Lang } from '../../config/site';
+import type { Edge } from '../../lib/diagram';
+import Dg from './Dg.astro';
+import I from './DgIcon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const T = {
+  en: {
+    label: 'How incoming orders are entered',
+    inLabel: 'Orders in any format',
+    ins: ['Email text', 'PDF order', 'Excel sheet'],
+    chk: 'Read and checked',
+    rows: ['Addresses', 'Dates', 'Weights and prices', 'Duplicates'],
+    missing: 'Missing fields',
+    oneOrder: '1 order',
+    o1: 'Posted to your TMS or ERP',
+    o1Text: 'Clean orders, no retyping',
+    o2: 'Sent back to the sender',
+    o2Text: 'With the missing field named: delivery date',
+    o3: 'Your team takes over',
+    o3Text: 'Unusual orders and customer calls',
+  },
+  de: {
+    label: 'So werden eingehende Aufträge erfasst',
+    inLabel: 'Aufträge in jedem Format',
+    ins: ['E-Mail-Text', 'PDF-Auftrag', 'Excel-Liste'],
+    chk: 'Gelesen und geprüft',
+    rows: ['Adressen', 'Termine', 'Gewichte und Preise', 'Duplikate'],
+    missing: 'Fehlende Angaben',
+    oneOrder: '1 Auftrag',
+    o1: 'In Ihr TMS oder ERP übernommen',
+    o1Text: 'Saubere Aufträge, kein Abtippen',
+    o2: 'Zurück an den Absender',
+    o2Text: 'Mit der fehlenden Angabe: Liefertermin',
+    o3: 'Ihr Team übernimmt',
+    o3Text: 'Ungewöhnliche Aufträge und Kundenanrufe',
+  },
+  bg: {
+    label: 'Как се въвеждат входящите поръчки',
+    inLabel: 'Поръчки във всякакъв формат',
+    ins: ['Текст в имейл', 'PDF поръчка', 'Excel таблица'],
+    chk: 'Прочетена и проверена',
+    rows: ['Адреси', 'Дати', 'Тегла и цени', 'Дубликати'],
+    missing: 'Липсващи полета',
+    oneOrder: '1 поръчка',
+    o1: 'Въведена във вашата TMS или ERP',
+    o1Text: 'Чисти поръчки, без преписване',
+    o2: 'Върната на подателя',
+    o2Text: 'С посочено липсващо поле: дата на доставка',
+    o3: 'Вашият екип поема',
+    o3Text: 'Необичайни поръчки и обаждания от клиенти',
+  },
+}[lang];
+
+const icons = ['mail', 'file', 'sheet'] as const;
+const rowIcons = ['pin', 'calendar', 'weight', 'copy'] as const;
+const edges: Edge[] = [
+  ...icons.map((_, i) => ({ from: `i${i + 1}`, to: 'chk', only: 'wide' as const, dot: i !== 1 })),
+  { from: 'ins', to: 'chk', only: 'narrow' },
+  { from: 'chk', to: 'o1', tone: 'done', only: 'wide' },
+  { from: 'chk', to: 'o2', tone: 'info', only: 'wide' },
+  { from: 'chk', to: 'o3', tone: 'team', only: 'wide' },
+  { from: 'chk', to: 'outs', only: 'narrow' },
+];
+---
+
+<Dg name="orders" label={T.label} edges={edges}>
+  <div class="dg-stack n-ins" data-n="ins">
+    <p class="dg-label">{T.inLabel}</p>
+    <div class="dg-chips dg-chips--3">
+      {T.ins.map((t, i) => (
+        <div class="dg-chip dg-chip--icon" data-n={`i${i + 1}`}><I name={icons[i]} /><span>{t}</span></div>
+      ))}
+    </div>
+  </div>
+
+  <div class="dg-card n-chk" data-n="chk">
+    <p class="dg-title">{T.chk}</p>
+    <ul class="dg-rows">
+      {T.rows.map((r, i) => (
+        <li><I name={rowIcons[i]} /><span>{r}</span><I name="ok" /></li>
+      ))}
+      <li><I name="undo" /><span>{T.missing}</span><span class="dg-tag">{T.oneOrder}</span></li>
+    </ul>
+  </div>
+
+  <div class="dg-outs n-outs" data-n="outs">
+    <div class="dg-card dg-card--done dg-card--row n-o1" data-n="o1">
+      <I name="okFilled" size={18} />
+      <div><p class="dg-title">{T.o1}</p><p class="dg-text">{T.o1Text}</p></div>
+    </div>
+    <div class="dg-card dg-card--info dg-card--row n-o2" data-n="o2">
+      <I name="undo" size={18} />
+      <div><p class="dg-title">{T.o2}</p><p class="dg-text">{T.o2Text}</p></div>
+    </div>
+    <div class="dg-card dg-card--team dg-card--row n-o3" data-n="o3">
+      <I name="person" size={18} />
+      <div><p class="dg-title">{T.o3}</p><p class="dg-text">{T.o3Text}</p></div>
+    </div>
+  </div>
+</Dg>

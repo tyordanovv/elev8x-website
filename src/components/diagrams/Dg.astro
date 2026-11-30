@@ -1,0 +1,20 @@
+---
+// Frame for one "How it works" diagram: the boxes go in the slot, the lines are drawn by src/lib/diagram.ts.
+import type { Edge } from '../../lib/diagram';
+
+interface Props {
+  name: string;
+  label: string;
+  edges: Edge[];
+}
+const { name, label, edges } = Astro.props;
+---
+
+<div class={`dg dg--${name}`} data-dg data-edges={JSON.stringify(edges)} role="group" aria-label={label}>
+  <slot />
+</div>
+
+<script>
+  import { mountDiagrams } from '../../lib/diagram';
+  mountDiagrams();
+</script>
