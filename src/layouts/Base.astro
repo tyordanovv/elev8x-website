@@ -22,12 +22,14 @@ interface Props {
   noindex?: boolean;
   schema?: Record<string, unknown>;
   ogType?: 'website' | 'article';
+  /** Social preview image path, e.g. /og/contact-en.png. Defaults to the language's image. */
+  ogImagePath?: string;
 }
 
-const { lang, title, description, path, alternates, noindex = false, schema, ogType = 'website' } = Astro.props;
+const { lang, title, description, path, alternates, noindex = false, schema, ogType = 'website', ogImagePath } = Astro.props;
 const s = t(lang);
 const canonical = absolute(path);
-const ogImage = absolute(`/og/${lang}.png`);
+const ogImage = absolute(ogImagePath ?? `/og/${lang}.png`);
 const xDefault = alternates.find((a) => a.lang === 'en');
 ---
 

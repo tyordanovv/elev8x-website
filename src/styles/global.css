@@ -2457,12 +2457,6 @@ a.result:hover {
   margin: 0;
   font-weight: 500;
 }
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
 /* Long role badges inside cards wrap as a tag, not a pill */
 .card .badge {
   border-radius: 10px;

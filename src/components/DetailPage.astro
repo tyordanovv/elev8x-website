@@ -9,6 +9,7 @@ import PageCard from './PageCard.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import Icon from './Icon.astro';
+import ContactHero from './contact/ContactHero.astro';
 import { team } from '../data/team';
 
 interface Props {
@@ -34,12 +35,14 @@ const isStory = d.type === 'case' || d.type === 'role';
 const hasAside = !isStory && Boolean(d.facts || (!isPlain && d.type !== 'hub'));
 const missing = d.key === 'imprint' ? missingLegalFields() : [];
 const legal = legalFor(lang);
-const mailSubject = encodeURIComponent(s.bookCheck);
 const shownRelated = isStory ? related.slice(0, 2) : related;
 ---
 
 <section class="hero hero--page">
   <div class="container">
+    {d.key === 'contact' ? (
+      <ContactHero lang={lang} path={d.path} crumbs={crumbs} eyebrow={d.eyebrow} h1={d.h1} lead={d.lead} />
+    ) : (
     <div class="page-head">
       <Breadcrumbs lang={lang} items={crumbs} />
       {d.eyebrow && <p class="eyebrow" style="margin-top:20px">{d.eyebrow}</p>}
@@ -64,6 +67,7 @@ const shownRelated = isStory ? related.slice(0, 2) : related;
         </div>
       )}
     </div>
+    )}
   </div>
 </section>
 
@@ -204,23 +208,6 @@ const shownRelated = isStory ? related.slice(0, 2) : related;
               </article>
             ))}
           </div>
-        </div>
-      )}
-
-      {d.key === 'contact' && (
-        <div class="block contact-grid">
-          <div class="panel">
-            <h2 class="panel__title">E-mail</h2>
-            <p style="margin:14px 0 18px;font-size:18px;font-weight:600"><a href={`mailto:${site.email}?subject=${mailSubject}`}>{site.email}</a></p>
-            <a class="btn btn--primary" href={`mailto:${site.email}?subject=${mailSubject}`}>{s.bookCheck}</a>
-          </div>
-          {site.bookingUrl && (
-            <div class="panel">
-              <h2 class="panel__title">{s.bookCall}</h2>
-              <p style="margin:14px 0 18px">30 min</p>
-              <a class="btn btn--accent" href={site.bookingUrl} rel="noopener">{s.bookCall}</a>
-            </div>
-          )}
         </div>
       )}
 

@@ -38,6 +38,10 @@ export const site = {
   // Where "Book a call" buttons lead. Empty = the contact page offers email only.
   bookingUrl: '', // e.g. a Cal.com or Microsoft Bookings link with an EU DPA
 
+  // Web3Forms access key for the contact page forms (public by design, it only lets the
+  // form send to our inbox). Empty = the forms open the visitor's email app, pre-filled.
+  formAccessKey: '',
+
   // Cookieless analytics. Empty = no analytics script is loaded.
   cloudflareAnalyticsToken: '',
 
