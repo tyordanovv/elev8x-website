@@ -11,7 +11,7 @@ nav: "Freight dispatcher"
 summary: "Asks carriers, checks every offer and ranks the best one for your dispatcher to approve."
 miniFlow: ["Request", "Offers checked", "Booked"]
 badge: "Built with a freight forwarder · from 2 h to 17 min per enquiry"
-eyebrow: "Solution"
+eyebrow: "Job we take over"
 h1: "Carrier quotes collected, checked and ranked for you"
 lead: "Every freight request goes to your carriers and freight exchanges. Each offer is checked for fuel, tolls, road quality, closures and the seller, and your dispatcher only approves the best one."
 results:

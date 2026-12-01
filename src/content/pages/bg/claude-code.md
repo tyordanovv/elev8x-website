@@ -3,14 +3,14 @@ lang: bg
 key: claude-code
 type: role
 path: /bg/resheniya/claude-code/
-parent: solutions
+parent: services
 order: 6
 title: "Внедряване на Claude Code за фирми и екипи | Elev8x"
 description: "Настройваме Claude Code за фирмата или за частен екип, свързваме документите, Confluence, Figma и MCP сървърите, изграждаме вътрешни MCP и RAG и обучаваме екипа."
 nav: "Внедряване на Claude Code"
 summary: "Claude Code, настроен за фирмата ви и свързан с документите, Confluence, Figma и MCP сървърите, с обучен екип."
 miniFlow: ["Вашите инструменти", "Claude Code", "Обучен екип"]
-eyebrow: "Решение"
+eyebrow: "Услуга"
 h1: "Claude Code, настроен за вашата фирма"
 lead: "Настройваме Claude Code за цялата фирма или за частен екип, свързваме го с документите ви, Confluence, Figma и MCP сървърите, изграждаме вътрешни MCP и RAG там, където нещо липсва, и обучаваме всеки човек."
 diagram: claude-code

@@ -28,7 +28,7 @@ steps:
 facts:
   - { label: "Индустрия", value: "Търговия с горива" }
   - { label: "Обекти", value: "2" }
-  - { label: "Решение", value: "Бек офис на бензиностанции" }
+  - { label: "Поета задача", value: "Бек офис на бензиностанции" }
   - { label: "Статус", value: "Работи" }
 related: ["station-back-office", "fuel-stations"]
 published: 2026-11-27

@@ -11,7 +11,7 @@ nav: "Digitale Kundenbetreuung"
 summary: "Holt Nutzer mit passenden Inhalten zurück und macht aus Kundengesprächen Aufgaben, ohne dass jemand sie schreibt."
 miniFlow: ["Kundengespräch", "Aufgaben", "Fix live"]
 badge: "Im Einsatz bei Autolensio"
-eyebrow: "Lösung"
+eyebrow: "Aufgabe, die wir übernehmen"
 h1: "Nutzer, die wiederkommen, und Gespräche, die zu Aufgaben werden"
 lead: "Ab der ersten Suche lernt sie, wonach jeder Nutzer sucht, und schlägt Inhalte vor, die ihm einen Grund geben wiederzukommen. Nach jedem Kundengespräch werden die Aufgaben für Sie angelegt, Ihr Customer Manager gibt sie frei, und KI baut die Routine-Fixes."
 diagram: autolensio

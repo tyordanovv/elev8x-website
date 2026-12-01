@@ -443,6 +443,48 @@ h3,
 .nav__menu a:hover {
   background: var(--bg-alt);
 }
+/* Services: three labelled groups. The first (jobs) fills the left column. */
+.nav__menu--groups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+  width: 540px;
+  padding: 12px;
+}
+.nav__item:hover .nav__menu--groups,
+.nav__item:focus-within .nav__menu--groups {
+  display: grid;
+}
+.nav__group:first-child {
+  grid-row: span 2;
+}
+.nav__group ul {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.nav__group-title {
+  margin: 6px 12px 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.nav__menu .nav__group-title a {
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-3);
+  text-underline-offset: 3px;
+}
+.nav__menu .nav__group-title a:hover {
+  background: none;
+  color: var(--ink);
+}
 .nav__actions {
   display: flex;
   align-items: center;
@@ -516,6 +558,19 @@ h3,
   padding: 10px 4px;
   text-decoration: none;
   font-weight: 500;
+}
+.nav-mobile__group .nav-mobile__sub {
+  margin: 12px 0 0;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.nav-mobile__group .nav-mobile__sub a {
+  display: inline;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
 }
 
 @media (max-width: 1040px) {

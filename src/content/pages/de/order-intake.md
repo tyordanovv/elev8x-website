@@ -10,8 +10,8 @@ description: "Aufträge aus E-Mail, PDF und Excel in jedem Layout gelesen, gegen
 nav: "Auftragserfassung"
 summary: "Macht aus Aufträgen in jedem Format saubere Datensätze in Ihrem TMS oder ERP."
 miniFlow: ["Auftrag", "Geprüft", "Im TMS"]
-badge: "Beispiellösung"
-eyebrow: "Lösung"
+badge: "Beispielablauf"
+eyebrow: "Aufgabe, die wir übernehmen"
 h1: "Aufträge aus E-Mail, PDF und Excel, erfasst ohne Abtippen"
 lead: "Aufträge in jedem Layout werden gelesen, gegen Ihre Regeln geprüft und in Ihr TMS oder ERP übertragen. Unklare gehen mit den fehlenden Angaben an den Absender zurück."
 diagram: orders

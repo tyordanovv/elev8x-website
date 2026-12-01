@@ -11,7 +11,7 @@ nav: "Tankstellen-Backoffice"
 summary: "Ein digitaler Mitarbeiter ersetzt Excel-Tabellen und manuelle Importe. Nur Kraftstoffbestellungen warten auf die Leitung."
 miniFlow: ["Belege der Standorte", "Digitaler Mitarbeiter", "Morgenbericht"]
 badge: "Im Einsatz bei einem Tankstellenbetreiber · 6 h pro Woche gespart"
-eyebrow: "Lösung"
+eyebrow: "Aufgabe, die wir übernehmen"
 h1: "Ein digitaler Mitarbeiter für das Tankstellen-Backoffice"
 lead: "Er ersetzt die Excel-Tabellen und manuellen Importe. Er liest jeden Bericht, Lieferschein und jede Bargeldabholung, erfasst alle Daten und schickt jeden Morgen einen Bericht. Nur kritische Aufgaben wie Benzin- und Dieselbestellungen warten auf die Freigabe der Leitung."
 results:
