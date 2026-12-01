@@ -22,21 +22,34 @@ async function links(keys: string[]) {
 }
 
 const services = await pageByKey('services', lang);
-const roles = await pageByKey('solutions', lang);
+const jobs = await pageByKey('solutions', lang);
 const industries = await pageByKey('industries', lang);
 const cases = await pageByKey('case-studies', lang);
 const about = await pageByKey('about', lang);
 const how = await pageByKey('how-we-work', lang);
 const contact = await pageByKey('contact', lang);
 
-const groups = [
-  { label: s.navServices, hub: services, items: await links(['decision-automation', 'digital-worker', 'solutions']) },
+// One Services menu, grouped by what the visitor is looking for. Industries is a plain list.
+type Section = { title?: string; hub?: string; items: { label: string; path: string }[] };
+const groups: { label: string; hub?: typeof services; sections: Section[] }[] = [
   {
-    label: s.navRoles,
-    hub: roles,
-    items: await links(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success', 'claude-code']),
+    label: s.navServices,
+    hub: services,
+    sections: [
+      {
+        title: s.navJobs,
+        hub: jobs?.data.path,
+        items: await links(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success']),
+      },
+      { title: s.navCustom, items: await links(['decision-automation', 'digital-worker']) },
+      { title: s.navTeam, items: await links(['claude-code']) },
+    ],
   },
-  { label: s.navIndustries, hub: industries, items: await links(['freight-forwarding', 'transport-companies', 'fuel-stations']) },
+  {
+    label: s.navIndustries,
+    hub: industries,
+    sections: [{ items: await links(['freight-forwarding', 'transport-companies', 'fuel-stations']) }],
+  },
 ];
 
 const isIn = (p?: string) => (p ? (p === homePath[lang] ? path === p : path.startsWith(p)) : false);
@@ -55,13 +68,30 @@ const contactPath = contact?.data.path ?? homePath[lang];
             {g.label}
             <Icon name="caret" class="nav__caret" />
           </a>
-          <ul class="nav__menu">
-            {g.items.map((i) => (
-              <li>
-                <a href={i.path} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a>
-              </li>
-            ))}
-          </ul>
+          {g.sections.length > 1 ? (
+            <div class="nav__menu nav__menu--groups">
+              {g.sections.map((sec) => (
+                <div class="nav__group">
+                  <p class="nav__group-title">{sec.hub ? <a href={sec.hub}>{sec.title}</a> : sec.title}</p>
+                  <ul>
+                    {sec.items.map((i) => (
+                      <li>
+                        <a href={i.path} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul class="nav__menu">
+              {g.sections[0].items.map((i) => (
+                <li>
+                  <a href={i.path} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
       {cases && (
@@ -99,11 +129,16 @@ const contactPath = contact?.data.path ?? homePath[lang];
           {groups.map((g) => (
             <div class="nav-mobile__group">
               <p class="eyebrow"><a href={g.hub?.data.path}>{g.label}</a></p>
-              <ul>
-                {g.items.map((i) => (
-                  <li><a href={i.path}>{i.label}</a></li>
-                ))}
-              </ul>
+              {g.sections.map((sec) => (
+                <Fragment>
+                  {sec.title && <p class="nav-mobile__sub">{sec.hub ? <a href={sec.hub}>{sec.title}</a> : sec.title}</p>}
+                  <ul>
+                    {sec.items.map((i) => (
+                      <li><a href={i.path}>{i.label}</a></li>
+                    ))}
+                  </ul>
+                </Fragment>
+              ))}
             </div>
           ))}
           <div class="nav-mobile__group">

@@ -51,7 +51,7 @@ home:
     cards:
       - { key: "decision-automation", icon: "decision", title: "Decision automation", text: "We turn the decisions your team makes every day into software: which carrier gets the load, whether an order is complete, whether an invoice is right. Routine cases run on their own, exceptions go to a person." }
       - { key: "digital-worker", icon: "orchestrator", title: "Digital worker", text: "Watches all your automations, passes exceptions to the right person and sends your managers a short report every morning. We set it up and look after it." }
-      - { key: "solutions", icon: "roles", title: "Solutions", text: "When most of a job is routine, we automate it end to end: freight enquiries, order intake, invoice checks, fuel-station back office and customer success. Your team keeps the exceptions." }
+      - { key: "solutions", icon: "roles", title: "Jobs we take over", text: "When most of a job is routine, we automate it end to end: freight enquiries, order intake, invoice checks, fuel-station back office and customer success. Your team keeps the exceptions." }
   process:
     eyebrow: "How we work"
     title: "From the first call to an automation that runs."
@@ -76,10 +76,10 @@ home:
     link: "About the digital worker"
     alt: "A digital worker’s badge, surrounded by the processes it watches"
   solutions:
-    eyebrow: "Solutions"
-    title: "We take over whole areas of routine work."
+    eyebrow: "Jobs we take over"
+    title: "Whole areas of routine work, handled end to end."
     lead: "Some jobs consist mostly of routine decisions made from emails, PDFs and portals. We automate that work end to end, and your team keeps the exceptions and the customer relationships."
-    link: "All solutions"
+    link: "See all jobs"
   commitmentsLabel: "Commitments"
   commitments:
     - { icon: "tag", value: "Fixed price", text: "One fixed price for the build, then a monthly fee for running and improving it." }

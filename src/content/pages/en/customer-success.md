@@ -11,7 +11,7 @@ nav: "Customer success assistant"
 summary: "Brings users back with content picked for each of them, and turns customer calls into tasks."
 miniFlow: ["Customer call", "Tasks", "Released fix"]
 badge: "Running on Autolensio"
-eyebrow: "Solution"
+eyebrow: "Job we take over"
 h1: "Users who come back, and calls that become tasks"
 lead: "From the first search, it learns what each user looks for and suggests content that gives them a reason to come back. After each customer call the tasks are created for you, your customer manager approves them, and AI builds the routine fixes."
 diagram: autolensio

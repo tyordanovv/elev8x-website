@@ -10,8 +10,8 @@ description: "Jede Rechnung von Frachtführern und Lieferanten wird vor der Zahl
 nav: "Rechnungsprüfung"
 summary: "Prüft jede Rechnung gegen Aufträge und vereinbarte Preise, bevor sie bezahlt wird."
 miniFlow: ["Rechnung", "Geprüft", "Freigegeben"]
-badge: "Beispiellösung"
-eyebrow: "Lösung"
+badge: "Beispielablauf"
+eyebrow: "Aufgabe, die wir übernehmen"
 h1: "Jede Rechnung eines Frachtführers geprüft, bevor sie bezahlt wird"
 lead: "Jede Position wird mit Auftrag, Abliefernachweis und Ihren vereinbarten Tarifen abgeglichen. Übereinstimmungen werden freigegeben, Abweichungen mit Grund angehalten und fehlende Belege angefordert."
 diagram: invoice

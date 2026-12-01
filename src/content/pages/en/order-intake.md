@@ -10,8 +10,8 @@ description: "Orders from email, PDF and Excel read in any layout, checked again
 nav: "Order intake"
 summary: "Turns orders in any format into clean records in your TMS or ERP."
 miniFlow: ["Order", "Checked", "In your TMS"]
-badge: "Example solution"
-eyebrow: "Solution"
+badge: "Example workflow"
+eyebrow: "Job we take over"
 h1: "Orders from email, PDF and Excel, entered without retyping"
 lead: "Orders in any layout are read, checked against your rules and posted into your TMS or ERP. Unclear ones go back to the sender with the missing fields named."
 diagram: orders

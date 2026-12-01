@@ -3,14 +3,14 @@ lang: en
 key: claude-code
 type: role
 path: /solutions/claude-code/
-parent: solutions
+parent: services
 order: 6
 title: "Claude Code setup for companies and teams | Elev8x"
 description: "We set up Claude Code for your company or a private team, connect your docs, Confluence, Figma and MCP servers, build internal MCPs and RAG, and onboard your team."
 nav: "Claude Code setup"
 summary: "Claude Code set up for your company, connected to your docs, Confluence, Figma and MCP servers, with your team onboarded."
 miniFlow: ["Your tools", "Claude Code", "Team onboarded"]
-eyebrow: "Solution"
+eyebrow: "Service"
 h1: "Claude Code, set up for your company"
 lead: "We set up Claude Code for the whole company or a private team, connect it to your docs, Confluence, Figma and MCP servers, build internal MCPs and RAG where something is missing, and onboard every person."
 diagram: claude-code

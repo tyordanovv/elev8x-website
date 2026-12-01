@@ -11,7 +11,7 @@ nav: "Digitaler Disponent"
 summary: "Fragt Frachtführer an, prüft jedes Angebot und stellt das beste nach oben, zur Freigabe durch Ihren Disponenten."
 miniFlow: ["Anfrage", "Angebote geprüft", "Gebucht"]
 badge: "Mit einer Spedition gebaut · von 2 h auf 17 min pro Anfrage"
-eyebrow: "Lösung"
+eyebrow: "Aufgabe, die wir übernehmen"
 h1: "Angebote von Frachtführern eingeholt, geprüft und sortiert"
 lead: "Jede Frachtanfrage geht an Ihre Frachtführer und Frachtbörsen. Jedes Angebot wird auf Kraftstoff, Maut, Straßenqualität, Sperrungen und den Verkäufer geprüft, und Ihr Disponent gibt nur noch das beste frei."
 results:

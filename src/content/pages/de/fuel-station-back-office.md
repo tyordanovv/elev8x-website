@@ -28,7 +28,7 @@ steps:
 facts:
   - { label: "Branche", value: "Tankstellen" }
   - { label: "Standorte", value: "2" }
-  - { label: "Lösung", value: "Tankstellen-Backoffice" }
+  - { label: "Übernommene Aufgabe", value: "Tankstellen-Backoffice" }
   - { label: "Status", value: "Im Einsatz" }
 related: ["station-back-office", "fuel-stations"]
 published: 2026-11-27

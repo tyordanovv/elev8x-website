@@ -32,7 +32,7 @@ steps:
 facts:
   - { label: "Branche", value: "Spedition" }
   - { label: "Systeme", value: "TIMOCOM-API, Postfach des Teams" }
-  - { label: "Lösung", value: "Digitaler Disponent" }
+  - { label: "Übernommene Aufgabe", value: "Digitaler Disponent" }
   - { label: "Status", value: "In Umsetzung. Die Zahlen werden aktualisiert, sobald weitere Schritte live gehen." }
 related: ["freight-dispatcher", "freight-forwarding"]
 published: 2026-11-27

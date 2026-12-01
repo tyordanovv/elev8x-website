@@ -28,7 +28,7 @@ steps:
 facts:
   - { label: "Industry", value: "Fuel retail" }
   - { label: "Sites", value: "2" }
-  - { label: "Solution", value: "Station back office" }
+  - { label: "Job taken over", value: "Station back office" }
   - { label: "Status", value: "Live" }
 related: ["station-back-office", "fuel-stations"]
 published: 2026-11-27

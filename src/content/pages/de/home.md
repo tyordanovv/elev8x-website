@@ -51,7 +51,7 @@ home:
     cards:
       - { key: "decision-automation", icon: "decision", title: "Entscheidungsautomatisierung", text: "Wir machen aus den Entscheidungen, die Ihr Team jeden Tag trifft, Software: welcher Frachtführer die Ladung bekommt, ob ein Auftrag vollständig ist, ob eine Rechnung stimmt. Routinefälle laufen von selbst, Ausnahmen gehen an einen Menschen." }
       - { key: "digital-worker", icon: "orchestrator", title: "Digitaler Mitarbeiter", text: "Er behält alle Ihre Automatisierungen im Blick, gibt Ausnahmen an die richtige Person weiter und schickt Ihren Führungskräften jeden Morgen einen kurzen Bericht. Wir richten ihn ein und betreuen ihn." }
-      - { key: "solutions", icon: "roles", title: "Lösungen", text: "Wenn ein Aufgabenbereich überwiegend aus Routine besteht, automatisieren wir ihn von Anfang bis Ende: Frachtanfragen, Auftragserfassung, Rechnungsprüfung, Tankstellen-Backoffice und Kundenbetreuung. Ihr Team behält die Ausnahmen." }
+      - { key: "solutions", icon: "roles", title: "Aufgaben, die wir übernehmen", text: "Wenn ein Aufgabenbereich überwiegend aus Routine besteht, automatisieren wir ihn von Anfang bis Ende: Frachtanfragen, Auftragserfassung, Rechnungsprüfung, Tankstellen-Backoffice und Kundenbetreuung. Ihr Team behält die Ausnahmen." }
   process:
     eyebrow: "So arbeiten wir"
     title: "Vom ersten Gespräch zur laufenden Automatisierung."
@@ -76,10 +76,10 @@ home:
     link: "Mehr zum digitalen Mitarbeiter"
     alt: "Ausweis eines digitalen Mitarbeiters, umgeben von den Prozessen, die er überwacht"
   solutions:
-    eyebrow: "Lösungen"
-    title: "Wir übernehmen ganze Bereiche der Routinearbeit."
+    eyebrow: "Aufgaben, die wir übernehmen"
+    title: "Ganze Bereiche der Routinearbeit, von Anfang bis Ende erledigt."
     lead: "Manche Aufgabenbereiche bestehen überwiegend aus Routineentscheidungen auf Basis von E-Mails, PDFs und Portalen. Wir automatisieren diese Arbeit von Anfang bis Ende, und Ihr Team behält die Ausnahmen und die Kundenbeziehungen."
-    link: "Alle Lösungen"
+    link: "Alle Aufgaben ansehen"
   commitmentsLabel: "Zusagen"
   commitments:
     - { icon: "tag", value: "Festpreis", text: "Ein Festpreis für den Aufbau, danach eine Monatsgebühr für Betrieb und Verbesserungen." }

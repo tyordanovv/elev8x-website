@@ -32,7 +32,7 @@ steps:
 facts:
   - { label: "Индустрия", value: "Спедиция" }
   - { label: "Системи", value: "TIMOCOM API, пощенската кутия на екипа" }
-  - { label: "Решение", value: "Дигитален спедитор" }
+  - { label: "Поета задача", value: "Дигитален спедитор" }
   - { label: "Статус", value: "В процес. Числата се обновяват, когато заработят следващите стъпки." }
 related: ["freight-dispatcher", "freight-forwarding"]
 published: 2026-11-27

@@ -10,8 +10,8 @@ description: "Every carrier and supplier invoice matched to orders, proofs of de
 nav: "Invoice checker"
 summary: "Checks every carrier and supplier invoice against orders and agreed rates before payment."
 miniFlow: ["Invoice", "Checked", "Approved"]
-badge: "Example solution"
-eyebrow: "Solution"
+badge: "Example workflow"
+eyebrow: "Job we take over"
 h1: "Every carrier invoice checked before it’s paid"
 lead: "Each line is matched against the order, the delivery proof and your agreed rates. Matches are approved, mismatches are held with the reason, and missing documents are chased."
 diagram: invoice

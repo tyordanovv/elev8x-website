@@ -5,13 +5,13 @@ type: hub
 path: /de/leistungen/
 parent: home
 order: 1
-title: "Leistungen: Automatisierung, digitaler Mitarbeiter, Lösungen | Elev8x"
-description: "Wie Elev8x Ihrem Team Routinearbeit abnimmt: Entscheidungsautomatisierung, ein digitaler Mitarbeiter für alle Prozesse und Lösungen für ganze Aufgabenbereiche."
+title: "Leistungen: Automatisierung und digitaler Mitarbeiter | Elev8x"
+description: "Wie Elev8x Ihrem Team Routinearbeit abnimmt: Entscheidungsautomatisierung, ein digitaler Mitarbeiter für alle Prozesse, ganze Aufgabenbereiche und Claude Code."
 nav: "Leistungen"
 eyebrow: "Leistungen"
 h1: "Automatisierung, die sich selbst bezahlt"
 lead: "Beginnen Sie mit einer Entscheidung, setzen Sie einen digitalen Mitarbeiter darüber und wachsen Sie zu ganzen Aufgabenbereichen, sobald die Zahlen es belegen. Jeder Aufbau hat einen Festpreis, und jedes Ergebnis wird gegen eine Ausgangsmessung gemessen."
-children: ["decision-automation", "digital-worker", "solutions"]
+children: ["decision-automation", "digital-worker", "solutions", "claude-code"]
 related: ["case-studies", "how-we-work"]
 ---
 

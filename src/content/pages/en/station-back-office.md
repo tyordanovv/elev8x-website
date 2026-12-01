@@ -11,7 +11,7 @@ nav: "Station back office"
 summary: "A digital worker replaces the Excel tables and manual imports. Only fuel orders wait for the manager."
 miniFlow: ["Site documents", "Digital worker", "Morning summary"]
 badge: "Live with a fuel-station group · 6 h saved per week"
-eyebrow: "Solution"
+eyebrow: "Job we take over"
 h1: "A digital worker for the fuel-station back office"
 lead: "It replaces the Excel tables and manual imports. It reads every report, delivery note and cash collection, tracks all the data and sends one summary every morning. Only critical tasks, like petrol and diesel orders, wait for the manager’s OK."
 results:

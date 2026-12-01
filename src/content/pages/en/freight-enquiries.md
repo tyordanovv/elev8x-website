@@ -32,7 +32,7 @@ steps:
 facts:
   - { label: "Industry", value: "Freight forwarding" }
   - { label: "Systems", value: "TIMOCOM API, the team’s mailbox" }
-  - { label: "Solution", value: "Freight dispatcher" }
+  - { label: "Job taken over", value: "Freight dispatcher" }
   - { label: "Status", value: "In progress. The numbers are updated as more steps go live." }
 related: ["freight-dispatcher", "freight-forwarding"]
 published: 2026-11-27
