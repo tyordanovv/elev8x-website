@@ -20,7 +20,7 @@ benefits:
   - { title: "Interne MCPs und RAG", text: "Auf Ihren eigenen Systemen und Dokumenten gebaut, wo es noch nichts gibt." }
   - { title: "Team geschult", text: "Jede Person bekommt eine funktionierende Einrichtung und eine Schulung." }
 worksWith: ["Confluence", "Figma", "Interne Dokumente", "MCP-Server"]
-related: ["digital-worker", "decision-automation"]
+related: ["ai-agent-security", "digital-worker"]
 faq:
   - q: "Für das ganze Unternehmen oder nur für einige?"
     a: "Beides. Wir richten es für das ganze Unternehmen oder für ein privates Team ein, mit den Tools, die jede Gruppe braucht."

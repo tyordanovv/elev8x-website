@@ -20,7 +20,7 @@ benefits:
   - { title: "Internal MCP and RAG", text: "Built on your own systems and documents where nothing exists yet." }
   - { title: "Team onboarded", text: "Every person gets a working setup and training." }
 worksWith: ["Confluence", "Figma", "Private docs", "MCP servers"]
-related: ["digital-worker", "decision-automation"]
+related: ["ai-agent-security", "digital-worker"]
 faq:
   - q: "Company-wide or just for a few people?"
     a: "Either. We set it up for the whole company or for a private team, with the tools each group needs."

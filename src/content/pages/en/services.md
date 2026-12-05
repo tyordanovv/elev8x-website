@@ -6,11 +6,11 @@ path: /services/
 parent: home
 order: 1
 title: "Automation services: decisions, digital worker, whole jobs | Elev8x"
-description: "Three automation services that build on each other: decision automation, a digital worker that watches every process, and whole jobs taken over. Plus Claude Code."
+description: "Three automation services that build on each other, plus Claude Code for your team and security audits of AI agents. Fixed price, measured results."
 nav: "Services"
 h1: "Automation services that pay for themselves"
 lead: "Start with one decision, put a digital worker above it, and grow into whole areas of work once the numbers prove it. Every build has a fixed price, and every result is measured against a baseline."
-children: ["decision-automation", "digital-worker", "solutions", "claude-code"]
+children: ["decision-automation", "digital-worker", "solutions", "claude-code", "ai-agent-security"]
 related: ["case-studies", "how-we-work"]
 services:
   title: "Three services. Each one builds on the last."
@@ -29,8 +29,12 @@ services:
     - key: solutions
       text: "When most of a job is routine decisions made from emails, PDFs and portals, we automate it end to end, from reading the request to closing the case. Your team keeps the exceptions and the customer relationships."
       jobs: ["freight-dispatcher", "order-intake", "invoice-checker", "station-back-office", "customer-success"]
-  team: claude-code
-  includedTitle: "What every service includes"
+  more:
+    title: "And two that stand on their own."
+    items:
+      - { key: claude-code, label: "For your own team" }
+      - { key: ai-agent-security, label: "For the AI agents you run" }
+  includedTitle: "What every automation includes"
   included:
     - { title: "A baseline first", text: "Measured before we build, so the result is counted in hours and errors, not estimated." }
     - { title: "Limits you agree", text: "Limits, approvals and fallbacks are set before anything runs on its own." }
