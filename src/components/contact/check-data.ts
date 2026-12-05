@@ -248,7 +248,7 @@ export interface CheckCopy {
 }
 
 const en: CheckCopy = {
-  trust: ['Free and without obligation', 'A personal reply within one working day', 'In English, German or Bulgarian'],
+  trust: ['Free and without obligation', 'A personal reply within one working day', 'Projects mainly in DACH and across Europe'],
   emailLead: 'Or email us directly:',
   start: {
     title: 'Where would you like to start?',
@@ -479,7 +479,7 @@ const en: CheckCopy = {
 };
 
 const de: CheckCopy = {
-  trust: ['Kostenlos und unverbindlich', 'Persönliche Antwort innerhalb eines Werktags', 'Auf Deutsch, Englisch oder Bulgarisch'],
+  trust: ['Kostenlos und unverbindlich', 'Persönliche Antwort innerhalb eines Werktags', 'Projekte vor allem im DACH-Raum und in Europa'],
   emailLead: 'Oder direkt per E-Mail:',
   start: {
     title: 'Womit möchten Sie beginnen?',
@@ -710,7 +710,7 @@ const de: CheckCopy = {
 };
 
 const bg: CheckCopy = {
-  trust: ['Безплатно и без ангажимент', 'Личен отговор до един работен ден', 'На български, английски или немски'],
+  trust: ['Безплатно и без ангажимент', 'Личен отговор до един работен ден', 'Проекти основно в DACH и в Европа'],
   emailLead: 'Или директно по имейл:',
   start: {
     title: 'С какво искате да започнем?',

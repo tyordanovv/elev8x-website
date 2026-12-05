@@ -26,4 +26,4 @@ faq:
 2. **Innerhalb eines Werktags** erhalten Sie eine Antwort per E-Mail, mit konkreten Ideen.
 3. **Ein kostenloses 30-minütiges Gespräch**, wenn eine Idee passt: Wir erfassen den Prozess und nennen Ihnen einen Festpreis für die Automatisierung, oder sagen Ihnen ehrlich, falls sie sich nicht lohnen würde.
 
-Wir sprechen Deutsch, Englisch und Bulgarisch.
+Unsere Projekte liegen vor allem im DACH-Raum und im übrigen Europa.

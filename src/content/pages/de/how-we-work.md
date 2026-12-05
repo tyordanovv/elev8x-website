@@ -53,5 +53,5 @@ how:
     - { title: "Eine entscheidungsbefugte Person", text: "Sie legt Limits und Freigaben vor dem Go-live fest." }
   hostingTitle: "Daten und Hosting"
   hostingText: "Alles läuft auf Servern in der EU mit Auftragsverarbeitungsvertrag nach DSGVO, auf Wunsch auf Ihrer eigenen Infrastruktur."
-  hostingFacts: ["Server in der EU und ein Auftragsverarbeitungsvertrag nach DSGVO", "Auf Wunsch Ihre eigene Infrastruktur", "Deutsch, Englisch und Bulgarisch, mit Ihrem Team und in den Nachrichten der Automatisierungen"]
+  hostingFacts: ["Server in der EU und ein Auftragsverarbeitungsvertrag nach DSGVO", "Auf Wunsch Ihre eigene Infrastruktur"]
 ---

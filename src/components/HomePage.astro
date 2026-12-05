@@ -1,5 +1,4 @@
 ---
-import { site } from '../config/site';
 import { t } from '../i18n/ui';
 import { href, pageByKey, pagesByKeys, type Page } from '../lib/pages';
 import Faq from './Faq.astro';
@@ -7,6 +6,9 @@ import Cta from './Cta.astro';
 import HeroParticles from './HeroParticles.astro';
 import ProcessTimeline from './ProcessTimeline.astro';
 import ResultsTabs from './ResultsTabs.astro';
+import Voices from './Voices.astro';
+import { team } from '../data/team';
+import { voices } from '../data/testimonials';
 
 interface Props {
   page: Page;
@@ -44,6 +46,8 @@ const results = h.results.items.map((r: { value: string; label: string; case: st
   page: cases.find((c) => c.data.key === r.case),
 }));
 const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
+const members = team(lang);
+const said = voices(lang);
 ---
 
 <section class="hero" id="top">
@@ -111,6 +115,8 @@ const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
   </div>
 </section>
 
+{said.length > 0 && <Voices lang={lang} items={said} />}
+
 <section class="section section--ruled" id="process" aria-labelledby="process-title">
   <div class="container">
     <div class="head">
@@ -130,16 +136,20 @@ const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
     <h2 class="h2 note__title" id="note-title">{h.note.title}</h2>
     <div class="note__body">
       {h.note.paras.map((p: string) => <p>{p}</p>)}
-      <figure class="signature">
-        <div class="signature__avatar" aria-hidden="true">TY</div>
-        <figcaption>
-          <div class="signature__name">{site.founder.name}</div>
-          <div class="signature__role">{h.team.role}</div>
-        </figcaption>
-        <p class="signature__bio">{h.team.bio}</p>
-        <p class="signature__langs">{h.team.langs.replace(/ · /g, ', ')}</p>
+      <div class="crew">
+        <p class="block-title">{s.teamTitle}</p>
+        <ul class="crew__list">
+          {members.map((m) => (
+            <li>
+              <span class="crew__avatar" aria-hidden="true">{m.initials}</span>
+              <span class="crew__name">{m.name}</span>
+              <span class="crew__role">{m.role}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="crew__note">{s.regionLine}</p>
         <a class="tlink" href={about}>{h.team.link}</a>
-      </figure>
+      </div>
     </div>
   </div>
 </section>

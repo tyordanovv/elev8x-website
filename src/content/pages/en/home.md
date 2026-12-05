@@ -20,8 +20,8 @@ faq:
     a: "That is your decision. A common path is moving them to exceptions, key customers and growth work while the automation carries the routine volume."
   - q: "How soon do we see results?"
     a: "The free analysis takes one to two weeks. The pilot goes live three to five weeks after that."
-  - q: "Which languages do you work in?"
-    a: "English, German and Bulgarian, both with your team and in the messages the automations send."
+  - q: "Where are your clients?"
+    a: "Our projects have mainly been in the DACH region and across Europe. Everything runs on EU servers."
 home:
   h1: ["We take the ", "routine work", " off your team."]
   lead: "We find the decisions your team repeats every day, automate them and keep everything running for a monthly fee. You see the result in hours saved, measured against a baseline."
@@ -39,8 +39,8 @@ home:
     title: "Results for our clients, measured in hours."
     lead: "Every project starts with a baseline, so the result is measured, not estimated."
     items:
-      - { value: "17 min", label: "per freight enquiry instead of 2 hours, for a freight forwarder", case: "freight-enquiries" }
-      - { value: "6 h a week", label: "back for a fuel-station group: a digital worker replaced the Excel tables across 2 sites", case: "fuel-station-back-office" }
+      - { value: "17 min", label: "per freight enquiry instead of 2 hours, for Spedition Collect, a freight forwarder", case: "freight-enquiries" }
+      - { value: "6 h a week", label: "back for Kriuz, a fuel-station group: a digital worker replaced the Excel tables across 2 sites", case: "fuel-station-back-office" }
       - { value: "Call to release", label: "on Autolensio, customer calls become tasks without anyone writing them, and AI builds the approved fixes", case: "autolensio" }
   services:
     title: "Three ways we take work off your team."
@@ -67,8 +67,5 @@ home:
       - "Then we automate it with firm limits. Routine cases run on their own, and anything outside the limits goes to a person with the context attached."
       - "Above everything sits one digital worker. It watches each process and tells your manager, in plain language, what was decided and what needs a person."
   team:
-    role: "Founder and engineering lead"
-    bio: "Senior software engineer who has built systems for a German banking group and a semiconductor maker in Austria. Designs and builds every Elev8x automation, and stays your contact from the first call to go-live."
-    langs: "English · German · Bulgarian"
     link: "About Elev8x"
 ---

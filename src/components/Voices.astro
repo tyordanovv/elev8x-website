@@ -1,0 +1,56 @@
+---
+// Client testimonials: their own words, large, with who said it and the case behind it.
+import type { Lang } from '../config/site';
+import { t } from '../i18n/ui';
+import { pageByKey } from '../lib/pages';
+import type { Voice } from '../data/testimonials';
+
+interface Props {
+  lang: Lang;
+  items: Voice[];
+  /** One quote on its own case study: no heading, no link back to the same page. */
+  single?: boolean;
+}
+const { lang, items, single = false } = Astro.props;
+const s = t(lang);
+const cases = await Promise.all(items.map(async (v) => (single ? undefined : await pageByKey(v.case, lang))));
+---
+
+{single ? (
+  <div class="section section--tight section--ruled">
+    <div class="container">
+      {items.map((v) => (
+        <figure class="voice voice--single">
+          <blockquote class="voice__quote"><p>{v.quote}</p></blockquote>
+          <figcaption class="voice__by">
+            <span class="voice__avatar" aria-hidden="true">{v.name.slice(0, 1)}</span>
+            <span><strong>{v.name}</strong>{v.role}, {v.company}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+) : (
+  <section class="section section--ruled" aria-labelledby="voices-title">
+    <div class="container">
+      <h2 class="h2" id="voices-title">{s.voicesTitle}</h2>
+      <div class={`voices ${items.length === 1 ? 'voices--one' : ''}`}>
+        {items.map((v, i) => (
+          <figure class="voice">
+            <blockquote class="voice__quote"><p>{v.quote}</p></blockquote>
+            <figcaption class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">{v.name.slice(0, 1)}</span>
+              <span><strong>{v.name}</strong>{v.role}, {v.company}</span>
+            </figcaption>
+            {cases[i] && (
+              <a class="tlink" href={cases[i]!.data.path}>
+                {s.readCase}
+                <span class="sr-only">: {cases[i]!.data.nav}</span>
+              </a>
+            )}
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
