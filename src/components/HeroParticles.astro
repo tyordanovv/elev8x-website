@@ -1,6 +1,6 @@
 ---
 // The Elev8x mark drawn with particles; see src/lib/hero-particles.ts for what it does.
-// Without JavaScript the still picture in public/assets/illustrations/hero.svg shows instead.
+// Without JavaScript the mark itself shows instead.
 interface Props {
   label: string;
 }
@@ -9,7 +9,7 @@ const { label } = Astro.props;
 
 <div class="hero-particles" role="img" aria-label={label} data-hero-particles>
   <canvas aria-hidden="true"></canvas>
-  <noscript><img src="/assets/illustrations/hero.svg" alt="" width="640" height="560" /></noscript>
+  <noscript><img class="hero-particles__still" src="/assets/elev8x-mark.svg" alt="" width="104" height="191" /></noscript>
 </div>
 
 <script>
@@ -31,10 +31,11 @@ const { label } = Astro.props;
     height: 100%;
     display: block;
   }
-  .hero-particles :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 28px;
+  .hero-particles :global(.hero-particles__still) {
+    position: absolute;
+    inset: 13% 0;
+    width: auto;
+    height: 74%;
+    margin: auto;
   }
 </style>

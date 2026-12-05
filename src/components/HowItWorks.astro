@@ -9,6 +9,7 @@ import AutolensioDiagram from './diagrams/AutolensioDiagram.astro';
 import InvoiceDiagram from './diagrams/InvoiceDiagram.astro';
 import OrderIntakeDiagram from './diagrams/OrderIntakeDiagram.astro';
 import ClaudeCodeDiagram from './diagrams/ClaudeCodeDiagram.astro';
+import '../styles/diagrams.css';
 
 export type DiagramKey = 'freight' | 'fuel' | 'autolensio' | 'invoice' | 'orders' | 'claude-code';
 
@@ -29,8 +30,9 @@ const sample = ['freight', 'fuel', 'autolensio', 'invoice', 'claude-code'].inclu
 const pct = compare ? Math.max(2, (compare.after.minutes / compare.before.minutes) * 100) : 0;
 ---
 
-<section class="section section--compact section--alt hiw" aria-labelledby="hiw-title">
+<section class="section section--tight hiw" aria-labelledby="hiw-title">
   <div class="container">
+    <div class="paper sheet">
     <div class="hiw__head">
       <h2 class="h2" id="hiw-title">{s.howItWorks}</h2>
       <ul class="dg-legend">
@@ -68,5 +70,6 @@ const pct = compare ? Math.max(2, (compare.after.minutes / compare.before.minute
     )}
 
     {sample && <p class="hiw__note">{s.sampleData}</p>}
+    </div>
   </div>
 </section>

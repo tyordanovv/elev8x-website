@@ -11,10 +11,9 @@ const { lang, items, title } = Astro.props;
 const s = t(lang);
 ---
 
-<section class="section" aria-labelledby="faq-title">
+<section class="section section--ruled" aria-labelledby="faq-title">
   <div class="container faq">
     <div class="faq__head">
-      <p class="eyebrow">{s.faqEyebrow}</p>
       <h2 class="h2" id="faq-title">{title ?? s.faqTitle}</h2>
     </div>
     <div class="faq__list">

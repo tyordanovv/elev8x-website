@@ -50,6 +50,7 @@ export function pageSchema(
   page: Page,
   crumbs: { name: string; path: string }[],
   ogImage: string,
+  items: { name: string; path: string }[] = [],
 ): Record<string, unknown> {
   const d = page.data;
   const url = absolute(d.path);
@@ -118,6 +119,23 @@ export function pageSchema(
       ...(d.published ? { datePublished: d.published.toISOString().slice(0, 10) } : {}),
       ...(d.updated ? { dateModified: d.updated.toISOString().slice(0, 10) } : {}),
       mainEntityOfPage: { '@id': `${url}#webpage` },
+    });
+  }
+
+  // Hubs list their pages, so search engines see the services, industries or case studies as a set.
+  if (items.length) {
+    webPage.mainEntity = { '@id': `${url}#list` };
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${url}#list`,
+      name: d.nav,
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.name,
+        url: absolute(it.path),
+      })),
     });
   }
 

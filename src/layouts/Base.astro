@@ -1,11 +1,13 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/source-serif-4/600.css';
-import '@fontsource/source-serif-4/700.css';
-import '@fontsource/source-serif-4/500-italic.css';
+import '@fontsource/open-sauce-sans/latin-500.css';
+import '@fontsource/open-sauce-sans/latin-600.css';
+import '@fontsource-variable/onest';
 import '../styles/global.css';
+// The heading font is preloaded: the home page headline is the largest thing on screen.
+import openSauce600 from '@fontsource/open-sauce-sans/files/open-sauce-sans-latin-600-normal.woff2?url';
+import openSauce500 from '@fontsource/open-sauce-sans/files/open-sauce-sans-latin-500-normal.woff2?url';
+import onestCyrillic from '@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url';
 
 import { site, type Lang } from '../config/site';
 import { t } from '../i18n/ui';
@@ -44,7 +46,15 @@ const xDefault = alternates.find((a) => a.lang === 'en');
     {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
     {!noindex && xDefault && <link rel="alternate" hreflang="x-default" href={absolute(xDefault.path)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#1E1B19" />
+    <meta name="theme-color" content="#000000" />
+    {lang === 'bg' ? (
+      <link rel="preload" href={onestCyrillic} as="font" type="font/woff2" crossorigin />
+    ) : (
+      <>
+        <link rel="preload" href={openSauce600} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={openSauce500} as="font" type="font/woff2" crossorigin />
+      </>
+    )}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -76,6 +86,6 @@ const xDefault = alternates.find((a) => a.lang === 'en');
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} alternates={alternates} />
+    <Footer lang={lang} path={path} alternates={alternates} />
   </body>
 </html>

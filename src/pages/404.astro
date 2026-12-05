@@ -16,16 +16,15 @@ const alts = [
 ---
 
 <Base lang={lang} title="Page not found | Elev8x" description={s.notFoundText} path="/404/" alternates={alts} noindex>
-  <section class="hero hero--page">
-    <div class="container page-head">
-      <p class="eyebrow">404</p>
+  <section class="page-head">
+    <div class="container">
       <h1 class="h1">{s.notFoundTitle}</h1>
-      <p class="lead lead--lg">{s.notFoundText}</p>
+      <p class="lead">{s.notFoundText}</p>
     </div>
   </section>
-  <section class="section section--compact">
+  <section class="section section--tight section--ruled">
     <div class="container">
-      <div class="related">{picks.map((p) => <PageCard page={p} />)}</div>
+      <div class="pcards">{picks.map((p) => <PageCard page={p} />)}</div>
     </div>
   </section>
 </Base>

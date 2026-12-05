@@ -2,11 +2,11 @@
 import { site } from '../config/site';
 import { t } from '../i18n/ui';
 import { href, pageByKey, pagesByKeys, type Page } from '../lib/pages';
-import PageCard from './PageCard.astro';
 import Faq from './Faq.astro';
 import Cta from './Cta.astro';
-import Icon from './Icon.astro';
 import HeroParticles from './HeroParticles.astro';
+import ProcessTimeline from './ProcessTimeline.astro';
+import ResultsTabs from './ResultsTabs.astro';
 
 interface Props {
   page: Page;
@@ -19,38 +19,48 @@ const s = t(lang);
 
 const contact = await href('contact', lang);
 const casesHub = await href('case-studies', lang);
-const solutionsHub = await href('solutions', lang);
-const workerPage = await href('digital-worker', lang);
 const how = await href('how-we-work', lang);
 const about = await href('about', lang);
-const solutions = await pagesByKeys(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success'], lang);
-const cases = await pagesByKeys(['freight-enquiries', 'fuel-station-back-office', 'autolensio'], lang);
+const claude = await pageByKey('claude-code', lang);
 
 const pathOf = async (key?: string) => (key ? (await pageByKey(key, lang))?.data.path : undefined);
-const resultItems = await Promise.all(
-  h.results.items.map(async (r: { value: string; label: string; case: string }) => ({ ...r, path: await pathOf(r.case) })),
-);
 const builtFor = await Promise.all(h.builtFor.items.map(async (b: { label: string; key?: string }) => ({ ...b, path: await pathOf(b.key) })));
-const serviceCards = await Promise.all(
-  h.services.cards.map(async (c: { key: string; icon: 'decision' | 'orchestrator' | 'roles'; title: string; text: string }) => ({
+const steps = await Promise.all(
+  h.services.cards.map(async (c: { key: string; title: string; text: string }, i: number) => ({
     ...c,
+    kicker: s.ladder[i],
     path: await pathOf(c.key),
   })),
 );
+// "Fixed price for the build. A monthly fee for running it. Hosted in the EU." → three facts
+const facts: string[] = h.tagline.split(/(?<=\.)\s+/).map((f: string) => f.replace(/\.$/, ''));
+const cases = await pagesByKeys(
+  h.results.items.map((r: { case: string }) => r.case),
+  lang,
+);
+const results = h.results.items.map((r: { value: string; label: string; case: string }) => ({
+  value: r.value,
+  label: r.label,
+  page: cases.find((c) => c.data.key === r.case),
+}));
+const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
 ---
 
-<section class="hero hero--home" id="top">
+<section class="hero" id="top">
   <div class="hero__spot" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
-      {h.pill && <p class="hero-pill">{h.pill}</p>}
-      <h1 class="h1 h1--hero">{h.h1[0]}<span class="mark">{h.h1[1]}</span>{h.h1[2]}</h1>
-      <p class="lead lead--lg">{h.lead}</p>
-      <div class="btn-row">
-        <a class="btn btn--primary btn--lg" href={contact}>{s.bookCheck}</a>
-        <a class="btn btn--secondary btn--lg" href={casesHub}>{h.ctaSecondary}</a>
+      <h1 class="display">{h.h1.join('')}</h1>
+      <p class="lead hero__lead">{h.lead}</p>
+      <div class="actions hero__actions">
+        <a class="btn btn--lamp" href={contact}>{s.bookCheck}</a>
+        <a class="tlink" href="#results">{h.ctaSecondary}</a>
       </div>
-      <p class="hero__tagline">{h.tagline}</p>
+      <ul class="hero__facts">
+        {facts.map((f) => (
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={check} />{f}</li>
+        ))}
+      </ul>
     </div>
     <div class="hero__picture">
       <HeroParticles label={h.heroAlt} />
@@ -58,182 +68,79 @@ const serviceCards = await Promise.all(
   </div>
 </section>
 
-<section class="strip" aria-label={h.builtFor.label}>
-  <div class="container strip__inner">
-    <ul class="strip__list">
-      <li class="eyebrow">{h.builtFor.label}</li>
-      {builtFor.map((b) => <li>{b.path ? <a href={b.path}>{b.label}</a> : b.label}</li>)}
-    </ul>
-    <span class="mono-note" style="margin:0">{h.builtFor.note}</span>
-  </div>
-</section>
+<div class="workwith" role="region" aria-label={h.builtFor.label}>
+  <ul class="container workwith__inner">
+    <li class="workwith__label">{h.builtFor.label}</li>
+    {builtFor.map((b) => <li>{b.path ? <a href={b.path}>{b.label}</a> : <span>{b.label}</span>}</li>)}
+  </ul>
+</div>
 
-<section class="section section--compact" aria-labelledby="results-title">
+<section class="section" id="results" aria-labelledby="results-title">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.results.eyebrow}</p>
+    <div class="head">
       <h2 class="h2" id="results-title">{h.results.title}</h2>
-      <p class="lead">{h.results.lead}</p>
+      <p class="head__text">{h.results.lead}</p>
     </div>
-    <div class="results-strip" style="margin-top:40px">
-      {resultItems.map((r) => (
-        <a class="result" href={r.path}>
-          <span class="result__value">{r.value}</span>
-          <span class="result__label">{r.label}</span>
-          <span class="result__link">{s.readCase}</span>
-        </a>
-      ))}
-    </div>
+    <ResultsTabs lang={lang} items={results} />
+    <p style="margin-top:32px"><a class="tlink" href={casesHub}>{s.allCases}</a></p>
   </div>
 </section>
 
-<section class="section section--alt" id="services" aria-labelledby="services-title">
+<section class="section section--ruled" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.services.eyebrow}</p>
+    <div class="head">
       <h2 class="h2" id="services-title">{h.services.title}</h2>
-      <p class="lead">{h.services.lead}</p>
+      <p class="head__text">{h.services.lead}</p>
     </div>
-    <div class="cards">
-      {serviceCards.map((c) => (
-        <a class="card card--link" href={c.path}>
-          <div class="card__top">
-            <span class="card__icon"><Icon name={c.icon} /></span>
-          </div>
-          <h3 class="card__title">{c.title}</h3>
-          <p class="card__text">{c.text}</p>
-          <span class="card__more">{s.viewPage}</span>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="process" aria-labelledby="process-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.process.eyebrow}</p>
-      <h2 class="h2" id="process-title">{h.process.title}</h2>
-      <p class="lead">{h.process.lead}</p>
-    </div>
-    <ol class="process">
-      {h.process.steps.map((st: { time: string; title: string; text: string }, i: number) => (
-        <li>
-          <div class="process__top"><span class="process__num">{i + 1}</span><span class="pill pill--input">{st.time}</span></div>
-          <h3>{st.title}</h3>
-          <p>{st.text}</p>
+    <ol class="stairs">
+      {steps.map((st: { kicker: string; title: string; text: string; path?: string }, i: number) => (
+        <li class="stairs__step">
+          <p class="stairs__kicker"><b>{i + 1}</b>{st.kicker}</p>
+          <h3 class="h3">{st.title}</h3>
+          <p class="stairs__text">{st.text}</p>
+          {st.path && <a class="tlink" href={st.path}>{s.viewPage}<span class="sr-only">: {st.title}</span></a>}
         </li>
       ))}
     </ol>
-    <div class="price-note">
+    {claude && (
+      <p class="also">
+        <span>{s.claudeLine}</span>
+        <a class="tlink" href={claude.data.path}>{claude.data.nav}</a>
+      </p>
+    )}
+  </div>
+</section>
+
+<section class="section section--ruled" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="process-title">{h.process.title}</h2>
+      <p class="head__text">{h.process.lead}</p>
+    </div>
+    <ProcessTimeline steps={h.process.steps} />
+    <div class="timeline-foot">
       <p><strong>{h.process.priceStrong}</strong> {h.process.priceText}</p>
-      <a class="btn btn--secondary" href={how}>{h.process.link}</a>
+      <a class="tlink" href={how}>{h.process.link}</a>
     </div>
   </div>
 </section>
 
-<section class="section section--alt" id="digital-worker" aria-labelledby="worker-title">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">{h.worker.eyebrow}</p>
-      <h2 class="h2" id="worker-title">{h.worker.title}</h2>
-      <p class="lead">{h.worker.lead}</p>
-      <ul class="kv-list">
-        {h.worker.items.map((i: { k: string; v: string }) => (
-          <li><span class="kv-list__k">{i.k}</span><span class="kv-list__v">{i.v}</span></li>
-        ))}
-      </ul>
-      <a class="text-link" href={workerPage}>{h.worker.link}</a>
-    </div>
-    <div class="split__picture">
-      <img src="/assets/illustrations/digital-worker.svg" alt={h.worker.alt} width="640" height="520" loading="lazy" decoding="async" />
-    </div>
-  </div>
-</section>
-
-<section class="section" id="solutions" aria-labelledby="solutions-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.solutions.eyebrow}</p>
-      <h2 class="h2" id="solutions-title">{h.solutions.title}</h2>
-      <p class="lead">{h.solutions.lead}</p>
-    </div>
-    <div class="cards">
-      {solutions.map((r) => <PageCard page={r} />)}
-    </div>
-    <a class="text-link" href={solutionsHub}>{h.solutions.link}</a>
-  </div>
-</section>
-
-<section class="section section--flush-top" aria-label={h.commitmentsLabel}>
-  <div class="container">
-    <div class="commitments">
-      {h.commitments.map((c: { icon: 'tag' | 'clock' | 'pulse' | 'shield'; value: string; text: string }) => (
-        <div class="commitment">
-          <Icon name={c.icon} />
-          <div class="commitment__value">{c.value}</div>
-          <p>{c.text}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="cases" aria-labelledby="cases-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.cases.eyebrow}</p>
-      <h2 class="h2" id="cases-title">{h.cases.title}</h2>
-      <p class="lead">{h.cases.lead}</p>
-    </div>
-    <div class="cards">
-      {cases.map((c) => <PageCard page={c} />)}
-      <figure class="quote-card">
-        <Icon name="quote" />
-        <blockquote>{h.cases.quote}</blockquote>
-        <figcaption>{h.cases.quoteBy}</figcaption>
-      </figure>
-    </div>
-    <a class="text-link" href={casesHub}>{h.cases.link}</a>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="note-title">
-  <div class="container container--text note">
-    <p class="eyebrow">{h.note.eyebrow}</p>
-    <h2 class="h2" id="note-title">{h.note.title}</h2>
+<section class="section section--ruled" aria-labelledby="note-title">
+  <div class="container note__grid">
+    <h2 class="h2 note__title" id="note-title">{h.note.title}</h2>
     <div class="note__body">
       {h.note.paras.map((p: string) => <p>{p}</p>)}
+      <figure class="signature">
+        <div class="signature__avatar" aria-hidden="true">TY</div>
+        <figcaption>
+          <div class="signature__name">{site.founder.name}</div>
+          <div class="signature__role">{h.team.role}</div>
+        </figcaption>
+        <p class="signature__bio">{h.team.bio}</p>
+        <p class="signature__langs">{h.team.langs.replace(/ · /g, ', ')}</p>
+        <a class="tlink" href={about}>{h.team.link}</a>
+      </figure>
     </div>
-    <div class="signature">
-      <img src="/assets/elev8x-mark.svg" alt="" width="40" height="40" loading="lazy" />
-      <div>
-        <div class="signature__name">{site.founder.name}</div>
-        <div class="signature__role">{h.note.signRole}</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt" id="team" aria-labelledby="team-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{h.team.eyebrow}</p>
-      <h2 class="h2" id="team-title">{h.team.title}</h2>
-      <p class="lead">{h.team.lead}</p>
-    </div>
-    <div class="cards">
-      <article class="person">
-        <div class="person__avatar" aria-hidden="true">TY</div>
-        <div class="person__body">
-          <h3>{site.founder.name}</h3>
-          <div class="person__role">{h.team.role}</div>
-          <p>{h.team.bio}</p>
-          <p class="person__langs">{h.team.langs}</p>
-        </div>
-      </article>
-    </div>
-    <a class="text-link" href={about}>{h.team.link}</a>
   </div>
 </section>
 

@@ -1,4 +1,5 @@
 ---
+// A page in a hub or "related" list: a ruled cell with the title, one line and the way in.
 import type { Page } from '../lib/pages';
 import { t } from '../i18n/ui';
 
@@ -11,14 +12,19 @@ const d = page.data;
 const s = t(d.lang);
 const status =
   d.status === 'live' ? s.statusLive : d.status === 'progress' ? s.statusProgress : d.status === 'own' ? s.statusOwn : null;
+// "Built with a freight forwarder · from 2 h to 17 min" → "Built with a freight forwarder"
+const badge = d.type === 'role' && d.badge ? d.badge.split(' · ')[0] : null;
 const more = d.type === 'case' ? s.readCase : s.viewPage;
 ---
 
-<a class="card card--link" href={d.path}>
-  {showStatus && status && <span class={`pill pill--${d.status}`} style="align-self:flex-start">{status}</span>}
-  {!status && d.badge && d.type === 'role' && <span class="badge" style="align-self:flex-start">{d.badge}</span>}
-  <h3 class="card__title">{d.nav}</h3>
-  {d.summary && <p class="card__text">{d.summary}</p>}
+<a class="pcard" href={d.path}>
+  {showStatus && status ? (
+    <span class={`status ${d.status === 'live' ? 'status--live' : ''}`}>{status}</span>
+  ) : (
+    badge && <span class="pcard__meta">{badge}</span>
+  )}
+  <h3 class="pcard__title">{d.nav}</h3>
+  {d.summary && <p class="pcard__text">{d.summary}</p>}
   {d.miniFlow && (
     <p class="mini-flow">
       {d.miniFlow.map((m, i) => (
@@ -30,15 +36,15 @@ const more = d.type === 'case' ? s.readCase : s.viewPage;
     </p>
   )}
   {d.type === 'case' && d.results?.length ? (
-    <div class="card__stats">
+    <div class="pcard__stats">
       {d.results.slice(0, 2).map((r) => (
         <div>
-          <div class="stat__value">{r.value}</div>
-          <div class="stat__label">{r.label}</div>
+          <div class="pcard__stat-value">{r.value}</div>
+          <div class="pcard__stat-label">{r.label}</div>
         </div>
       ))}
     </div>
   ) : (
-    <span class="card__more">{more}</span>
+    <span class="pcard__more">{more}</span>
   )}
 </a>

@@ -56,8 +56,10 @@ const pages = defineCollection({
     published: z.coerce.date().optional(),
     updated: z.coerce.date().optional(),
 
-    // Homepage-only structured content
+    // Structured content for the pages with their own layout
     home: z.any().optional(),
+    services: z.any().optional(),
+    how: z.any().optional(),
   }),
 });
 
