@@ -34,6 +34,14 @@ const pages = defineCollection({
 
     // Structured blocks
     steps: z.object({ title: z.string(), items: z.array(z.string()) }).optional(),
+    // A sequence shown as the scroll-lit timeline (e.g. how an audit runs)
+    process: z
+      .object({
+        title: z.string(),
+        text: z.string().optional(),
+        steps: z.array(z.object({ time: z.string().optional(), title: z.string(), text: z.string().optional(), bullets: z.array(z.string()).optional() })),
+      })
+      .optional(),
     // "How it works" diagram (src/components/diagrams) and the numbers around it
     diagram: z.enum(['freight', 'fuel', 'autolensio', 'invoice', 'orders', 'claude-code']).optional(),
     compare: z

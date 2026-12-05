@@ -24,6 +24,7 @@ const casesHub = await href('case-studies', lang);
 const how = await href('how-we-work', lang);
 const about = await href('about', lang);
 const claude = await pageByKey('claude-code', lang);
+const audit = await pageByKey('ai-agent-security', lang);
 
 const pathOf = async (key?: string) => (key ? (await pageByKey(key, lang))?.data.path : undefined);
 const builtFor = await Promise.all(h.builtFor.items.map(async (b: { label: string; key?: string }) => ({ ...b, path: await pathOf(b.key) })));
@@ -106,10 +107,11 @@ const said = voices(lang);
         </li>
       ))}
     </ol>
-    {claude && (
+    {(claude || audit) && (
       <p class="also">
-        <span>{s.claudeLine}</span>
-        <a class="tlink" href={claude.data.path}>{claude.data.nav}</a>
+        <span>{s.alsoLine}</span>
+        {claude && <a class="tlink" href={claude.data.path}>{claude.data.nav}</a>}
+        {audit && <a class="tlink" href={audit.data.path}>{audit.data.nav}</a>}
       </p>
     )}
   </div>

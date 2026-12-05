@@ -12,6 +12,7 @@ import ContactHero from './contact/ContactHero.astro';
 import { team } from '../data/team';
 import { voices } from '../data/testimonials';
 import Voices from './Voices.astro';
+import ProcessTimeline from './ProcessTimeline.astro';
 
 interface Props {
   page: Page;
@@ -221,6 +222,34 @@ const quote = d.type === 'case' ? voices(lang, d.key) : [];
           </dl>
         </aside>
       )}
+    </div>
+  </section>
+)}
+
+{d.process && (
+  <section class="section section--ruled" aria-labelledby="process-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="process-title">{d.process.title}</h2>
+        {d.process.text && <p class="head__text">{d.process.text}</p>}
+      </div>
+      <ProcessTimeline steps={d.process.steps} />
+    </div>
+  </section>
+)}
+
+{!isStory && d.benefits && (
+  <section class="section section--tight section--ruled">
+    <div class="container">
+      <h2 class="h2">{s.whatYouGet}</h2>
+      <div class="benefits">
+        {d.benefits.map((b) => (
+          <div class="benefit">
+            <p class="benefit__title">{b.title}</p>
+            <p class="benefit__text">{b.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 )}

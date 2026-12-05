@@ -6,11 +6,11 @@ path: /de/leistungen/
 parent: home
 order: 1
 title: "Leistungen: Entscheidungen, digitaler Mitarbeiter, Aufgaben | Elev8x"
-description: "Drei Leistungen, die aufeinander aufbauen: Entscheidungsautomatisierung, ein digitaler Mitarbeiter für jeden Prozess und ganze Aufgaben. Dazu Claude Code."
+description: "Drei Automatisierungsleistungen, die aufeinander aufbauen, dazu Claude Code für Ihr Team und Sicherheitsaudits für KI-Agenten. Festpreis, gemessene Ergebnisse."
 nav: "Leistungen"
 h1: "Automatisierung, die sich selbst bezahlt"
 lead: "Beginnen Sie mit einer Entscheidung, setzen Sie einen digitalen Mitarbeiter darüber und wachsen Sie zu ganzen Aufgabenbereichen, sobald die Zahlen es belegen. Jeder Aufbau hat einen Festpreis, und jedes Ergebnis wird gegen eine Ausgangsmessung gemessen."
-children: ["decision-automation", "digital-worker", "solutions", "claude-code"]
+children: ["decision-automation", "digital-worker", "solutions", "claude-code", "ai-agent-security"]
 related: ["case-studies", "how-we-work"]
 services:
   title: "Drei Leistungen. Jede baut auf der vorherigen auf."
@@ -29,8 +29,12 @@ services:
     - key: solutions
       text: "Besteht ein Aufgabenbereich überwiegend aus Routineentscheidungen auf Basis von E-Mails, PDFs und Portalen, automatisieren wir ihn von Anfang bis Ende, vom Lesen der Anfrage bis zum Abschluss des Falls. Ihr Team behält die Ausnahmen und die Kundenbeziehungen."
       jobs: ["freight-dispatcher", "order-intake", "invoice-checker", "station-back-office", "customer-success"]
-  team: claude-code
-  includedTitle: "Was jede Leistung enthält"
+  more:
+    title: "Und zwei, die für sich stehen."
+    items:
+      - { key: claude-code, label: "Für Ihr eigenes Team" }
+      - { key: ai-agent-security, label: "Für Ihre KI-Agenten" }
+  includedTitle: "Was jede Automatisierung enthält"
   included:
     - { title: "Zuerst eine Ausgangsmessung", text: "Gemessen vor dem Aufbau, damit das Ergebnis in Stunden und Fehlern gezählt und nicht geschätzt wird." }
     - { title: "Limits, die Sie festlegen", text: "Limits, Freigaben und Rückfallebenen stehen fest, bevor etwas selbstständig läuft." }
