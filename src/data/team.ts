@@ -1,35 +1,39 @@
 import type { Lang } from '../config/site';
 import { site } from '../config/site';
 
-type Member = { initials: string; name: string; role: string; bio: string; langs: string; show: boolean };
+export type Member = { initials: string; name: string; role: string; text: string };
 
-// Slavi is hidden until he approves his profile (site.showSlavi).
+// The team as clients meet them: who they are to you and what they do in a project.
 export function team(lang: Lang): Member[] {
   const t = {
     en: {
-      tRole: 'Founder and engineering lead',
-      tBio: 'Senior software engineer who has built systems for a German banking group and a semiconductor maker in Austria. Designs and builds every Elev8x automation, and stays your contact from the first call to go-live.',
-      sRole: 'Partner, projects and sales',
-      sBio: 'Project manager with extensive experience delivering technology projects in Germany, Austria and Switzerland, including for Swiss banks. Your first contact for scope, timelines and pricing.',
-      langs: 'English · German · Bulgarian',
+      founder: 'Founder',
+      founderText: 'Designs every automation and decides where AI helps and where plain code does the job better.',
+      sales: 'Head of Sales',
+      salesText: 'Your first contact. Works out with you which process to automate first and keeps the project on schedule.',
+      ai: 'AI Engineer',
+      aiText: 'Builds the AI in each automation: reading emails, documents and portals, and the checks around it.',
     },
     de: {
-      tRole: 'Gründer und technischer Leiter',
-      tBio: 'Senior Software Engineer, der Systeme für eine deutsche Bankengruppe und einen Halbleiterhersteller in Österreich gebaut hat. Konzipiert und baut jede Elev8x-Automatisierung und bleibt Ihr Ansprechpartner vom ersten Gespräch bis zum Go-live.',
-      sRole: 'Partner, Projekte und Vertrieb',
-      sBio: 'Projektmanager mit langjähriger Erfahrung in Technologieprojekten in Deutschland, Österreich und der Schweiz, unter anderem für Schweizer Banken. Ihr erster Ansprechpartner für Umfang, Zeitplan und Preis.',
-      langs: 'Deutsch · Englisch · Bulgarisch',
+      founder: 'Gründer',
+      founderText: 'Konzipiert jede Automatisierung und entscheidet, wo KI hilft und wo einfacher Code die bessere Wahl ist.',
+      sales: 'Head of Sales',
+      salesText: 'Ihr erster Ansprechpartner. Klärt mit Ihnen, welcher Prozess sich zuerst lohnt, und hält das Projekt im Zeitplan.',
+      ai: 'AI Engineer',
+      aiText: 'Baut die KI in jeder Automatisierung: das Lesen von E-Mails, Dokumenten und Portalen und die Prüfungen drumherum.',
     },
     bg: {
-      tRole: 'Основател и водещ инженер',
-      tBio: 'Старши софтуерен инженер, изграждал системи за германска банкова група и за производител на полупроводници в Австрия. Проектира и изгражда всяка автоматизация на Elev8x и остава ваш контакт от първия разговор до старта.',
-      sRole: 'Партньор, проекти и продажби',
-      sBio: 'Ръководител на проекти с богат опит в технологични проекти в Германия, Австрия и Швейцария, включително за швейцарски банки. Вашият първи контакт за обхват, срокове и цена.',
-      langs: 'Български · Английски · Немски',
+      founder: 'Основател',
+      founderText: 'Проектира всяка автоматизация и решава къде AI помага и къде обикновеният код върши работата по-добре.',
+      sales: 'Ръководител продажби',
+      salesText: 'Първият ви контакт. Заедно с вас избира кой процес да автоматизираме първо и следи проектът да върви по график.',
+      ai: 'AI инженер',
+      aiText: 'Изгражда AI частта на всяка автоматизация: четенето на имейли, документи и портали и проверките около нея.',
     },
   }[lang];
   return [
-    { initials: 'TY', name: site.founder.name, role: t.tRole, bio: t.tBio, langs: t.langs, show: true },
-    { initials: 'ST', name: 'Slavi Todorov', role: t.sRole, bio: t.sBio, langs: t.langs, show: site.showSlavi },
-  ].filter((m) => m.show);
+    { initials: 'T', name: site.founder.name, role: t.founder, text: t.founderText },
+    { initials: 'S', name: 'Slavi', role: t.sales, text: t.salesText },
+    { initials: 'T', name: 'Timo', role: t.ai, text: t.aiText },
+  ];
 }

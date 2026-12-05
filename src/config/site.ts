@@ -52,12 +52,9 @@ export const site = {
   ] as string[],
 
   founder: {
-    name: 'Tihomir Yordanov',
+    name: 'Tihomir',
     sameAs: ['https://github.com/tyordanovv'] as string[],
   },
-
-  // Show Slavi on the About page once he has approved his profile text.
-  showSlavi: false,
 
   areaServed: ['DE', 'AT', 'CH', 'BG'],
   languages: ['en', 'de', 'bg'] as const,

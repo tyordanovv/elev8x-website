@@ -10,6 +10,8 @@ import Faq from './Faq.astro';
 import Cta from './Cta.astro';
 import ContactHero from './contact/ContactHero.astro';
 import { team } from '../data/team';
+import { voices } from '../data/testimonials';
+import Voices from './Voices.astro';
 
 interface Props {
   page: Page;
@@ -36,6 +38,7 @@ const legal = legalFor(lang);
 const shownRelated = isStory ? related.slice(0, 2) : related;
 const hasBody = Boolean(page.body?.trim());
 const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
+const quote = d.type === 'case' ? voices(lang, d.key) : [];
 ---
 
 {isContact ? (
@@ -57,6 +60,8 @@ const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
     secondary={caseRef && caseRef.data.key !== d.key ? { label: s.readCase, path: caseRef.data.path } : undefined}
   />
 )}
+
+{quote.length > 0 && <Voices lang={lang} items={quote} single />}
 
 {kids.length > 0 && (
   <section class="section section--tight section--ruled">
@@ -179,15 +184,17 @@ const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
         )}
 
         {d.key === 'about' && (
+          <h2 class="h2" style="margin-bottom:28px">{s.teamTitle}</h2>
+        )}
+        {d.key === 'about' && (
           <div class="people">
             {team(lang).map((m) => (
               <article class="person">
                 <div class="person__avatar" aria-hidden="true">{m.initials}</div>
                 <div>
-                  <h2>{m.name}</h2>
+                  <h3>{m.name}</h3>
                   <div class="person__role">{m.role}</div>
-                  <p>{m.bio}</p>
-                  <p class="muted" style="font-size:15px">{m.langs}</p>
+                  <p>{m.text}</p>
                 </div>
               </article>
             ))}

@@ -53,5 +53,5 @@ how:
     - { title: "A decision-maker", text: "Someone who agrees the limits and approvals before go-live." }
   hostingTitle: "Data and hosting"
   hostingText: "Everything runs on EU servers under a GDPR data processing agreement. On request, it runs on your own infrastructure."
-  hostingFacts: ["EU servers and a GDPR data processing agreement", "Your own infrastructure, on request", "English, German and Bulgarian, with your team and in the messages the automations send"]
+  hostingFacts: ["EU servers and a GDPR data processing agreement", "Your own infrastructure, on request"]
 ---

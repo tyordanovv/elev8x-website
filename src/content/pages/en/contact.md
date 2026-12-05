@@ -26,4 +26,4 @@ faq:
 2. **Within one working day** you get a reply by email, with concrete ideas.
 3. **A free 30-minute call** if an idea fits: we map the process and give you a fixed price to automate it, or an honest answer if it wouldn’t pay off.
 
-We work in English, German and Bulgarian.
+Our projects have mainly been in the DACH region and across Europe.

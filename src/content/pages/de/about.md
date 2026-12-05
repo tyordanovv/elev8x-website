@@ -6,11 +6,11 @@ path: /de/ueber-uns/
 parent: home
 order: 5
 title: "Über Elev8x: die Menschen, die Ihre Automatisierung bauen | Elev8x"
-description: "Elev8x ist ein bewusst kleines Automatisierungsteam: Wer mit Ihnen spricht, baut auch. Wir arbeiten in Deutschland, Österreich, der Schweiz und Bulgarien."
+description: "Elev8x ist ein bewusst kleines Automatisierungsteam: Sie arbeiten direkt mit den Menschen, die bauen. Unsere Projekte liegen vor allem im DACH-Raum und in Europa."
 nav: "Über uns"
 eyebrow: "Über uns"
 h1: "Über Elev8x"
-lead: "Ein bewusst kleines Team: Die Person, mit der Sie sprechen, ist die Person, die baut. Wir arbeiten in Deutschland, Österreich, der Schweiz und Bulgarien, auf Deutsch, Englisch und Bulgarisch."
+lead: "Ein bewusst kleines Team: Sie arbeiten direkt mit den Menschen, die Ihre Automatisierung bauen. Unsere Projekte liegen vor allem im DACH-Raum und im übrigen Europa."
 related: ["how-we-work", "case-studies", "contact"]
 ---
 

@@ -39,5 +39,5 @@ services:
   startTitle: "Wo Sie anfangen sollten"
   startText: "Wählen Sie die Entscheidung, die Ihr Team am häufigsten und nach den klarsten Regeln trifft: eine Frachtführerauswahl, eine Auftragsprüfung, eine Rechnungsfreigabe. Dort rechnet sich Automatisierung am schnellsten. Die kostenlose Analyse erfasst diese Entscheidung, misst, was sie heute kostet, und nennt Ihnen einen Festpreis für die Automatisierung."
   promise: "Wenn eine Automatisierung nicht mehr spart, als sie kostet, sagen wir es Ihnen, bevor Sie etwas bezahlen."
-  promiseBy: "Tihomir Yordanov, Gründer"
+  promiseBy: "Tihomir, Gründer"
 ---

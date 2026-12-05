@@ -4,7 +4,7 @@ import { absolute } from './pages';
 
 const ORG_ID = `${site.url}/#organization`;
 const SITE_ID = `${site.url}/#website`;
-const FOUNDER_ID = `${site.url}/#tihomir-yordanov`;
+const FOUNDER_ID = `${site.url}/#founder`;
 
 function organization() {
   const org: Record<string, unknown> = {
@@ -38,9 +38,8 @@ function founder() {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: site.founder.name,
-    jobTitle: 'Founder and engineering lead',
+    jobTitle: 'Founder',
     worksFor: { '@id': ORG_ID },
-    knowsLanguage: ['en', 'de', 'bg'],
     ...(site.founder.sameAs.length ? { sameAs: site.founder.sameAs } : {}),
   };
 }

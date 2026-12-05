@@ -39,5 +39,5 @@ services:
   startTitle: "Where to start"
   startText: "Pick the decision your team makes most often and with the clearest rules: a carrier choice, an order check, an invoice approval. That is where automation pays back fastest. The free analysis maps that decision, measures what it costs today and gives you a fixed price to automate it."
   promise: "If an automation won’t save more than it costs, we tell you before you pay for anything."
-  promiseBy: "Tihomir Yordanov, founder"
+  promiseBy: "Tihomir, founder"
 ---

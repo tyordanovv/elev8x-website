@@ -6,11 +6,11 @@ path: /about/
 parent: home
 order: 5
 title: "About Elev8x: the people who build and run your automation | Elev8x"
-description: "Elev8x is a small automation team on purpose: the person you talk to is the person who builds. We work across Germany, Austria, Switzerland and Bulgaria."
+description: "Elev8x is a small automation team on purpose: you work directly with the people who build. Our projects are mainly in the DACH region and across Europe."
 nav: "About"
 eyebrow: "About"
 h1: "About Elev8x"
-lead: "A small team on purpose: the person you talk to is the person who builds. We work across Germany, Austria, Switzerland and Bulgaria, in English, German and Bulgarian."
+lead: "A small team on purpose: you work directly with the people who build your automation. Our projects have mainly been in the DACH region and across Europe."
 related: ["how-we-work", "case-studies", "contact"]
 ---
 

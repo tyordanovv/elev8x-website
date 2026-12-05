@@ -20,8 +20,8 @@ faq:
     a: "Das entscheiden Sie. Häufig übernehmen sie Ausnahmen, Schlüsselkunden und Wachstumsthemen, während die Automatisierung das Routinevolumen trägt."
   - q: "Wann sehen wir Ergebnisse?"
     a: "Die kostenlose Analyse dauert ein bis zwei Wochen. Der Pilot geht drei bis fünf Wochen danach live."
-  - q: "In welchen Sprachen arbeiten Sie?"
-    a: "Deutsch, Englisch und Bulgarisch, sowohl mit Ihrem Team als auch in den Nachrichten, die die Automatisierungen versenden."
+  - q: "Wo sitzen Ihre Kunden?"
+    a: "Unsere Projekte liegen vor allem im DACH-Raum und im übrigen Europa. Alles läuft auf Servern in der EU."
 home:
   h1: ["Wir nehmen Ihrem Team die ", "Routinearbeit", " ab."]
   lead: "Wir finden die Entscheidungen, die Ihr Team jeden Tag wiederholt, automatisieren sie und halten alles gegen eine Monatsgebühr am Laufen. Das Ergebnis sehen Sie in eingesparten Stunden, gemessen an einer Ausgangsmessung."
@@ -39,8 +39,8 @@ home:
     title: "Ergebnisse für unsere Kunden, gemessen in Stunden."
     lead: "Jedes Projekt beginnt mit einer Ausgangsmessung, damit das Ergebnis gemessen und nicht geschätzt wird."
     items:
-      - { value: "17 min", label: "pro Frachtanfrage statt 2 Stunden, für eine Spedition", case: "freight-enquiries" }
-      - { value: "6 h pro Woche", label: "zurück für einen Tankstellenbetreiber: ein digitaler Mitarbeiter ersetzt die Excel-Tabellen an 2 Standorten", case: "fuel-station-back-office" }
+      - { value: "17 min", label: "pro Frachtanfrage statt 2 Stunden, für Spedition Collect", case: "freight-enquiries" }
+      - { value: "6 h pro Woche", label: "zurück für Kriuz, einen Tankstellenbetreiber: ein digitaler Mitarbeiter ersetzt die Excel-Tabellen an 2 Standorten", case: "fuel-station-back-office" }
       - { value: "Vom Gespräch zum Release", label: "bei Autolensio werden aus Kundengesprächen Aufgaben, ohne dass jemand sie schreibt, und KI baut die freigegebenen Fixes", case: "autolensio" }
   services:
     title: "Drei Wege, wie wir Ihrem Team Arbeit abnehmen."
@@ -67,8 +67,5 @@ home:
       - "Dann automatisieren wir sie mit klaren Grenzen. Routinefälle laufen von selbst, und alles außerhalb der Grenzen geht mit dem Kontext an einen Menschen."
       - "Über allem steht ein digitaler Mitarbeiter. Er überwacht jeden Prozess und sagt Ihrer Führungskraft in klarer Sprache, was entschieden wurde und was einen Menschen braucht."
   team:
-    role: "Gründer und technischer Leiter"
-    bio: "Senior Software Engineer, der Systeme für eine deutsche Bankengruppe und einen Halbleiterhersteller in Österreich gebaut hat. Konzipiert und baut jede Elev8x-Automatisierung und bleibt Ihr Ansprechpartner vom ersten Gespräch bis zum Go-live."
-    langs: "Deutsch · Englisch · Bulgarisch"
     link: "Über Elev8x"
 ---
