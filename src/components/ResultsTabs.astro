@@ -1,0 +1,84 @@
+---
+// Client results as a board: each row is a measured result; choosing one shows that case beside it.
+// Without JavaScript the rows are hidden and every case is shown, one after the other.
+import type { Lang } from '../config/site';
+import { t } from '../i18n/ui';
+import type { Page } from '../lib/pages';
+
+interface Item {
+  value: string;
+  label: string;
+  page?: Page;
+}
+interface Props {
+  lang: Lang;
+  items: Item[];
+}
+const { lang, items } = Astro.props;
+const s = t(lang);
+const shown = items.filter((i): i is Required<Item> => Boolean(i.page));
+const statusOf = (p: Page) =>
+  p.data.status === 'live' ? s.statusLive : p.data.status === 'progress' ? s.statusProgress : p.data.status === 'own' ? s.statusOwn : null;
+---
+
+<div class="results" data-results>
+  <div class="results__list" role="tablist" aria-label={s.tabsLabel} aria-orientation="vertical">
+    {shown.map((it, i) => (
+      <button
+        type="button"
+        class="results__tab"
+        role="tab"
+        id={`result-tab-${i}`}
+        aria-controls={`result-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+      >
+        <span class="results__value">{it.value}</span>
+        <span class="results__label">{it.label}</span>
+      </button>
+    ))}
+  </div>
+  <div class="results__panels">
+    {shown.map((it, i) => {
+      const d = it.page.data;
+      const status = statusOf(it.page);
+      return (
+        <article class="results__panel" id={`result-${i}`} role="tabpanel" aria-labelledby={`result-tab-${i}`}>
+          <p class="results__panel-value">{it.value}</p>
+          {status && <span class={`status ${d.status === 'live' ? 'status--live' : ''}`}>{status}</span>}
+          <h3 class="h3">{d.h1}</h3>
+          {d.summary && <p class="results__summary">{d.summary}</p>}
+          {d.miniFlow && (
+            <div class="track" data-track>
+              <span class="track__dot" aria-hidden="true"></span>
+              <ol class="track__steps">
+                {d.miniFlow.map((m) => (
+                  <li>{m}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {d.facts && (
+            <dl class="results__facts">
+              {d.facts.slice(0, 2).map((f) => (
+                <>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </>
+              ))}
+            </dl>
+          )}
+          <a class="tlink" href={d.path}>
+            {s.readCase}
+            <span class="sr-only">: {d.nav}</span>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  import { mountResults } from '../scripts/results';
+  mountResults();
+</script>

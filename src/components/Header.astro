@@ -1,8 +1,8 @@
 ---
-import type { Lang } from '../config/site';
+// Four plain links, the languages and one action. No dropdowns: each hub page lists its pages.
+import { site, type Lang } from '../config/site';
 import { t, homePath } from '../i18n/ui';
 import { pageByKey } from '../lib/pages';
-import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -12,148 +12,133 @@ interface Props {
 const { lang, path, alternates } = Astro.props;
 const s = t(lang);
 
-async function links(keys: string[]) {
-  const out: { label: string; path: string }[] = [];
-  for (const k of keys) {
-    const p = await pageByKey(k, lang);
-    if (p) out.push({ label: p.data.nav, path: p.data.path });
-  }
-  return out;
-}
-
-const services = await pageByKey('services', lang);
-const jobs = await pageByKey('solutions', lang);
-const industries = await pageByKey('industries', lang);
-const cases = await pageByKey('case-studies', lang);
+const pathOf = async (key: string) => (await pageByKey(key, lang))?.data.path;
+const services = await pathOf('services');
+const jobs = await pathOf('solutions');
+const industries = await pathOf('industries');
+const cases = await pathOf('case-studies');
+const how = await pathOf('how-we-work');
 const about = await pageByKey('about', lang);
-const how = await pageByKey('how-we-work', lang);
-const contact = await pageByKey('contact', lang);
+const contact = (await pathOf('contact')) ?? homePath[lang];
 
-// One Services menu, grouped by what the visitor is looking for. Industries is a plain list.
-type Section = { title?: string; hub?: string; items: { label: string; path: string }[] };
-const groups: { label: string; hub?: typeof services; sections: Section[] }[] = [
-  {
-    label: s.navServices,
-    hub: services,
-    sections: [
-      {
-        title: s.navJobs,
-        hub: jobs?.data.path,
-        items: await links(['freight-dispatcher', 'order-intake', 'invoice-checker', 'station-back-office', 'customer-success']),
-      },
-      { title: s.navCustom, items: await links(['decision-automation', 'digital-worker']) },
-      { title: s.navTeam, items: await links(['claude-code']) },
-    ],
-  },
-  {
-    label: s.navIndustries,
-    hub: industries,
-    sections: [{ items: await links(['freight-forwarding', 'transport-companies', 'fuel-stations']) }],
-  },
-];
+const under = (...roots: (string | undefined)[]) => roots.some((r) => r && path.startsWith(r));
+const main = [
+  { label: s.navServices, path: services, on: under(services, jobs) },
+  { label: s.navIndustries, path: industries, on: under(industries) },
+  { label: s.navCases, path: cases, on: under(cases) },
+  { label: s.navHow, path: how, on: under(how) },
+].filter((l): l is { label: string; path: string; on: boolean } => Boolean(l.path));
 
-const isIn = (p?: string) => (p ? (p === homePath[lang] ? path === p : path.startsWith(p)) : false);
-const otherLangs = alternates.filter((a) => a.lang !== lang);
-const contactPath = contact?.data.path ?? homePath[lang];
+// Every language, the current one marked. A page without a translation links to that language's home.
+const langs = site.languages.map((l) => ({
+  lang: l,
+  short: t(l).short,
+  name: t(l).langName,
+  path: alternates.find((a) => a.lang === l)?.path ?? homePath[l],
+  current: l === lang,
+}));
 ---
 
-<header class="site-header">
+<header class="site-header" data-header>
   <nav class="nav" aria-label="Main">
-    <a class="nav__logo" href={homePath[lang]}><img src="/assets/elev8x-logo.svg" alt="Elev8x" width="96" height="34" /></a>
+    <a class="nav__logo" href={homePath[lang]}>
+      <img src="/assets/elev8x-logo-light.svg" alt="Elev8x" width="100" height="45" />
+    </a>
 
     <ul class="nav__links">
-      {groups.map((g) => (
-        <li class="nav__item">
-          <a class="nav__link" href={g.hub?.data.path} aria-current={isIn(g.hub?.data.path) ? 'true' : undefined}>
-            {g.label}
-            <Icon name="caret" class="nav__caret" />
-          </a>
-          {g.sections.length > 1 ? (
-            <div class="nav__menu nav__menu--groups">
-              {g.sections.map((sec) => (
-                <div class="nav__group">
-                  <p class="nav__group-title">{sec.hub ? <a href={sec.hub}>{sec.title}</a> : sec.title}</p>
-                  <ul>
-                    {sec.items.map((i) => (
-                      <li>
-                        <a href={i.path} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <ul class="nav__menu">
-              {g.sections[0].items.map((i) => (
-                <li>
-                  <a href={i.path} aria-current={path === i.path ? 'page' : undefined}>{i.label}</a>
-                </li>
-              ))}
-            </ul>
-          )}
+      {main.map((l) => (
+        <li>
+          <a href={l.path} aria-current={l.on ? (path === l.path ? 'page' : 'true') : undefined}>{l.label}</a>
         </li>
       ))}
-      {cases && (
-        <li class="nav__item">
-          <a class="nav__link" href={cases.data.path} aria-current={isIn(cases.data.path) ? 'true' : undefined}>{s.navCases}</a>
-        </li>
-      )}
-      {how && (
-        <li class="nav__item">
-          <a class="nav__link" href={how.data.path} aria-current={isIn(how.data.path) ? 'true' : undefined}>{s.navHow}</a>
-        </li>
-      )}
-      {about && (
-        <li class="nav__item">
-          <a class="nav__link" href={about.data.path} aria-current={isIn(about.data.path) ? 'true' : undefined}>{s.navAbout}</a>
-        </li>
-      )}
     </ul>
 
     <div class="nav__actions">
-      <ul class="lang-switch" aria-label={s.languages}>
-        {otherLangs.map((a) => (
+      <ul class="langs" aria-label={s.languages}>
+        {langs.map((l) => (
           <li>
-            <a href={a.path} hreflang={a.lang} lang={a.lang}>
-              <span aria-hidden="true">{t(a.lang).short}</span>
-              <span class="sr-only">{t(a.lang).langName}</span>
-            </a>
+            {l.current ? (
+              <span aria-current="true" title={l.name}>{l.short}</span>
+            ) : (
+              <a href={l.path} hreflang={l.lang} lang={l.lang} title={l.name}>
+                <span aria-hidden="true">{l.short}</span>
+                <span class="sr-only">{l.name}</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>
-      <a class="btn btn--primary btn--sm btn--cta" href={contactPath}>{s.bookCall}</a>
-      <details class="nav-mobile">
-        <summary>{s.menu}</summary>
-        <div class="nav-mobile__panel">
-          {groups.map((g) => (
-            <div class="nav-mobile__group">
-              <p class="eyebrow"><a href={g.hub?.data.path}>{g.label}</a></p>
-              {g.sections.map((sec) => (
-                <Fragment>
-                  {sec.title && <p class="nav-mobile__sub">{sec.hub ? <a href={sec.hub}>{sec.title}</a> : sec.title}</p>}
-                  <ul>
-                    {sec.items.map((i) => (
-                      <li><a href={i.path}>{i.label}</a></li>
-                    ))}
-                  </ul>
-                </Fragment>
-              ))}
-            </div>
-          ))}
-          <div class="nav-mobile__group">
-            <ul>
-              {cases && <li><a href={cases.data.path}>{s.navCases}</a></li>}
-              {how && <li><a href={how.data.path}>{s.navHow}</a></li>}
-              {about && <li><a href={about.data.path}>{s.navAbout}</a></li>}
-              {otherLangs.map((a) => (
-                <li><a href={a.path} hreflang={a.lang} lang={a.lang}>{t(a.lang).langName}</a></li>
+      <a class="btn btn--lamp btn--sm" href={contact}>{s.bookCall}</a>
+
+      <details class="menu" data-menu>
+        <summary><span class="menu__bars" aria-hidden="true"></span>{s.menu}</summary>
+        <div class="menu__panel">
+          <ul class="menu__list">
+            {main.map((l, i) => (
+              <li style={`--i:${i}`}>
+                <a href={l.path} aria-current={l.on ? 'true' : undefined}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+          <ul class="menu__sub">
+            {about && <li><a href={about.data.path}>{about.data.nav}</a></li>}
+            <li><a href={contact}>{s.navContact}</a></li>
+          </ul>
+          <div class="menu__foot">
+            <ul class="langs" aria-label={s.languages}>
+              {langs.map((l) => (
+                <li>
+                  {l.current ? (
+                    <span aria-current="true">{l.name}</span>
+                  ) : (
+                    <a href={l.path} hreflang={l.lang} lang={l.lang}>{l.name}</a>
+                  )}
+                </li>
               ))}
             </ul>
+            <a class="btn btn--lamp" href={contact}>{s.bookCheck}</a>
           </div>
-          <a class="btn btn--primary" href={contactPath}>{s.bookCheck}</a>
         </div>
       </details>
     </div>
   </nav>
 </header>
+
+<script>
+  // The header stays in place (the menu is always one click away) and turns solid once the page
+  // scrolls. The mobile menu locks the page behind it.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+  if (menu) {
+    const sync = () => document.documentElement.classList.toggle('menu-open', menu.open);
+    menu.addEventListener('toggle', sync);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    // Closing on a wider screen (rotate, resize) must not leave the page locked.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) menu.open = false;
+    });
+  }
+</script>

@@ -1,0 +1,45 @@
+---
+// The process as a timeline: a line down the middle that fills as you scroll, and each step
+// lights up when the line reaches it (src/scripts/timeline.ts). Without JavaScript, or for people
+// who prefer less motion, every step is shown lit.
+interface Step {
+  time?: string;
+  title: string;
+  text?: string;
+  bullets?: string[];
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<div class="timeline" data-timeline>
+  <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
+  <ol class="timeline__list">
+    {steps.map((st, i) => (
+      <li class="timeline__step" data-step>
+        <div class="timeline__head">
+          <h3 class="h3">{st.title}</h3>
+          {st.time && <p class="timeline__time">{st.time}</p>}
+        </div>
+        <div class="timeline__num" aria-hidden="true">{i + 1}.</div>
+        <div class="timeline__body">
+          {st.text && <p>{st.text}</p>}
+          {st.bullets?.length && (
+            <ul>
+              {st.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import { mountTimelines } from '../scripts/timeline';
+  mountTimelines();
+</script>

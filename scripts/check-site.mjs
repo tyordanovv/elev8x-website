@@ -47,6 +47,8 @@ const pages = new Map();
 for (const file of files) {
   const url = urlOf(file);
   const html = readFileSync(file, 'utf8');
+  // Redirect pages for moved URLs (astro.config.mjs) only forward; they are not pages to check.
+  if (/<meta\s+http-equiv="refresh"/i.test(html)) continue;
   const root = parse(html, { comment: false });
   const is404 = url === '/404.html';
   const err = (m) => errors.push(`${url}: ${m}`);

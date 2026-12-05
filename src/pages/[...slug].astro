@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import HomePage from '../components/HomePage.astro';
 import DetailPage from '../components/DetailPage.astro';
-import { allPages, alternates, breadcrumbs, absolute, type Page } from '../lib/pages';
+import ServicesPage from '../components/ServicesPage.astro';
+import HowWeWorkPage from '../components/HowWeWorkPage.astro';
+import { allPages, alternates, breadcrumbs, absolute, childrenOf, type Page } from '../lib/pages';
 import { pageSchema } from '../lib/schema';
 
 export async function getStaticPaths() {
@@ -22,7 +24,8 @@ const alts = await alternates(page);
 const crumbs = await breadcrumbs(page);
 // The contact page is shared on social media as the automation check: own preview image.
 const ogImagePath = d.key === 'contact' ? `/og/contact-${d.lang}.png` : `/og/${d.lang}.png`;
-const schema = pageSchema(page, crumbs, absolute(ogImagePath));
+const listed = d.type === 'hub' ? (await childrenOf(page)).map((k) => ({ name: k.data.nav, path: k.data.path })) : [];
+const schema = pageSchema(page, crumbs, absolute(ogImagePath), listed);
 ---
 
 <Base
@@ -36,5 +39,13 @@ const schema = pageSchema(page, crumbs, absolute(ogImagePath));
   ogType={d.type === 'case' ? 'article' : 'website'}
   ogImagePath={ogImagePath}
 >
-  {d.type === 'home' ? <HomePage page={page} /> : <DetailPage page={page} crumbs={crumbs} />}
+  {d.type === 'home' ? (
+    <HomePage page={page} />
+  ) : d.key === 'services' && d.services ? (
+    <ServicesPage page={page} crumbs={crumbs} />
+  ) : d.key === 'how-we-work' && d.how ? (
+    <HowWeWorkPage page={page} crumbs={crumbs} />
+  ) : (
+    <DetailPage page={page} crumbs={crumbs} />
+  )}
 </Base>

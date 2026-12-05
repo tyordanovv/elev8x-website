@@ -1,0 +1,155 @@
+---
+// Services: three services that build on each other, then what every one includes.
+import { t } from '../i18n/ui';
+import { pageByKey, pagesByKeys, type Page } from '../lib/pages';
+import PageHead from './PageHead.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+
+interface Props {
+  page: Page;
+  crumbs: { name: string; path: string }[];
+}
+const { page, crumbs } = Astro.props;
+const d = page.data;
+const sv = d.services;
+const lang = d.lang;
+const s = t(lang);
+
+type Step = { key: string; text: string; listTitle?: string; list?: string[]; proof?: { value: string; label: string }; jobs?: string[] };
+const steps = await Promise.all(
+  (sv.steps as Step[]).map(async (st, i) => ({
+    ...st,
+    kicker: s.ladder[i],
+    page: await pageByKey(st.key, lang),
+    jobs: st.jobs ? await pagesByKeys(st.jobs, lang) : [],
+  })),
+);
+const team = await pageByKey(sv.team, lang);
+// "Built with a freight forwarder · from 2 h to 17 min" → "Built with a freight forwarder"
+const short = (p: Page) => (p.data.badge ?? '').split(' · ')[0];
+---
+
+<PageHead lang={lang} crumbs={crumbs} h1={d.h1} lead={d.lead} />
+
+<section class="section section--ruled" aria-labelledby="services-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="services-title">{sv.title}</h2>
+      <p class="head__text">{sv.text}</p>
+    </div>
+    <ol class="service-steps">
+      {steps.map((st, i) =>
+        st.page ? (
+          <li class="service">
+            <p class="service__step">
+              <b>{i + 1}</b>
+              {st.kicker}
+            </p>
+            <div class="service__main">
+              <h3 class="h3">{st.page.data.nav}</h3>
+              <p>{st.text}</p>
+              <a class="tlink" href={st.page.data.path}>
+                {s.viewPage}
+                <span class="sr-only">: {st.page.data.nav}</span>
+              </a>
+            </div>
+            <div class="service__side">
+              {st.proof && (
+                <div>
+                  <p class="service__proof">{st.proof.value}</p>
+                  <p class="muted" style="margin-top:8px;font-size:15px">{st.proof.label}</p>
+                </div>
+              )}
+              {st.list && (
+                <div>
+                  <p class="block-title">{st.listTitle}</p>
+                  <ul class="service__list">
+                    {st.list.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {st.jobs.length > 0 && (
+                <div>
+                  <p class="block-title">{s.jobsDone}</p>
+                  <ul class="service__list">
+                    {st.jobs.map((j) => (
+                      <li>
+                        <a href={j.data.path}>
+                          {j.data.nav}
+                          <span>{short(j)}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </li>
+        ) : null,
+      )}
+    </ol>
+  </div>
+</section>
+
+{team && (
+  <section class="section section--flush" aria-labelledby="team-title">
+    <div class="container">
+      <div class="band">
+        <div>
+          <p class="block-title">{s.forTeam}</p>
+          <h2 class="h3" id="team-title">{team.data.h1}</h2>
+          <p>{team.data.lead}</p>
+        </div>
+        <div class="band__side">
+          {team.data.miniFlow && (
+            <p class="mini-flow">
+              {team.data.miniFlow.map((m, i) => (
+                <>
+                  {i > 0 && <i aria-hidden="true">→</i>}
+                  <span class={i === team.data.miniFlow!.length - 1 ? 'is-done' : undefined}>{m}</span>
+                </>
+              ))}
+            </p>
+          )}
+          <a class="btn btn--ghost" href={team.data.path}>{team.data.nav}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="section section--ruled" aria-labelledby="included-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="included-title">{sv.includedTitle}</h2>
+    </div>
+    <ul class="included">
+      {sv.included.map((x: { title: string; text: string }) => (
+        <li>
+          <strong>{x.title}</strong>
+          {x.text}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--ruled" aria-labelledby="start-title">
+  <div class="container split">
+    <div>
+      <h2 class="h2" id="start-title">{sv.startTitle}</h2>
+      <p class="lead" style="margin-top:28px">{sv.startText}</p>
+    </div>
+    <figure class="promise-fig">
+      <blockquote class="promise">{sv.promise}</blockquote>
+      <figcaption class="promise-by">{sv.promiseBy}</figcaption>
+    </figure>
+  </div>
+</section>
+
+{d.faq?.length && <Faq lang={lang} items={d.faq} />}
+
+<Cta lang={lang} />

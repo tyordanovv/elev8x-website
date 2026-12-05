@@ -1,0 +1,82 @@
+---
+// How we work: the process as the page's centrepiece, then the price, what we need and the data.
+import { t } from '../i18n/ui';
+import type { Page } from '../lib/pages';
+import PageHead from './PageHead.astro';
+import ProcessTimeline from './ProcessTimeline.astro';
+import Faq from './Faq.astro';
+import Cta from './Cta.astro';
+
+interface Props {
+  page: Page;
+  crumbs: { name: string; path: string }[];
+}
+const { page, crumbs } = Astro.props;
+const d = page.data;
+const hw = d.how;
+const lang = d.lang;
+const s = t(lang);
+const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
+---
+
+<PageHead lang={lang} crumbs={crumbs} h1={d.h1} lead={d.lead} />
+
+<section class="section section--ruled" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="steps-title">{hw.title}</h2>
+      <p class="head__text">{hw.text}</p>
+    </div>
+    <ProcessTimeline steps={hw.steps} />
+  </div>
+</section>
+
+<section class="section section--ruled" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2" id="pricing-title">{hw.pricingTitle}</h2>
+      <p class="head__text">{hw.pricingText}</p>
+    </div>
+    <div class="pricing">
+      {hw.pricing.map((p: { when: string; name: string; text: string }) => (
+        <div>
+          <p class="pricing__when">{p.when}</p>
+          <h3 class="h3">{p.name}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+    <figure class="promise-fig promise-fig--wide">
+      <blockquote class="promise">{hw.promise}</blockquote>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--ruled" aria-labelledby="needs-title">
+  <div class="container split split--even">
+    <div>
+      <h2 class="h2" id="needs-title">{hw.needsTitle}</h2>
+      <ul class="rows" style="margin-top:36px">
+        {hw.needs.map((n: { title: string; text: string }) => (
+          <li>
+            <strong>{n.title}</strong>
+            <span>{n.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 class="h2" id="hosting-title">{hw.hostingTitle}</h2>
+      <p class="lead" style="margin-top:28px">{hw.hostingText}</p>
+      <ul class="checks">
+        {hw.hostingFacts.map((f: string) => (
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={check} /><span>{f}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{d.faq?.length && <Faq lang={lang} items={d.faq} />}
+
+<Cta lang={lang} />

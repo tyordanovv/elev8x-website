@@ -142,8 +142,7 @@
   justify-self: end;
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--muted-2);
 }
 .ck__track {
@@ -272,8 +271,7 @@
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 .ck-path__icon {
   display: grid;
@@ -676,8 +674,7 @@
   margin: 0;
   font-family: var(--mono);
   font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--amber);
 }
 .ck-res__name {
@@ -766,8 +763,7 @@
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--muted-2);
 }
 .ck-stats {
@@ -973,8 +969,7 @@
 .ck-proof__eyebrow {
   font-family: var(--mono);
   font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--muted-2);
 }
 .ck-proof__title {

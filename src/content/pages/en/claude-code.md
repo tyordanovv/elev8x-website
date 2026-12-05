@@ -2,7 +2,7 @@
 lang: en
 key: claude-code
 type: role
-path: /solutions/claude-code/
+path: /services/claude-code/
 parent: services
 order: 6
 title: "Claude Code setup for companies and teams | Elev8x"

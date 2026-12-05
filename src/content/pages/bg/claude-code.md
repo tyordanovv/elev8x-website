@@ -2,7 +2,7 @@
 lang: bg
 key: claude-code
 type: role
-path: /bg/resheniya/claude-code/
+path: /bg/uslugi/claude-code/
 parent: services
 order: 6
 title: "Внедряване на Claude Code за фирми и екипи | Elev8x"
