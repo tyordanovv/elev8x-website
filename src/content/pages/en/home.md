@@ -3,8 +3,8 @@ lang: en
 key: home
 type: home
 path: /
-title: "Automating freight, order and back-office work | Elev8x"
-description: "Elev8x automates routine work in logistics and back offices: freight enquiries, orders, invoices and station paperwork, with a digital worker that reports to you."
+title: "AI automation and agents for routine business work | Elev8x"
+description: "Elev8x takes routine decisions and back-office work off your team, with AI agents and a digital worker. For logistics, retail, car dealers and software teams."
 nav: "Home"
 h1: "We take the routine work off your team."
 faq:
@@ -32,11 +32,15 @@ home:
   heroAlt: "Emails, documents and invoices come in, Elev8x takes care of them, and they leave done"
   builtFor:
     label: "We work with"
+    and: "and"
     items:
-      - { label: "Freight forwarders", key: "freight-forwarding" }
-      - { label: "Transport companies", key: "transport-companies" }
-      - { label: "Fuel-station groups", key: "fuel-stations" }
-      - { label: "Industrial shipping teams" }
+      - { label: "freight forwarders", key: "freight-forwarding" }
+      - { label: "transport companies", key: "transport-companies" }
+      - { label: "fuel-station groups", key: "fuel-stations" }
+      - { label: "car dealers", key: "autolensio" }
+      - { label: "back offices in any industry", key: "solutions" }
+      - { label: "development teams", key: "claude-code" }
+      - { label: "teams running AI agents", key: "ai-agent-security" }
   results:
     title: "Results for our clients, measured in hours."
     lead: "Every project starts with a baseline, so the result is measured, not estimated."

@@ -77,10 +77,8 @@ const said = voices(lang);
 </section>
 
 <div class="workwith" role="region" aria-label={h.builtFor.label}>
-  <ul class="container workwith__inner">
-    <li class="workwith__label">{h.builtFor.label}</li>
-    {builtFor.map((b) => <li>{b.path ? <a href={b.path}>{b.label}</a> : <span>{b.label}</span>}</li>)}
-  </ul>
+  {/* One sentence: "We work with A, B, C and D." Each kind of client links to its proof. */}
+  <p class="container workwith__line"><span class="workwith__label">{h.builtFor.label}</span>{' '}{builtFor.map((b, i) => (<>{i > 0 && (i === builtFor.length - 1 ? ` ${h.builtFor.and} ` : ', ')}{b.path ? <a href={b.path}>{b.label}</a> : <span class="workwith__item">{b.label}</span>}</>))}.</p>
 </div>
 
 <section class="section" id="results" aria-labelledby="results-title">

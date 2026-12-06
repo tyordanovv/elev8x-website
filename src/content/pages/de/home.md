@@ -3,8 +3,8 @@ lang: de
 key: home
 type: home
 path: /de/
-title: "Frachtanfragen, Aufträge und Backoffice automatisiert | Elev8x"
-description: "Elev8x automatisiert Routinearbeit in Logistik und Backoffice: Frachtanfragen, Aufträge, Rechnungen und Tankstellenbelege, mit einem digitalen Mitarbeiter."
+title: "KI-Automatisierung und Agenten für Routinearbeit | Elev8x"
+description: "Elev8x übernimmt Routineentscheidungen und Backoffice-Arbeit, mit KI-Agenten und einem digitalen Mitarbeiter. Für Logistik, Handel, Autohäuser und Softwareteams."
 nav: "Start"
 h1: "Wir nehmen Ihrem Team die Routinearbeit ab."
 faq:
@@ -32,11 +32,15 @@ home:
   heroAlt: "E-Mails, Dokumente und Rechnungen kommen herein, Elev8x kümmert sich darum, und sie gehen erledigt hinaus"
   builtFor:
     label: "Wir arbeiten für"
+    and: "und"
     items:
       - { label: "Speditionen", key: "freight-forwarding" }
       - { label: "Transportunternehmen", key: "transport-companies" }
       - { label: "Tankstellenbetreiber", key: "fuel-stations" }
-      - { label: "Versandabteilungen der Industrie" }
+      - { label: "Autohäuser", key: "autolensio" }
+      - { label: "Backoffices jeder Branche", key: "solutions" }
+      - { label: "Entwicklungsteams", key: "claude-code" }
+      - { label: "Teams mit KI-Agenten", key: "ai-agent-security" }
   results:
     title: "Ergebnisse für unsere Kunden, gemessen in Stunden."
     lead: "Jedes Projekt beginnt mit einer Ausgangsmessung, damit das Ergebnis gemessen und nicht geschätzt wird."
