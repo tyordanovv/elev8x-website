@@ -23,8 +23,6 @@ const contact = await href('contact', lang);
 const casesHub = await href('case-studies', lang);
 const how = await href('how-we-work', lang);
 const about = await href('about', lang);
-const claude = await pageByKey('claude-code', lang);
-const audit = await pageByKey('ai-agent-security', lang);
 
 const pathOf = async (key?: string) => (key ? (await pageByKey(key, lang))?.data.path : undefined);
 const builtFor = await Promise.all(h.builtFor.items.map(async (b: { label: string; key?: string }) => ({ ...b, path: await pathOf(b.key) })));
@@ -35,7 +33,7 @@ const steps = await Promise.all(
     path: await pathOf(c.key),
   })),
 );
-// "Fixed price for the build. A monthly fee for running it. Hosted in the EU." → three facts
+// "Works with your existing systems. Results measured in hours. Hosted in the EU." → three facts
 const facts: string[] = h.tagline.split(/(?<=\.)\s+/).map((f: string) => f.replace(/\.$/, ''));
 const cases = await pagesByKeys(
   h.results.items.map((r: { case: string }) => r.case),
@@ -47,6 +45,11 @@ const results = h.results.items.map((r: { value: string; label: string; case: st
   page: cases.find((c) => c.data.key === r.case),
 }));
 const check = '<path d="M5 12.5l4.5 4.5L19 7.5" />';
+// Services for teams that build with AI: each card is a service page of its own.
+type AiCard = { key: string; label: string; points: string[] };
+const aiCards = (
+  await Promise.all(((h.ai?.cards ?? []) as AiCard[]).map(async (c) => ({ ...c, page: await pageByKey(c.key, lang) })))
+).filter((c): c is AiCard & { page: Page } => Boolean(c.page));
 const members = team(lang);
 const said = voices(lang);
 ---
@@ -107,15 +110,34 @@ const said = voices(lang);
         </li>
       ))}
     </ol>
-    {(claude || audit) && (
-      <p class="also">
-        <span>{s.alsoLine}</span>
-        {claude && <a class="tlink" href={claude.data.path}>{claude.data.nav}</a>}
-        {audit && <a class="tlink" href={audit.data.path}>{audit.data.nav}</a>}
-      </p>
-    )}
   </div>
 </section>
+
+{aiCards.length > 0 && (
+  <section class="section section--ruled" id="ai" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="ai-title">{h.ai.title}</h2>
+        <p class="head__text">{h.ai.lead}</p>
+      </div>
+      <ul class="ai-cards">
+        {aiCards.map((c) => (
+          <li class="ai-card">
+            <p class="ai-card__for">{c.label}</p>
+            <h3 class="h3">{c.page.data.nav}</h3>
+            {c.page.data.summary && <p class="ai-card__text">{c.page.data.summary}</p>}
+            <ul class="ai-card__points">
+              {c.points.map((pt) => (
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={check} />{pt}</li>
+              ))}
+            </ul>
+            <a class="tlink" href={c.page.data.path}>{s.viewPage}<span class="sr-only">: {c.page.data.nav}</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
 
 {said.length > 0 && <Voices lang={lang} items={said} />}
 

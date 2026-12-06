@@ -27,7 +27,7 @@ facts:
   - { label: "Für", value: "Chatbots, interne Agenten, agentische Workflows, MCP-Server und RAG-Suche" }
   - { label: "Frameworks", value: "OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications, MITRE ATLAS" }
   - { label: "Testumgebung", value: "Auf einer Staging-Kopie oder in Produktion innerhalb vereinbarter Grenzen" }
-  - { label: "Preis", value: "Festpreis nach einem kurzen Scoping-Gespräch" }
+  - { label: "Preis", value: "Vereinbart nach einem kurzen Scoping-Gespräch" }
 process:
   title: "So läuft das Audit ab"
   text: "Jeder Test läuft mit Ihrer schriftlichen Freigabe, in einem vorab vereinbarten Umfang und Zeitfenster."
@@ -53,5 +53,7 @@ faq:
   - q: "Hilft das beim EU AI Act?"
     a: "Gilt Ihr KI-System nach dem AI Act als hochriskant, muss es gegen Angriffe wie Datenvergiftung, manipulierte Eingaben und Verletzungen der Vertraulichkeit geschützt sein. Unser Bericht dokumentiert, was getestet und was behoben wurde, und kann Ihnen als Nachweis dienen."
   - q: "Was kostet das?"
-    a: "Einen Festpreis, den wir nach einem kurzen Scoping-Gespräch vereinbaren. Er hängt davon ab, wie viele Agenten, Werkzeuge und Kanäle im Umfang sind."
+    a: "Das hängt davon ab, wie viele Agenten, Werkzeuge und Kanäle im Umfang sind. Den Preis vereinbaren wir nach einem kurzen Scoping-Gespräch."
+  - q: "Können Sie beheben, was Sie finden?"
+    a: "Ja, wenn Sie möchten. Wir härten das Harness um Ihren Agenten: Werkzeugrechte, Freigabeschritte, Eingabeprüfungen und Protokollierung. Danach testen wir erneut."
 ---

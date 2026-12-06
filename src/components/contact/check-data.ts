@@ -462,7 +462,7 @@ const en: CheckCopy = {
     next: [
       'We go through your answers.',
       'Within one working day, you get concrete ideas by email.',
-      'If one fits, we map it together in a free 30-minute call and give you a fixed price.',
+      'If one fits, we map it together in a free 30-minute call and tell you what it would take.',
     ],
     tip: 'Tip: add {email} to your contacts so our reply doesn’t end up in spam.',
     shareTitle: 'Know someone buried in admin work?',
@@ -693,7 +693,7 @@ const de: CheckCopy = {
     next: [
       'Wir gehen Ihre Antworten durch.',
       'Innerhalb eines Werktags erhalten Sie konkrete Ideen per E-Mail.',
-      'Passt eine davon, erfassen wir sie gemeinsam in einem kostenlosen 30-minütigen Gespräch, und Sie erhalten einen Festpreis.',
+      'Passt eine davon, erfassen wir sie gemeinsam in einem kostenlosen 30-minütigen Gespräch und sagen Ihnen, was dafür nötig wäre.',
     ],
     tip: 'Tipp: Speichern Sie {email} in Ihren Kontakten, damit unsere Antwort nicht im Spam landet.',
     shareTitle: 'Kennen Sie jemanden, der in Verwaltungsarbeit versinkt?',
@@ -924,7 +924,7 @@ const bg: CheckCopy = {
     next: [
       'Преглеждаме отговорите ви.',
       'До един работен ден получавате конкретни идеи по имейл.',
-      'Ако някоя пасне, я описваме заедно в безплатен 30-минутен разговор и получавате фиксирана цена.',
+      'Ако някоя пасне, я описваме заедно в безплатен 30-минутен разговор и ви казваме какво ще е нужно.',
     ],
     tip: 'Съвет: добавете {email} към контактите си, за да не попадне отговорът ни в спам.',
     shareTitle: 'Познавате ли някого, който се дави в административна работа?',

@@ -947,15 +947,80 @@ html.menu-open .site-header::before {
 .stairs__step:hover .tlink {
   text-decoration-color: var(--lamp);
 }
-.also {
+/* Home: services for teams that build with AI, ruled like the stairs above them */
+.ai-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ai-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 18px;
-  margin-top: 0;
-  padding-top: 26px;
-  border-top: 1px solid var(--rule);
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px clamp(20px, 2.4vw, 36px) 34px;
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.ai-card:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.ai-card:hover {
+  border-top-color: var(--lamp);
+  background: linear-gradient(var(--raise), transparent 70%);
+}
+.ai-card__for {
+  font-size: 14.5px;
+  color: var(--fg-3);
+}
+.ai-card__text {
+  max-width: 52ch;
   color: var(--fg-2);
+  font-size: 16px;
+}
+.ai-card__points {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.ai-card__points li {
+  display: flex;
+  gap: 12px;
+  font-size: 15.5px;
+  color: var(--fg);
+}
+.ai-card__points svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ai-card .tlink {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.ai-card:hover .tlink {
+  text-decoration-color: var(--lamp);
+}
+@media (max-width: 760px) {
+  .ai-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-card,
+  .ai-card:first-child {
+    padding-inline: 0;
+    border-left: 0;
+  }
 }
 @media (max-width: 900px) {
   .stairs {
@@ -2199,6 +2264,12 @@ html.menu-open .site-header::before {
   letter-spacing: var(--track-l);
   color: var(--lamp);
 }
+.service__for {
+  margin: 0;
+  font: 500 clamp(19px, 1.7vw, 22px)/1.25 var(--display);
+  letter-spacing: var(--track-m);
+  color: var(--fg-2);
+}
 .service__main {
   display: grid;
   gap: 18px;
@@ -2367,34 +2438,6 @@ html.menu-open .site-header::before {
   background: #fff;
   border-color: transparent;
   box-shadow: 0 40px 90px -40px rgba(249, 161, 27, 0.25);
-}
-
-/* Services page: the two services that stand on their own */
-.extras {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.extra {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  padding: clamp(28px, 3.6vw, 48px);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: #0f0e0d;
-}
-.extra > p:not(.block-title):not(.mini-flow) {
-  color: var(--fg-2);
-}
-.extra .btn {
-  margin-top: auto;
-}
-@media (max-width: 860px) {
-  .extras {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* How we work page */
