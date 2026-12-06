@@ -798,31 +798,41 @@ html.menu-open .site-header::before {
   }
 }
 
-/* Who we work with: one ruled line under the hero */
+/* Who we work with: one sentence under the hero, each kind of client a link */
 .workwith {
   border-block: 1px solid var(--rule);
 }
-.workwith__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px clamp(24px, 3.4vw, 48px);
-  padding-block: 26px;
-  margin: 0;
-  list-style: none;
+.workwith__line {
+  padding-block: clamp(40px, 4.6vw, 64px);
+  font: 500 clamp(23px, 2.55vw, 36px)/1.32 var(--display);
+  letter-spacing: var(--track-m);
+  color: var(--fg-3);
+  text-wrap: balance;
 }
 .workwith__label {
-  font-size: 14px;
-  color: var(--fg-3);
-}
-.workwith__inner a,
-.workwith__inner span {
-  font: 500 17px/1.3 var(--display);
   color: var(--fg-2);
-  text-decoration: none;
 }
-.workwith__inner a:hover {
+.workwith__line a,
+.workwith__item {
   color: var(--fg);
+}
+.workwith__line a {
+  text-decoration: underline;
+  text-decoration-color: rgba(249, 161, 27, 0.5);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.workwith__line a:hover {
+  color: var(--lamp);
+  text-decoration-color: var(--lamp);
+}
+@media (min-width: 640px) {
+  /* Keep each kind of client on one line; phones are too narrow for that */
+  .workwith__line a,
+  .workwith__item {
+    white-space: nowrap;
+  }
 }
 
 /* Results: a board of measured numbers, one row per client */
