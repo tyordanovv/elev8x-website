@@ -17,13 +17,13 @@ faq:
   - q: "Was passiert mit meinen Antworten?"
     a: "Der Check wird in Ihrem Browser berechnet. Wir erhalten Ihre Antworten erst, wenn Sie das Formular absenden, und nutzen sie nur, um Ihnen zu antworten. Kein Newsletter, keine Werbung."
   - q: "Muss ich ein Gespräch buchen?"
-    a: "Nein. Den Plan erhalten Sie per E-Mail. Passt eine Idee, erfassen wir sie in einem kostenlosen 30-minütigen Gespräch und nennen Ihnen einen Festpreis, oder sagen Ihnen ehrlich, dass es sich nicht lohnen würde."
+    a: "Nein. Den Plan erhalten Sie per E-Mail. Passt eine Idee, erfassen wir sie in einem kostenlosen 30-minütigen Gespräch und sagen Ihnen, was dafür nötig wäre, oder ehrlich, dass es sich nicht lohnen würde."
 ---
 
 ## So geht es weiter
 
 1. **Wir lesen Ihre Antworten oder Ihre Nachricht.** Ein Mensch, kein Bot.
 2. **Innerhalb eines Werktags** erhalten Sie eine Antwort per E-Mail, mit konkreten Ideen.
-3. **Ein kostenloses 30-minütiges Gespräch**, wenn eine Idee passt: Wir erfassen den Prozess und nennen Ihnen einen Festpreis für die Automatisierung, oder sagen Ihnen ehrlich, falls sie sich nicht lohnen würde.
+3. **Ein kostenloses 30-minütiges Gespräch**, wenn eine Idee passt: Wir erfassen den Prozess und sagen Ihnen, was die Automatisierung braucht, oder ehrlich, falls sie sich nicht lohnen würde.
 
 Unsere Projekte liegen vor allem im DACH-Raum und im übrigen Europa.

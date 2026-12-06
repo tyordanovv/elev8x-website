@@ -25,7 +25,7 @@ caseKey: "autolensio"
 related: ["autolensio", "decision-automation", "customer-success", "how-we-work"]
 faq:
   - q: "Kaufen wir den digitalen Mitarbeiter als Software?"
-    a: "Nein. Wir richten ihn in jedem Elev8x-Projekt ein und betreuen ihn gegen eine Monatsgebühr, zusammen mit laufenden Verbesserungen."
+    a: "Nein. Wir richten ihn in jedem Elev8x-Projekt ein und betreuen ihn, zusammen mit laufenden Verbesserungen."
   - q: "Wer bekommt die Meldungen?"
     a: "Die Person, die für die jeweilige Entscheidung verantwortlich ist, mit dem nötigen Kontext. Führungskräfte erhalten den Tagesbericht und die Wochenzusammenfassung."
   - q: "Kann er auch Werkzeuge überwachen, die nicht von Elev8x stammen?"
@@ -42,6 +42,8 @@ faq:
 ## Er steuert auch KI-Agenten
 
 Bei [Autolensio](/de/referenzen/autolensio/), unserer eigenen Datenplattform für Autohändler, steuert der digitale Mitarbeiter den ganzen Weg vom Feedback bis zum Release. Nach einem Kundengespräch entwirft die KI Aufgaben und Fehlermeldungen, die der Customer Manager annimmt oder anpasst. Der digitale Mitarbeiter übernimmt freigegebene Aufgaben, die die Kriterien erfüllen, ein Entwickler-Agent schreibt den Fix, ein QA-Agent testet ihn, und die Änderung wird ausgerollt. Menschen entscheiden, was gebaut wird, und die Agenten erledigen die Routine.
+
+Jeder Agent läuft in einem Harness, das wir für Ihre Umgebung bauen: Er bekommt nur die Werkzeuge und Daten, die seine Aufgabe braucht, kritische Aktionen warten auf eine Freigabe, und jeder Schritt wird protokolliert.
 
 ## Was er überwacht
 

@@ -25,7 +25,7 @@ caseKey: "autolensio"
 related: ["autolensio", "decision-automation", "customer-success", "how-we-work"]
 faq:
   - q: "Do we buy the digital worker as software?"
-    a: "No. We set it up as part of every Elev8x project and look after it for a monthly fee, together with ongoing improvements."
+    a: "No. We set it up as part of every Elev8x project and look after it, together with ongoing improvements."
   - q: "Who gets the alerts?"
     a: "The person responsible for that decision, with the context attached. Managers get the daily report and the weekly summary."
   - q: "Can it watch tools you didn’t build?"
@@ -42,6 +42,8 @@ faq:
 ## It coordinates AI agents too
 
 On [Autolensio](/case-studies/autolensio/), our own data platform for car dealers, the digital worker runs the whole path from feedback to release. After a customer call, AI drafts tasks and defects that the customer manager accepts or adjusts. The digital worker picks up approved tasks that meet the criteria, a developer agent writes the fix, a QA agent tests it, and the change is deployed. People decide what gets built, and the agents do the routine work.
+
+Each agent runs inside a harness we build for your setup: it gets only the tools and data its task needs, critical actions wait for approval, and every step is logged.
 
 ## What it watches
 

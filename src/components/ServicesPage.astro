@@ -1,5 +1,6 @@
 ---
-// Services: three services that build on each other, then what every one includes.
+// Services: three automation services that build on each other, then the services
+// for teams that build with AI, then what every automation includes.
 import { t } from '../i18n/ui';
 import { pageByKey, pagesByKeys, type Page } from '../lib/pages';
 import PageHead from './PageHead.astro';
@@ -25,12 +26,11 @@ const steps = await Promise.all(
     jobs: st.jobs ? await pagesByKeys(st.jobs, lang) : [],
   })),
 );
-// Services that stand on their own, next to the three that build on each other.
-const extras = (
-  await Promise.all(
-    ((sv.more?.items ?? []) as { key: string; label: string }[]).map(async (it) => ({ label: it.label, page: await pageByKey(it.key, lang) })),
-  )
-).filter((x): x is { label: string; page: Page } => Boolean(x.page));
+// Services for teams that build with AI. They stand on their own, so no step numbers.
+type AiItem = { key: string; label: string; text: string; listTitle?: string; list?: string[] };
+const aiItems = (
+  await Promise.all(((sv.ai?.items ?? []) as AiItem[]).map(async (it) => ({ ...it, page: await pageByKey(it.key, lang) })))
+).filter((x): x is AiItem & { page: Page } => Boolean(x.page));
 // "Built with a freight forwarder · from 2 h to 17 min" → "Built with a freight forwarder"
 const short = (p: Page) => (p.data.badge ?? '').split(' · ')[0];
 ---
@@ -99,6 +99,54 @@ const short = (p: Page) => (p.data.badge ?? '').split(' · ')[0];
   </div>
 </section>
 
+{aiItems.length > 0 && (
+  <section class="section section--ruled" id="ai" aria-labelledby="ai-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="ai-title">{sv.ai.title}</h2>
+        <p class="head__text">{sv.ai.text}</p>
+      </div>
+      <ul class="service-steps">
+        {aiItems.map((it) => (
+          <li class="service">
+            <p class="service__for">{it.label}</p>
+            <div class="service__main">
+              <h3 class="h3">{it.page.data.nav}</h3>
+              <p>{it.text}</p>
+              {it.page.data.miniFlow && (
+                <p class="mini-flow">
+                  {it.page.data.miniFlow.map((m, i) => (
+                    <>
+                      {i > 0 && <i aria-hidden="true">→</i>}
+                      <span class={i === it.page.data.miniFlow!.length - 1 ? 'is-done' : undefined}>{m}</span>
+                    </>
+                  ))}
+                </p>
+              )}
+              <a class="tlink" href={it.page.data.path}>
+                {s.viewPage}
+                <span class="sr-only">: {it.page.data.nav}</span>
+              </a>
+            </div>
+            <div class="service__side">
+              {it.list && (
+                <div>
+                  <p class="block-title">{it.listTitle}</p>
+                  <ul class="service__list">
+                    {it.list.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
 <section class="section section--ruled" aria-labelledby="included-title">
   <div class="container">
     <div class="head">
@@ -114,35 +162,6 @@ const short = (p: Page) => (p.data.badge ?? '').split(' · ')[0];
     </ul>
   </div>
 </section>
-
-{extras.length > 0 && (
-  <section class="section section--ruled" aria-labelledby="more-title">
-    <div class="container">
-      <h2 class="h3" id="more-title" style="margin-bottom:28px">{sv.more.title}</h2>
-      <div class="extras">
-        {extras.map(({ label, page: x }) => (
-          <article class="extra">
-            <p class="block-title">{label}</p>
-            <h3 class="h3">{x.data.h1}</h3>
-            {x.data.summary && <p>{x.data.summary}</p>}
-            {x.data.miniFlow && (
-              <p class="mini-flow">
-                {x.data.miniFlow.map((m, i) => (
-                  <>
-                    {i > 0 && <i aria-hidden="true">→</i>}
-                    <span class={i === x.data.miniFlow!.length - 1 ? 'is-done' : undefined}>{m}</span>
-                  </>
-                ))}
-              </p>
-            )}
-            <a class="btn btn--ghost" href={x.data.path}>{x.data.nav}</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-)}
-
 
 <section class="section section--ruled" aria-labelledby="start-title">
   <div class="container split">

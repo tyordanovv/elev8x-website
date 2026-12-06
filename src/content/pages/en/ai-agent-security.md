@@ -27,7 +27,7 @@ facts:
   - { label: "For", value: "Chatbots, internal agents, agentic workflows, MCP servers and RAG search" }
   - { label: "Frameworks", value: "OWASP Top 10 for LLM Applications, OWASP Top 10 for Agentic Applications, MITRE ATLAS" }
   - { label: "Where we test", value: "On a staging copy, or in production within agreed limits" }
-  - { label: "Price", value: "Fixed, agreed after a short scoping call" }
+  - { label: "Price", value: "Agreed after a short scoping call" }
 process:
   title: "How the audit runs"
   text: "Every test runs with your written permission, in a scope and time window we agree up front."
@@ -53,5 +53,7 @@ faq:
   - q: "Does this help with the EU AI Act?"
     a: "If your AI system counts as high-risk under the AI Act, it has to be protected against attacks such as data poisoning, manipulated inputs and confidentiality breaches. Our report documents what was tested and what was fixed, which you can use as evidence."
   - q: "What does it cost?"
-    a: "A fixed price, agreed after a short scoping call. It depends on how many agents, tools and channels are in scope."
+    a: "It depends on how many agents, tools and channels are in scope, so we agree the price after a short scoping call."
+  - q: "Can you fix what you find?"
+    a: "Yes, if you want us to. We harden the harness around your agent: tool permissions, approval steps, input checks and logging. Then we test it again."
 ---

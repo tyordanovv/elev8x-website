@@ -18,15 +18,15 @@ const mark = readFileSync(resolve('public/assets/elev8x-mark.svg'), 'utf8')
 const copy = {
   en: {
     h1: 'We take the routine work off your team.',
-    facts: ['2 h → 17 min per freight enquiry', '6 h a week back for fuel stations', 'Fixed price', 'Hosted in the EU'],
+    facts: ['2 h → 17 min per freight enquiry', '6 h a week back for fuel stations', 'Free analysis', 'Hosted in the EU'],
   },
   de: {
     h1: 'Wir nehmen Ihrem Team die Routinearbeit ab.',
-    facts: ['2 h → 17 min pro Frachtanfrage', '6 h pro Woche für Tankstellen', 'Festpreis', 'Gehostet in der EU'],
+    facts: ['2 h → 17 min pro Frachtanfrage', '6 h pro Woche für Tankstellen', 'Kostenlose Analyse', 'Gehostet in der EU'],
   },
   bg: {
     h1: 'Поемаме рутинната работа на вашия екип.',
-    facts: ['2 ч → 17 мин на запитване', '6 ч седмично за бензиностанции', 'Фиксирана цена', 'Хостинг в ЕС'],
+    facts: ['2 ч → 17 мин на запитване', '6 ч седмично за бензиностанции', 'Безплатен анализ', 'Хостинг в ЕС'],
   },
 };
 

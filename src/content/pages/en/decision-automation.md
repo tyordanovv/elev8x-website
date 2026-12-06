@@ -6,7 +6,7 @@ path: /services/decision-automation/
 parent: services
 order: 1
 title: "Decision automation: everyday decisions turned into software | Elev8x"
-description: "We turn the decisions your team makes every day into software that works inside your limits. Your team only sees the exceptions. Fixed price, EU-hosted."
+description: "We turn the decisions your team makes every day into software, with AI agents where judgement is needed. Your team only sees the exceptions. EU-hosted."
 nav: "Decision automation"
 summary: "Everyday decisions turned into software, with people only for the exceptions."
 eyebrow: "Service"
@@ -29,7 +29,7 @@ faq:
   - q: "How is decision automation different from RPA?"
     a: "RPA imitates clicks. We automate the decision itself, and use screen automation only where a system has no interface."
   - q: "What if a decision needs judgment?"
-    a: "It is weighed inside limits you set. Anything outside those limits goes to a person with the context attached, so nothing is guessed."
+    a: "An AI agent weighs it inside a harness we build: it only gets the tools and data that decision needs, and works within limits you set. Anything outside those limits goes to a person with the context attached, so nothing is guessed."
   - q: "How long does a first automation take?"
     a: "The free analysis takes one to two weeks. The pilot goes live three to five weeks after that."
   - q: "Do we have to change our software?"
@@ -42,7 +42,6 @@ faq:
 - The same answer every time, whoever is on shift.
 - Your team works on exceptions and customers instead of retyping and re-checking.
 - Every decision is logged with its input, outcome and who approved it, so audits and disputes take minutes.
-- Costs stay predictable: a fixed price for the build and one monthly fee for running it.
 
 ## Decisions we automate
 
@@ -51,6 +50,10 @@ faq:
 - Quote pricing within your margins
 - Invoice approval against contract rates
 - Reconciliation of deliveries, stock and cash
+
+## AI agents where judgement is needed
+
+Some steps need more than a rule: reading a free-text request, comparing offers, drafting a reply. There an AI agent does the work, inside a harness we build for your process. The harness decides which tools and data the agent may use and which actions wait for a person, and it logs every step. The agent never acts outside your limits.
 
 ## Systems we connect to
 

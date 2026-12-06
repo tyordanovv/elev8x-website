@@ -6,7 +6,7 @@ path: /de/leistungen/prozessautomatisierung/
 parent: services
 order: 1
 title: "Prozessautomatisierung für tägliche Entscheidungen | Elev8x"
-description: "Wir machen aus den täglichen Entscheidungen Ihres Teams Software, die innerhalb Ihrer Limits arbeitet. Ihr Team sieht nur die Ausnahmen. Festpreis, EU-Hosting."
+description: "Wir machen aus den täglichen Entscheidungen Ihres Teams Software, mit KI-Agenten, wo Urteilsvermögen gefragt ist. Ihr Team sieht nur die Ausnahmen. EU-Hosting."
 nav: "Entscheidungsautomatisierung"
 summary: "Tägliche Entscheidungen als Software, Menschen nur für die Ausnahmen."
 eyebrow: "Leistung"
@@ -29,7 +29,7 @@ faq:
   - q: "Was ist der Unterschied zu RPA?"
     a: "RPA ahmt Klicks nach. Wir automatisieren die Entscheidung selbst und nutzen Bildschirmautomatisierung nur dort, wo ein System keine Schnittstelle hat."
   - q: "Was, wenn eine Entscheidung Urteilsvermögen braucht?"
-    a: "Sie wird innerhalb der Grenzen abgewogen, die Sie festlegen. Alles außerhalb davon geht mit dem Kontext an einen Menschen, damit nichts geraten wird."
+    a: "Ein KI-Agent wägt sie in einem Harness ab, das wir bauen: Er bekommt nur die Werkzeuge und Daten, die diese Entscheidung braucht, und arbeitet innerhalb der Grenzen, die Sie festlegen. Alles außerhalb davon geht mit dem Kontext an einen Menschen, damit nichts geraten wird."
   - q: "Wie lange dauert die erste Automatisierung?"
     a: "Die kostenlose Analyse dauert ein bis zwei Wochen. Der Pilot geht drei bis fünf Wochen danach live."
   - q: "Müssen wir unsere Software wechseln?"
@@ -42,7 +42,6 @@ faq:
 - Jedes Mal dasselbe Ergebnis, egal wer gerade Schicht hat.
 - Ihr Team arbeitet an Ausnahmen und Kunden statt an Abtippen und Nachprüfen.
 - Jede Entscheidung wird mit Input, Ergebnis und Freigabe protokolliert. Prüfungen und Reklamationen dauern Minuten.
-- Planbare Kosten: ein Festpreis für den Aufbau und eine Monatsgebühr für den Betrieb.
 
 ## Entscheidungen, die wir automatisieren
 
@@ -51,6 +50,10 @@ faq:
 - Angebotskalkulation innerhalb Ihrer Margen
 - Rechnungsfreigabe gegen Vertragspreise
 - Abgleich von Lieferungen, Beständen und Kasse
+
+## KI-Agenten, wo Urteilsvermögen gefragt ist
+
+Manche Schritte brauchen mehr als eine Regel: eine Anfrage in freiem Text lesen, Angebote vergleichen, eine Antwort entwerfen. Dort übernimmt ein KI-Agent, in einem Harness, das wir für Ihren Prozess bauen. Das Harness legt fest, welche Werkzeuge und Daten der Agent nutzen darf und welche Aktionen auf einen Menschen warten, und es protokolliert jeden Schritt. Der Agent handelt nie außerhalb Ihrer Limits.
 
 ## Systeme, mit denen wir arbeiten
 
