@@ -38,9 +38,10 @@ export const site = {
   // Where "Book a call" buttons lead. Empty = the contact page offers email only.
   bookingUrl: '', // e.g. a Cal.com or Microsoft Bookings link with an EU DPA
 
-  // Web3Forms access key for the contact page forms (public by design, it only lets the
-  // form send to our inbox). Empty = the forms open the visitor's email app, pre-filled.
-  formAccessKey: '',
+  // Formspree form ID for the contact page forms (the part after formspree.io/f/). Public by
+  // design: it only lets the form send to the inbox set in Formspree. Empty = the forms open
+  // the visitor's email app, pre-filled.
+  formspreeId: '',
 
   // Cookieless analytics, loaded for every visitor (no consent needed). Empty = not loaded.
   cloudflareAnalyticsToken: 'aecc995f70844e518de4a29653f15eee',

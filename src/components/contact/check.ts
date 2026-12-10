@@ -10,7 +10,7 @@ interface Data {
   lang: 'en' | 'de' | 'bg';
   htmlLang: string;
   email: string;
-  formKey: string;
+  formId: string;
   pageUrl: string;
   shareUrl: string;
   questions: Step[];
@@ -36,7 +36,7 @@ interface Answers {
 }
 
 const STORE = 'elev8x-check';
-const ENDPOINT = 'https://api.web3forms.com/submit';
+const ENDPOINT = 'https://formspree.io/f/';
 const LANG_NAME = { en: 'English', de: 'German', bg: 'Bulgarian' };
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
@@ -656,14 +656,16 @@ export function initCheck(root: HTMLElement) {
       btn.disabled = true;
       btn.textContent = L.sending;
       try {
-        if (D.formKey) {
-          const res = await fetch(ENDPOINT, {
+        if (D.formId) {
+          // Formspree reads _subject for the email subject and _replyto for the reply address.
+          const { subject, replyto, from_name: _from, ...fields } = p;
+          const res = await fetch(ENDPOINT + D.formId, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ access_key: D.formKey, ...p }),
+            body: JSON.stringify({ _subject: subject, _replyto: replyto, ...fields }),
           });
           const body = await res.json().catch(() => ({}));
-          if (!res.ok || body.success === false) throw new Error(body.message || String(res.status));
+          if (!res.ok || body.ok === false) throw new Error(body.errors?.[0]?.message || String(res.status));
           sent(kind, name);
         } else {
           // No form service configured: open the visitor's email app with everything filled in.
