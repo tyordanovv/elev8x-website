@@ -3,6 +3,7 @@ import type { Lang } from '../../config/site';
 import type { Edge } from '../../lib/diagram';
 import Dg from './Dg.astro';
 import I from './DgIcon.astro';
+import Logo from '../Logo.astro';
 import { money } from './fmt';
 
 interface Props {
@@ -108,7 +109,7 @@ const edges: Edge[] = [
     <p class="dg-msg">
       {T.msg[0]}<mark class="dg-hl">{T.msg[1]}</mark>{T.msg[2]}<mark class="dg-hl">{T.msg[3]}</mark>{T.msg[4]}<mark class="dg-hl">{T.msg[5]}</mark>{T.msg[6]}
     </p>
-    <p class="dg-foot">{T.channels}</p>
+    <p class="dg-foot dg-logos"><Logo id="gmail" size={14} /><Logo id="outlook" size={14} />{T.channels}</p>
   </div>
 
   <div class="dg-stack n-car" data-n="car">

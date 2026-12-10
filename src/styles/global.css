@@ -835,6 +835,74 @@ html.menu-open .site-header::before {
   }
 }
 
+/* Home: logos of the tools we connect to */
+.tools {
+  border-bottom: 1px solid var(--rule);
+  padding-block: clamp(40px, 4.6vw, 64px);
+}
+.tools__title {
+  margin: 0 0 24px;
+  font: 500 15px/1.4 var(--sans);
+  letter-spacing: 0;
+  color: var(--fg-2);
+}
+.tools__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .tools__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1040px) {
+  .tools__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.tools__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--raise);
+  font: 500 15px/1.2 var(--sans);
+  color: var(--fg);
+}
+.tools__item .logo {
+  flex: none;
+  color: var(--fg);
+}
+.tools__more {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--fg-3);
+}
+
+/* A brand logo inside a "Works with" chip or a diagram */
+.logo {
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+}
+.chip__logos {
+  display: inline-flex;
+  gap: 4px;
+  margin-right: 8px;
+  vertical-align: -3px;
+}
+.dg-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Results: a board of measured numbers, one row per client */
 .board {
   margin: 0;

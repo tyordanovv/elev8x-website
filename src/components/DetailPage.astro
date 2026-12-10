@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+import { logosForChip } from '../lib/logos';
 import { render } from 'astro:content';
 import { site, missingLegalFields, legalFor } from '../config/site';
 import { t } from '../i18n/ui';
@@ -118,7 +120,15 @@ const quote = d.type === 'case' ? voices(lang, d.key) : [];
       {d.worksWith && (
         <p class="works">
           <span class="works__label">{s.worksWith}</span>
-          {d.worksWith.map((w) => <span class="chip">{w}</span>)}
+          {d.worksWith.map((w) => {
+            const ids = logosForChip(w);
+            return (
+              <span class="chip">
+                {ids.length > 0 && <span class="chip__logos">{ids.map((id) => <Logo id={id} size={16} decorative />)}</span>}
+                {w}
+              </span>
+            );
+          })}
         </p>
       )}
     </div>

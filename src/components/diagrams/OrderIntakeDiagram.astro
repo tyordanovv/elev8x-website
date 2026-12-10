@@ -3,6 +3,7 @@ import type { Lang } from '../../config/site';
 import type { Edge } from '../../lib/diagram';
 import Dg from './Dg.astro';
 import I from './DgIcon.astro';
+import Logo from '../Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -74,7 +75,16 @@ const edges: Edge[] = [
     <p class="dg-label">{T.inLabel}</p>
     <div class="dg-chips dg-chips--3">
       {T.ins.map((t, i) => (
-        <div class="dg-chip dg-chip--icon" data-n={`i${i + 1}`}><I name={icons[i]} /><span>{t}</span></div>
+        <div class="dg-chip dg-chip--icon" data-n={`i${i + 1}`}>
+          {i === 0 ? (
+            <span class="dg-logos"><Logo id="gmail" size={16} /><Logo id="outlook" size={16} /></span>
+          ) : i === 2 ? (
+            <Logo id="excel" size={16} />
+          ) : (
+            <I name={icons[i]} />
+          )}
+          <span>{t}</span>
+        </div>
       ))}
     </div>
   </div>

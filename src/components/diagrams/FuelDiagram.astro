@@ -3,6 +3,7 @@ import type { Lang } from '../../config/site';
 import type { Edge } from '../../lib/diagram';
 import Dg from './Dg.astro';
 import I from './DgIcon.astro';
+import Logo from '../Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -139,7 +140,7 @@ const sites = [1, 2];
     </p>
     <p class="dg-sub">{T.dwSub}</p>
     <p class="dg-replaces">
-      <span>{T.replaces}</span><s class="dg-strike">{T.excel}</s><s class="dg-strike">{T.imports}</s>
+      <span>{T.replaces}</span><s class="dg-strike dg-logos"><Logo id="excel" size={14} decorative />{T.excel}</s><s class="dg-strike">{T.imports}</s>
     </p>
     <ul class="dg-list dg-list--rule">
       <li><I name="doc" />{T.reads}</li>

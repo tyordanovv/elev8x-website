@@ -3,6 +3,7 @@ import type { Lang } from '../../config/site';
 import type { Edge } from '../../lib/diagram';
 import Dg from './Dg.astro';
 import I from './DgIcon.astro';
+import Logo from '../Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -61,6 +62,8 @@ const T = {
 }[lang];
 
 const icons = ['file', 'book', 'frame', 'plug'] as const;
+// Brand logos replace the line icons where the source is a named tool.
+const brand = [null, 'confluence', 'figma', 'mcp'] as const;
 const edges: Edge[] = [
   ...icons.map((_, i) => ({ from: `s${i + 1}`, to: 'hub', only: 'wide' as const, dot: i % 2 === 0 })),
   { from: 'srcs', to: 'built', only: 'narrow' },
@@ -75,7 +78,7 @@ const edges: Edge[] = [
     <p class="dg-label">{T.srcLabel}</p>
     <div class="dg-chips">
       {T.sources.map((t, i) => (
-        <div class="dg-chip dg-chip--icon" data-n={`s${i + 1}`}><I name={icons[i]} /><span>{t}</span></div>
+        <div class="dg-chip dg-chip--icon" data-n={`s${i + 1}`}>{brand[i] ? <Logo id={brand[i]!} size={16} decorative /> : <I name={icons[i]} />}<span>{t}</span></div>
       ))}
     </div>
   </div>
@@ -91,7 +94,7 @@ const edges: Edge[] = [
 
   <div class="dg-card dg-card--hero n-hub" data-n="hub">
     <p class="dg-head">
-      <span class="dg-title dg-title--lg dg-title--icon"><I name="terminal" size={20} />Claude Code</span>
+      <span class="dg-title dg-title--lg dg-title--icon"><Logo id="claude" size={20} decorative />Claude Code</span>
       <span class="dg-tag dg-tag--blue">{T.mode}</span>
     </p>
     <p class="dg-sub">{T.hubText}</p>

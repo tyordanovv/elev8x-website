@@ -7,6 +7,9 @@ import HeroParticles from './HeroParticles.astro';
 import ProcessTimeline from './ProcessTimeline.astro';
 import ResultsTabs from './ResultsTabs.astro';
 import Voices from './Voices.astro';
+import Logo from './Logo.astro';
+import { logos } from '../data/logos';
+import { homeTools } from '../lib/logos';
 import { team } from '../data/team';
 import { voices } from '../data/testimonials';
 
@@ -80,6 +83,18 @@ const said = voices(lang);
   {/* One sentence: "We work with A, B, C and D." Each kind of client links to its proof. */}
   <p class="container workwith__line"><span class="workwith__label">{h.builtFor.label}</span>{' '}{builtFor.map((b, i) => (<>{i > 0 && (i === builtFor.length - 1 ? ` ${h.builtFor.and} ` : ', ')}{b.path ? <a href={b.path}>{b.label}</a> : <span class="workwith__item">{b.label}</span>}</>))}.</p>
 </div>
+
+<section class="tools" aria-labelledby="tools-title">
+  <div class="container">
+    <h2 class="tools__title" id="tools-title">{s.toolsTitle}</h2>
+    <ul class="tools__list">
+      {homeTools.map((id) => (
+        <li class="tools__item"><Logo id={id} size={30} decorative /><span>{logos[id].name}</span></li>
+      ))}
+    </ul>
+    <p class="tools__more">{s.toolsMore}</p>
+  </div>
+</section>
 
 <section class="section" id="results" aria-labelledby="results-title">
   <div class="container">
