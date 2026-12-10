@@ -5,7 +5,7 @@
 export const site = {
   name: 'Elev8x',
   url: 'https://elev8x.eu',
-  email: 'info@elev8x.eu',
+  email: 'contact@elev8x.eu',
 
   // Legal details for the Imprint (E-Commerce Directive, Art. 5), as entered in the
   // Commercial Register (ЕИК 207553468). The company is registered in Cyrillic; the

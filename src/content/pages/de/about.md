@@ -26,4 +26,4 @@ Unser eigenes Produkt [Autolensio](/de/referenzen/autolensio/), eine Datenplattf
 
 ## Unternehmensangaben
 
-Die rechtlichen Angaben finden Sie im [Impressum](/de/impressum/). Schreiben Sie uns an [info@elev8x.eu](mailto:info@elev8x.eu).
+Die rechtlichen Angaben finden Sie im [Impressum](/de/impressum/). Schreiben Sie uns an [contact@elev8x.eu](mailto:contact@elev8x.eu).

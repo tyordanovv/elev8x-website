@@ -14,7 +14,7 @@ updated: 2026-12-10
 
 ## Controller
 
-The controller for this website is the company named in our [Imprint](/imprint/). You can reach us at [info@elev8x.eu](mailto:info@elev8x.eu).
+The controller for this website is the company named in our [Imprint](/imprint/). You can reach us at [contact@elev8x.eu](mailto:contact@elev8x.eu).
 
 ## Hosting
 
@@ -46,7 +46,7 @@ When you write to us by email, we process your name, email address and the conte
 
 ## Your rights
 
-You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interest (Art. 21). To use these rights, write to [info@elev8x.eu](mailto:info@elev8x.eu).
+You have the right to access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interest (Art. 21). To use these rights, write to [contact@elev8x.eu](mailto:contact@elev8x.eu).
 
 You also have the right to lodge a complaint with a supervisory authority, for example the Bulgarian Commission for Personal Data Protection or the authority in your country of residence.
 

@@ -14,7 +14,7 @@ updated: 2026-12-10
 
 ## Verantwortlicher
 
-Verantwortlich für diese Website ist das im [Impressum](/de/impressum/) genannte Unternehmen. Sie erreichen uns unter [info@elev8x.eu](mailto:info@elev8x.eu).
+Verantwortlich für diese Website ist das im [Impressum](/de/impressum/) genannte Unternehmen. Sie erreichen uns unter [contact@elev8x.eu](mailto:contact@elev8x.eu).
 
 ## Hosting
 
@@ -46,7 +46,7 @@ Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihren Namen, Ihre E-Mail-Adre
 
 ## Ihre Rechte
 
-Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreiben Sie dazu an [info@elev8x.eu](mailto:info@elev8x.eu).
+Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreiben Sie dazu an [contact@elev8x.eu](mailto:contact@elev8x.eu).
 
 Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, zum Beispiel bei der bulgarischen Kommission für den Schutz personenbezogener Daten oder bei der Behörde in Ihrem Wohnsitzland.
 
