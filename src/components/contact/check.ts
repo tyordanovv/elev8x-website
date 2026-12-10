@@ -682,6 +682,11 @@ export function initCheck(root: HTMLElement) {
   });
 
   function sent(kind: Kind, name: string, mailText?: string) {
+    // Analytics event (sent only if the visitor accepted analytics cookies).
+    (window as unknown as { elxTrack?: (n: string, p?: Record<string, unknown>) => void }).elxTrack?.(
+      'generate_lead',
+      { form_type: kind, method: mailText ? 'email_app' : 'form', page_path: location.pathname },
+    );
     const first = name.split(/\s+/)[0] || name;
     $('[data-ck-sent-title]').textContent = fill(mailText ? C.sent.mailTitle : C.sent.leadTitle, { name: first });
     $('[data-ck-sent-text]').textContent = mailText ? C.sent.mailText : kind === 'lead' ? C.sent.leadText : C.sent.msgText;

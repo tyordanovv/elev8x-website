@@ -25,7 +25,7 @@ Shared interface text (menu, buttons, footer) is in `src/i18n/ui.ts`. Company fa
 ## Before the first deploy
 
 1. Fill the `TODO` fields in `src/config/site.ts` (legal name, address, ЕИК, managing director). `npm run check:site` fails while they are empty.
-2. Optional: set `bookingUrl`, `cloudflareAnalyticsToken`, `sameAs` profiles, and `showSlavi` once Slavi approves his profile.
+2. Optional: set `bookingUrl`, `sameAs` profiles, and `showSlavi` once Slavi approves his profile.
 3. In GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
 ## Deploy
@@ -35,3 +35,10 @@ Every push to `main` runs `.github/workflows/deploy.yml`: build, checks, deploy 
 ## Other scripts
 
 - `npm run og` renders the social preview images in `public/og/` with headless Chrome. Run it after changing the homepage headline.
+
+## Analytics and cookies
+
+- **Cloudflare Web Analytics** (`cloudflareAnalyticsToken` in `src/config/site.ts`) is cookieless and loads for every visitor.
+- **Google Analytics 4** (`googleAnalyticsId`) and **Microsoft Clarity** (`clarityId`) set cookies. They load only after the visitor accepts "Analytics" in the cookie banner (`src/components/Consent.astro`, built on vanilla-cookieconsent). The banner and the footer's "Cookie settings" link appear only when one of these IDs is set.
+- Events (sent only with consent): `generate_lead` when a contact form is sent, `email_click`, `phone_click`, `booking_click` and `cta_click`. To send your own, call `window.elxTrack('name', { ... })`.
+- In GA4, mark `generate_lead` as a key event (Admin → Events).

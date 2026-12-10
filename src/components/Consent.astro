@@ -1,0 +1,254 @@
+---
+// Cookie banner (vanilla-cookieconsent, MIT) and analytics that need consent.
+// Google Analytics 4 and Microsoft Clarity are not loaded at all until the visitor accepts
+// "Analytics". Cloudflare Web Analytics is cookieless and is loaded in Base.astro for everyone.
+// Click tracking (email links, booking links, buttons) and form events go through window.elxTrack.
+import { site, type Lang } from '../config/site';
+import { href } from '../lib/pages';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const needsConsent = Boolean(site.googleAnalyticsId || site.clarityId);
+const privacy = await href('privacy', lang);
+
+const text = {
+  en: {
+    title: 'Cookies and analytics',
+    desc: `We would like to use analytics cookies (Google Analytics, Microsoft Clarity) to see which pages help visitors and where the site gets in the way. They are only set if you agree. <a href="${privacy}">Privacy policy</a>`,
+    accept: 'Accept all',
+    reject: 'Reject all',
+    settings: 'Settings',
+    prefTitle: 'Cookie settings',
+    save: 'Save settings',
+    close: 'Close',
+    necTitle: 'Necessary',
+    necDesc: 'Stores your choice in this banner. Always on.',
+    anaTitle: 'Analytics',
+    anaDesc:
+      'Google Analytics counts visits, pages and enquiries. Microsoft Clarity shows anonymised heatmaps and session replays, so we can see where pages are unclear. Both set cookies and are run by US companies.',
+    moreTitle: 'More information',
+    moreDesc: `You can change your choice at any time with "Cookie settings" in the footer. Details are in our <a href="${privacy}">privacy policy</a>.`,
+  },
+  de: {
+    title: 'Cookies und Statistik',
+    desc: `Wir würden gern Statistik-Cookies (Google Analytics, Microsoft Clarity) nutzen, um zu sehen, welche Seiten weiterhelfen und wo die Website im Weg steht. Sie werden nur mit Ihrer Zustimmung gesetzt. <a href="${privacy}">Datenschutzerklärung</a>`,
+    accept: 'Alle akzeptieren',
+    reject: 'Alle ablehnen',
+    settings: 'Einstellungen',
+    prefTitle: 'Cookie-Einstellungen',
+    save: 'Auswahl speichern',
+    close: 'Schließen',
+    necTitle: 'Notwendig',
+    necDesc: 'Speichert Ihre Auswahl in diesem Banner. Immer aktiv.',
+    anaTitle: 'Statistik',
+    anaDesc:
+      'Google Analytics zählt Besuche, Seitenaufrufe und Anfragen. Microsoft Clarity zeigt anonymisierte Heatmaps und Sitzungsaufzeichnungen, damit wir sehen, wo Seiten unklar sind. Beide setzen Cookies und werden von US-Unternehmen betrieben.',
+    moreTitle: 'Weitere Informationen',
+    moreDesc: `Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern. Details finden Sie in unserer <a href="${privacy}">Datenschutzerklärung</a>.`,
+  },
+  bg: {
+    title: 'Бисквитки и статистика',
+    desc: `Бихме искали да използваме бисквитки за статистика (Google Analytics, Microsoft Clarity), за да видим кои страници помагат на посетителите и къде сайтът пречи. Поставят се само с ваше съгласие. <a href="${privacy}">Политика за поверителност</a>`,
+    accept: 'Приемам всички',
+    reject: 'Отказвам всички',
+    settings: 'Настройки',
+    prefTitle: 'Настройки на бисквитките',
+    save: 'Запазване',
+    close: 'Затваряне',
+    necTitle: 'Задължителни',
+    necDesc: 'Запазват избора ви в този банер. Винаги активни.',
+    anaTitle: 'Статистика',
+    anaDesc:
+      'Google Analytics отчита посещения, страници и запитвания. Microsoft Clarity показва анонимизирани топлинни карти и записи на сесии, за да видим къде страниците са неясни. И двете поставят бисквитки и се управляват от американски компании.',
+    moreTitle: 'Повече информация',
+    moreDesc: `Можете да промените избора си по всяко време чрез „Настройки на бисквитките“ във футъра. Подробности има в <a href="${privacy}">политиката за поверителност</a>.`,
+  },
+}[lang];
+
+const config = {
+  lang,
+  ga: site.googleAnalyticsId,
+  clarity: site.clarityId,
+  text,
+};
+---
+
+<script is:inline>
+  // Queue events until analytics is loaded (or forever, if the visitor declines).
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // Google Consent Mode v2: everything denied until the visitor chooses.
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+  window.elxTrack = window.elxTrack || function (name, params) {
+    if (window.__elxAnalytics) {
+      window.gtag('event', name, params || {});
+      if (window.clarity) window.clarity('event', name);
+    }
+  };
+</script>
+
+{needsConsent && <div id="elx-consent" hidden data-config={JSON.stringify(config)} />}
+
+<script>
+  import 'vanilla-cookieconsent/dist/cookieconsent.css';
+  import * as CookieConsent from 'vanilla-cookieconsent';
+
+  type Cfg = { lang: string; ga: string; clarity: string; text: Record<string, string> };
+  type W = Window & {
+    gtag: (...a: unknown[]) => void;
+    clarity?: ((...a: unknown[]) => void) & { q?: unknown[] };
+    elxTrack: (name: string, params?: Record<string, unknown>) => void;
+    __elxAnalytics?: boolean;
+  };
+  const w = window as unknown as W;
+
+  const el = document.getElementById('elx-consent');
+  const cfg: Cfg | null = el ? JSON.parse(el.dataset.config || 'null') : null;
+
+  function loadScript(src: string) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  let loaded = false;
+  function enableAnalytics() {
+    if (!cfg) return;
+    w.__elxAnalytics = true;
+    w.gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return;
+    loaded = true;
+    if (cfg.ga) {
+      loadScript(`https://www.googletagmanager.com/gtag/js?id=${cfg.ga}`);
+      w.gtag('js', new Date());
+      w.gtag('config', cfg.ga);
+    }
+    if (cfg.clarity) {
+      w.clarity =
+        w.clarity ||
+        Object.assign((...a: unknown[]) => { (w.clarity!.q = w.clarity!.q || []).push(a); }, {});
+      loadScript(`https://www.clarity.ms/tag/${cfg.clarity}`);
+      w.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
+    }
+  }
+
+  function disableAnalytics() {
+    w.__elxAnalytics = false;
+    w.gtag('consent', 'update', { analytics_storage: 'denied' });
+    if (w.clarity) w.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
+    // Scripts that already ran stay until the next page load; their cookies are removed below
+    // by autoClear, and nothing new is sent because consent is denied.
+  }
+
+  if (cfg) {
+    const t = cfg.text;
+    CookieConsent.run({
+      guiOptions: {
+        consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true },
+        preferencesModal: { layout: 'box', equalWeightButtons: true },
+      },
+      categories: {
+        necessary: { enabled: true, readOnly: true },
+        analytics: {
+          autoClear: { cookies: [{ name: /^_ga/ }, { name: '_gid' }, { name: /^_cl/ }, { name: 'MUID' }] },
+        },
+      },
+      onConsent: () => {
+        if (CookieConsent.acceptedCategory('analytics')) enableAnalytics();
+      },
+      onChange: () => {
+        if (CookieConsent.acceptedCategory('analytics')) enableAnalytics();
+        else disableAnalytics();
+      },
+      language: {
+        default: cfg.lang,
+        translations: {
+          [cfg.lang]: {
+            consentModal: {
+              title: t.title,
+              description: t.desc,
+              acceptAllBtn: t.accept,
+              acceptNecessaryBtn: t.reject,
+              showPreferencesBtn: t.settings,
+            },
+            preferencesModal: {
+              title: t.prefTitle,
+              acceptAllBtn: t.accept,
+              acceptNecessaryBtn: t.reject,
+              savePreferencesBtn: t.save,
+              closeIconLabel: t.close,
+              sections: [
+                { title: t.necTitle, description: t.necDesc, linkedCategory: 'necessary' },
+                { title: t.anaTitle, description: t.anaDesc, linkedCategory: 'analytics' },
+                { title: t.moreTitle, description: t.moreDesc },
+              ],
+            },
+          },
+        },
+      },
+    });
+  }
+
+  // Click tracking. Events are only sent once analytics has been accepted.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a, button') as HTMLAnchorElement | HTMLButtonElement | null;
+    if (!a) return;
+    const hrefAttr = a.getAttribute('href') || '';
+    const label = (a.textContent || '').trim().slice(0, 80);
+    if (hrefAttr.startsWith('mailto:')) {
+      w.elxTrack('email_click', { link_text: label, page_path: location.pathname });
+    } else if (hrefAttr.startsWith('tel:')) {
+      w.elxTrack('phone_click', { page_path: location.pathname });
+    } else if (a.dataset.track === 'booking' || /cal\.com|bookings|calendly/i.test(hrefAttr)) {
+      w.elxTrack('booking_click', { link_url: hrefAttr, page_path: location.pathname });
+    } else if (a.classList.contains('btn')) {
+      w.elxTrack('cta_click', { link_text: label, link_url: hrefAttr, page_path: location.pathname });
+    }
+  });
+</script>
+
+<style is:global>
+  #cc-main {
+    --cc-font-family: var(--sans);
+    --cc-bg: #111;
+    --cc-primary-color: var(--paper);
+    --cc-secondary-color: var(--dust);
+    --cc-btn-primary-bg: var(--lamp);
+    --cc-btn-primary-color: #000;
+    --cc-btn-primary-border-color: var(--lamp);
+    --cc-btn-primary-hover-bg: var(--lamp-hi);
+    --cc-btn-primary-hover-color: #000;
+    --cc-btn-primary-hover-border-color: var(--lamp-hi);
+    --cc-btn-secondary-bg: transparent;
+    --cc-btn-secondary-color: var(--paper);
+    --cc-btn-secondary-border-color: var(--rule-strong);
+    --cc-btn-secondary-hover-bg: rgba(245, 242, 236, 0.08);
+    --cc-btn-secondary-hover-color: var(--paper);
+    --cc-btn-secondary-hover-border-color: var(--paper);
+    --cc-separator-border-color: var(--rule);
+    --cc-toggle-on-bg: var(--lamp);
+    --cc-toggle-off-bg: #555;
+    --cc-toggle-readonly-bg: #333;
+    --cc-cookie-category-block-bg: rgba(245, 242, 236, 0.045);
+    --cc-cookie-category-block-border: var(--rule);
+    --cc-cookie-category-block-hover-bg: rgba(245, 242, 236, 0.08);
+    --cc-cookie-category-block-hover-border: var(--rule-strong);
+    --cc-section-category-border: var(--rule);
+    --cc-overlay-bg: rgba(0, 0, 0, 0.7);
+    --cc-modal-border-radius: 16px;
+    --cc-btn-border-radius: 999px;
+    --cc-link-color: var(--lamp);
+  }
+  #cc-main .cm,
+  #cc-main .pm {
+    border: 1px solid var(--rule-strong);
+  }
+</style>

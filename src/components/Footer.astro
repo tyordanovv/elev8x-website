@@ -27,6 +27,7 @@ const cols = [
   { title: s.footerCompany, items: await links(['case-studies', 'how-we-work', 'about', 'contact', 'imprint', 'privacy']) },
 ];
 const year = new Date().getFullYear();
+const needsConsent = Boolean(site.googleAnalyticsId || site.clarityId);
 const legal = legalFor(lang);
 // The full address stays on the Imprint page; the footer shows the company and city.
 const holder = site.legalName ? `${site.name}, ${legal.shortName}, ${legal.city}` : site.name;
@@ -56,6 +57,7 @@ const others = site.languages
   <div class="container">
     <div class="footer__bottom">
       <span>© {year} {holder}</span>
+      {needsConsent && <button type="button" class="footer__cookies" data-cc="show-preferencesModal">{s.cookieSettings}</button>}
       <span>
         {others.map((o, i) => (
           <>
@@ -67,3 +69,17 @@ const others = site.languages
     </div>
   </div>
 </footer>
+
+<style>
+  .footer__cookies {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .footer__cookies:hover { color: var(--fg); }
+</style>

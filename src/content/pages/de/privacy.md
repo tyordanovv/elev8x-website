@@ -6,10 +6,10 @@ path: /de/datenschutz/
 parent: home
 order: 91
 title: "Datenschutzerklärung | Elev8x"
-description: "Wie Elev8x auf dieser Website personenbezogene Daten verarbeitet: Hosting, E-Mail-Anfragen, keine Cookies und kein Tracking, und Ihre Rechte nach der DSGVO."
+description: "Wie Elev8x auf dieser Website personenbezogene Daten verarbeitet: Hosting, cookielose Statistik, optionale Statistik-Cookies, E-Mail-Anfragen und Ihre Rechte."
 nav: "Datenschutz"
 h1: "Datenschutzerklärung"
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 ## Verantwortlicher
@@ -20,9 +20,24 @@ Verantwortlich für diese Website ist das im [Impressum](/de/impressum/) genannt
 
 Diese Website ist eine statische Website, die bei GitHub Pages gehostet wird, einem Dienst der GitHub, Inc. Wenn Sie eine Seite aufrufen, übermittelt Ihr Browser technische Daten wie Ihre IP-Adresse, den Browsertyp und die aufgerufene Seite. GitHub verarbeitet diese Daten, um die Website auszuliefern und abzusichern. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Einzelheiten finden Sie in der Datenschutzerklärung von GitHub.
 
-## Keine Cookies, kein Tracking
+## Cookielose Statistik (Cloudflare Web Analytics)
 
-Diese Website setzt keine Cookies und nutzt keine Tracking- oder Werbewerkzeuge. Schriftarten werden von unserer eigenen Domain geladen, es werden also keine Daten an Anbieter von Schriftarten übermittelt.
+Um Besuche zu zählen und die Ladezeit zu messen, nutzen wir Cloudflare Web Analytics, einen Dienst der Cloudflare, Inc. Der Dienst setzt keine Cookies, speichert nichts auf Ihrem Gerät und bildet keine Besucherprofile. Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Gerätetyp und Land sowie Ladezeiten. Ihre IP-Adresse wird nicht gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung unserer Website zu verstehen und sie schnell zu halten (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.
+
+## Statistik-Cookies (nur mit Ihrer Einwilligung)
+
+Wenn Sie im Cookie-Banner auf „Alle akzeptieren“ klicken oder in den Cookie-Einstellungen „Statistik“ aktivieren, laden wir zusätzlich:
+
+- **Google Analytics 4** (Google Ireland Ltd.). Es zählt Besuche, Seitenaufrufe, Klicks auf Kontaktlinks und gesendete Anfragen und setzt die Cookies `_ga` und `_ga_*` für bis zu 2 Jahre. Google protokolliert und speichert in Google Analytics 4 keine IP-Adressen.
+- **Microsoft Clarity** (Microsoft Ireland Operations Ltd.). Es zeichnet die Nutzung der Seiten (Klicks, Scrollen, Mausbewegungen) als Heatmaps und Sitzungsaufzeichnungen auf; eingegebener Text wird maskiert. Es setzt die Cookies `_clck`, `_clsk`, `CLID` und `MUID` für bis zu 1 Jahr.
+
+Keines der Werkzeuge wird für Werbung genutzt. Daten können in die USA übermittelt werden; beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Ohne Ihre Einwilligung werden diese Werkzeuge gar nicht geladen.
+
+Sie können Ihre Einwilligung jederzeit über **Cookie-Einstellungen** im Footer jeder Seite widerrufen oder ändern. Ihre Auswahl selbst wird im notwendigen Cookie `cc_cookie` für 6 Monate gespeichert.
+
+## Schriftarten
+
+Schriftarten werden von unserer eigenen Domain geladen, es werden also keine Daten an Anbieter von Schriftarten übermittelt.
 
 ## Anfragen per E-Mail
 
@@ -36,4 +51,4 @@ Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren, z
 
 ## Änderungen
 
-Wir passen diese Erklärung an, wenn sich unsere Website oder unsere Leistungen ändern. Stand: 27. November 2026.
+Wir passen diese Erklärung an, wenn sich unsere Website oder unsere Leistungen ändern. Stand: 10. Dezember 2026.

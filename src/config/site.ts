@@ -42,8 +42,13 @@ export const site = {
   // form send to our inbox). Empty = the forms open the visitor's email app, pre-filled.
   formAccessKey: '',
 
-  // Cookieless analytics. Empty = no analytics script is loaded.
-  cloudflareAnalyticsToken: '',
+  // Cookieless analytics, loaded for every visitor (no consent needed). Empty = not loaded.
+  cloudflareAnalyticsToken: 'aecc995f70844e518de4a29653f15eee',
+
+  // Analytics that set cookies. They load only after the visitor accepts "Analytics" in the
+  // cookie banner. The banner appears only when at least one of these is set.
+  googleAnalyticsId: '', // GA4 measurement ID, e.g. 'G-XXXXXXXXXX'
+  clarityId: '', // Microsoft Clarity project ID, e.g. 'abcd1234ef'
 
   // Profiles that identify the company (Organization sameAs in JSON-LD)
   sameAs: [
