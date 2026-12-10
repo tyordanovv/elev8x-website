@@ -26,14 +26,15 @@ To count visits and measure page speed, we use Cloudflare Web Analytics, a servi
 
 ## Analytics cookies (only with your consent)
 
-If you click “Accept all” in the cookie banner, or switch on “Analytics” in the cookie settings, we also load:
+If you click “Accept all” in the cookie banner, or switch on “Analytics” in the cookie settings, we also load **Google Analytics 4** (Google Ireland Ltd.). It counts visits, pages viewed, clicks on contact links and sent enquiries, and sets the cookies `_ga` and `_ga_*` for up to 2 years. Google does not log or store IP addresses in Google Analytics 4.
 
-- **Google Analytics 4** (Google Ireland Ltd.). It counts visits, pages viewed, clicks on contact links and sent enquiries, and sets the cookies `_ga` and `_ga_*` for up to 2 years. Google does not log or store IP addresses in Google Analytics 4.
-- **Microsoft Clarity** (Microsoft Ireland Operations Ltd.). It records how pages are used (clicks, scrolling, mouse movement) as heatmaps and session replays, with text you type masked. It sets the cookies `_clck`, `_clsk`, `CLID` and `MUID` for up to 1 year.
-
-Neither tool is used for advertising. Data can be transferred to the USA; both providers are certified under the EU-US Data Privacy Framework. The legal basis is your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG / Art. 4a of the Bulgarian Electronic Communications Act). Without your consent these tools are not loaded at all.
+It is not used for advertising. Data can be transferred to the USA; Google is certified under the EU-US Data Privacy Framework. The legal basis is your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG / Art. 4a of the Bulgarian Electronic Communications Act). Without your consent it is not loaded at all.
 
 You can withdraw or change your consent at any time with **Cookie settings** in the footer of every page. Your choice itself is stored in the necessary cookie `cc_cookie` for 6 months.
+
+## Language choice
+
+On your first visit to the English home page, your browser's language setting decides whether we show the German or Bulgarian version instead. If you pick a language with the language switcher, your choice is saved in your browser's local storage (`elx-lang`) so we don't switch it back. This is not sent to us or to anyone else, and you can delete it by clearing your browser's site data.
 
 ## Fonts
 

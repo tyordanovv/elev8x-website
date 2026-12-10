@@ -26,14 +26,15 @@ Um Besuche zu zählen und die Ladezeit zu messen, nutzen wir Cloudflare Web Anal
 
 ## Statistik-Cookies (nur mit Ihrer Einwilligung)
 
-Wenn Sie im Cookie-Banner auf „Alle akzeptieren“ klicken oder in den Cookie-Einstellungen „Statistik“ aktivieren, laden wir zusätzlich:
+Wenn Sie im Cookie-Banner auf „Alle akzeptieren“ klicken oder in den Cookie-Einstellungen „Statistik“ aktivieren, laden wir zusätzlich **Google Analytics 4** (Google Ireland Ltd.). Es zählt Besuche, Seitenaufrufe, Klicks auf Kontaktlinks und gesendete Anfragen und setzt die Cookies `_ga` und `_ga_*` für bis zu 2 Jahre. Google protokolliert und speichert in Google Analytics 4 keine IP-Adressen.
 
-- **Google Analytics 4** (Google Ireland Ltd.). Es zählt Besuche, Seitenaufrufe, Klicks auf Kontaktlinks und gesendete Anfragen und setzt die Cookies `_ga` und `_ga_*` für bis zu 2 Jahre. Google protokolliert und speichert in Google Analytics 4 keine IP-Adressen.
-- **Microsoft Clarity** (Microsoft Ireland Operations Ltd.). Es zeichnet die Nutzung der Seiten (Klicks, Scrollen, Mausbewegungen) als Heatmaps und Sitzungsaufzeichnungen auf; eingegebener Text wird maskiert. Es setzt die Cookies `_clck`, `_clsk`, `CLID` und `MUID` für bis zu 1 Jahr.
-
-Keines der Werkzeuge wird für Werbung genutzt. Daten können in die USA übermittelt werden; beide Anbieter sind nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Ohne Ihre Einwilligung werden diese Werkzeuge gar nicht geladen.
+Es wird nicht für Werbung genutzt. Daten können in die USA übermittelt werden; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Ohne Ihre Einwilligung wird es gar nicht geladen.
 
 Sie können Ihre Einwilligung jederzeit über **Cookie-Einstellungen** im Footer jeder Seite widerrufen oder ändern. Ihre Auswahl selbst wird im notwendigen Cookie `cc_cookie` für 6 Monate gespeichert.
+
+## Sprachauswahl
+
+Beim ersten Aufruf der englischen Startseite entscheidet die Spracheinstellung Ihres Browsers, ob wir stattdessen die deutsche oder bulgarische Version zeigen. Wählen Sie über den Sprachumschalter eine Sprache, wird Ihre Wahl im lokalen Speicher Ihres Browsers (`elx-lang`) gespeichert, damit wir nicht zurückwechseln. Diese Angabe wird weder an uns noch an Dritte übermittelt; Sie können sie löschen, indem Sie die Websitedaten in Ihrem Browser entfernen.
 
 ## Schriftarten
 

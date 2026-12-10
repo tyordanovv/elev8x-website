@@ -10,7 +10,7 @@ import openSauce500 from '@fontsource/open-sauce-sans/files/open-sauce-sans-lati
 import onestCyrillic from '@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url';
 
 import { site, type Lang } from '../config/site';
-import { t } from '../i18n/ui';
+import { t, homePath } from '../i18n/ui';
 import { absolute } from '../lib/pages';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -40,6 +40,39 @@ const xDefault = alternates.find((a) => a.lang === 'en');
 <html lang={s.htmlLang}>
   <head>
     <meta charset="utf-8" />
+    {path === homePath.en && (
+      <script is:inline>
+        // English home page only: send first-time visitors to German or Bulgarian.
+        // 1. A language picked in the switcher before (saved below) always wins.
+        // 2. Else the browser's languages: the first of de/bg/en that appears.
+        // 3. Else the region, from the device's time zone (DACH -> de, Bulgaria -> bg).
+        // Crawlers and clicks from our own pages are never redirected.
+        (function () {
+          try {
+            var ua = navigator.userAgent || '';
+            if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
+            if (document.referrer && new URL(document.referrer).host === location.host) return;
+            var to = { de: '/de/', bg: '/bg/' };
+            var lang = null;
+            try { lang = localStorage.getItem('elx-lang'); } catch (e) {}
+            if (!lang) {
+              var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+              for (var i = 0; i < langs.length && !lang; i++) {
+                var l = String(langs[i]).toLowerCase().slice(0, 2);
+                if (l === 'de' || l === 'bg') lang = l;
+                else if (l === 'en') break;
+              }
+            }
+            if (!lang) {
+              var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+              if (/^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz)$/.test(tz)) lang = 'de';
+              else if (tz === 'Europe/Sofia') lang = 'bg';
+            }
+            if (lang && to[lang]) location.replace(to[lang] + location.search + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -82,6 +115,13 @@ const xDefault = alternates.find((a) => a.lang === 'en');
     )}
   </head>
   <body>
+    <script is:inline>
+      // Remember a language picked in the switcher, so the home page does not switch it back.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[hreflang]');
+        if (a) try { localStorage.setItem('elx-lang', a.getAttribute('hreflang')); } catch (err) {}
+      });
+    </script>
     <a class="skip-link" href="#main">{s.skip}</a>
     <Header lang={lang} path={path} alternates={alternates} />
     <main id="main">

@@ -45,10 +45,9 @@ export const site = {
   // Cookieless analytics, loaded for every visitor (no consent needed). Empty = not loaded.
   cloudflareAnalyticsToken: 'aecc995f70844e518de4a29653f15eee',
 
-  // Analytics that set cookies. They load only after the visitor accepts "Analytics" in the
-  // cookie banner. The banner appears only when at least one of these is set.
-  googleAnalyticsId: '', // GA4 measurement ID, e.g. 'G-XXXXXXXXXX'
-  clarityId: '', // Microsoft Clarity project ID, e.g. 'abcd1234ef'
+  // Google Analytics 4 sets cookies, so it loads only after the visitor accepts "Analytics"
+  // in the cookie banner. The banner appears only when this is set. e.g. 'G-XXXXXXXXXX'
+  googleAnalyticsId: '',
 
   // Profiles that identify the company (Organization sameAs in JSON-LD)
   sameAs: [

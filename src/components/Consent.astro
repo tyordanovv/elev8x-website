@@ -1,6 +1,6 @@
 ---
 // Cookie banner (vanilla-cookieconsent, MIT) and analytics that need consent.
-// Google Analytics 4 and Microsoft Clarity are not loaded at all until the visitor accepts
+// Google Analytics 4 is not loaded at all until the visitor accepts
 // "Analytics". Cloudflare Web Analytics is cookieless and is loaded in Base.astro for everyone.
 // Click tracking (email links, booking links, buttons) and form events go through window.elxTrack.
 import { site, type Lang } from '../config/site';
@@ -10,13 +10,13 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const needsConsent = Boolean(site.googleAnalyticsId || site.clarityId);
+const needsConsent = Boolean(site.googleAnalyticsId);
 const privacy = await href('privacy', lang);
 
 const text = {
   en: {
     title: 'Cookies and analytics',
-    desc: `We would like to use analytics cookies (Google Analytics, Microsoft Clarity) to see which pages help visitors and where the site gets in the way. They are only set if you agree. <a href="${privacy}">Privacy policy</a>`,
+    desc: `We would like to use analytics cookies (Google Analytics) to see which pages help visitors and where the site gets in the way. They are only set if you agree. <a href="${privacy}">Privacy policy</a>`,
     accept: 'Accept all',
     reject: 'Reject all',
     settings: 'Settings',
@@ -27,13 +27,13 @@ const text = {
     necDesc: 'Stores your choice in this banner. Always on.',
     anaTitle: 'Analytics',
     anaDesc:
-      'Google Analytics counts visits, pages and enquiries. Microsoft Clarity shows anonymised heatmaps and session replays, so we can see where pages are unclear. Both set cookies and are run by US companies.',
+      'Google Analytics counts visits, pages viewed and enquiries, so we can see which pages help. It sets cookies and is run by Google, a US company.',
     moreTitle: 'More information',
     moreDesc: `You can change your choice at any time with "Cookie settings" in the footer. Details are in our <a href="${privacy}">privacy policy</a>.`,
   },
   de: {
     title: 'Cookies und Statistik',
-    desc: `Wir würden gern Statistik-Cookies (Google Analytics, Microsoft Clarity) nutzen, um zu sehen, welche Seiten weiterhelfen und wo die Website im Weg steht. Sie werden nur mit Ihrer Zustimmung gesetzt. <a href="${privacy}">Datenschutzerklärung</a>`,
+    desc: `Wir würden gern Statistik-Cookies (Google Analytics) nutzen, um zu sehen, welche Seiten weiterhelfen und wo die Website im Weg steht. Sie werden nur mit Ihrer Zustimmung gesetzt. <a href="${privacy}">Datenschutzerklärung</a>`,
     accept: 'Alle akzeptieren',
     reject: 'Alle ablehnen',
     settings: 'Einstellungen',
@@ -44,13 +44,13 @@ const text = {
     necDesc: 'Speichert Ihre Auswahl in diesem Banner. Immer aktiv.',
     anaTitle: 'Statistik',
     anaDesc:
-      'Google Analytics zählt Besuche, Seitenaufrufe und Anfragen. Microsoft Clarity zeigt anonymisierte Heatmaps und Sitzungsaufzeichnungen, damit wir sehen, wo Seiten unklar sind. Beide setzen Cookies und werden von US-Unternehmen betrieben.',
+      'Google Analytics zählt Besuche, Seitenaufrufe und Anfragen, damit wir sehen, welche Seiten weiterhelfen. Es setzt Cookies und wird von Google, einem US-Unternehmen, betrieben.',
     moreTitle: 'Weitere Informationen',
     moreDesc: `Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern. Details finden Sie in unserer <a href="${privacy}">Datenschutzerklärung</a>.`,
   },
   bg: {
     title: 'Бисквитки и статистика',
-    desc: `Бихме искали да използваме бисквитки за статистика (Google Analytics, Microsoft Clarity), за да видим кои страници помагат на посетителите и къде сайтът пречи. Поставят се само с ваше съгласие. <a href="${privacy}">Политика за поверителност</a>`,
+    desc: `Бихме искали да използваме бисквитки за статистика (Google Analytics), за да видим кои страници помагат на посетителите и къде сайтът пречи. Поставят се само с ваше съгласие. <a href="${privacy}">Политика за поверителност</a>`,
     accept: 'Приемам всички',
     reject: 'Отказвам всички',
     settings: 'Настройки',
@@ -61,7 +61,7 @@ const text = {
     necDesc: 'Запазват избора ви в този банер. Винаги активни.',
     anaTitle: 'Статистика',
     anaDesc:
-      'Google Analytics отчита посещения, страници и запитвания. Microsoft Clarity показва анонимизирани топлинни карти и записи на сесии, за да видим къде страниците са неясни. И двете поставят бисквитки и се управляват от американски компании.',
+      'Google Analytics отчита посещения, разгледани страници и запитвания, за да видим кои страници помагат. Поставя бисквитки и се управлява от Google, американска компания.',
     moreTitle: 'Повече информация',
     moreDesc: `Можете да промените избора си по всяко време чрез „Настройки на бисквитките“ във футъра. Подробности има в <a href="${privacy}">политиката за поверителност</a>.`,
   },
@@ -70,7 +70,6 @@ const text = {
 const config = {
   lang,
   ga: site.googleAnalyticsId,
-  clarity: site.clarityId,
   text,
 };
 ---
@@ -89,7 +88,6 @@ const config = {
   window.elxTrack = window.elxTrack || function (name, params) {
     if (window.__elxAnalytics) {
       window.gtag('event', name, params || {});
-      if (window.clarity) window.clarity('event', name);
     }
   };
 </script>
@@ -100,10 +98,9 @@ const config = {
   import 'vanilla-cookieconsent/dist/cookieconsent.css';
   import * as CookieConsent from 'vanilla-cookieconsent';
 
-  type Cfg = { lang: string; ga: string; clarity: string; text: Record<string, string> };
+  type Cfg = { lang: string; ga: string; text: Record<string, string> };
   type W = Window & {
     gtag: (...a: unknown[]) => void;
-    clarity?: ((...a: unknown[]) => void) & { q?: unknown[] };
     elxTrack: (name: string, params?: Record<string, unknown>) => void;
     __elxAnalytics?: boolean;
   };
@@ -131,19 +128,11 @@ const config = {
       w.gtag('js', new Date());
       w.gtag('config', cfg.ga);
     }
-    if (cfg.clarity) {
-      w.clarity =
-        w.clarity ||
-        Object.assign((...a: unknown[]) => { (w.clarity!.q = w.clarity!.q || []).push(a); }, {});
-      loadScript(`https://www.clarity.ms/tag/${cfg.clarity}`);
-      w.clarity('consentv2', { analytics_Storage: 'granted', ad_Storage: 'denied' });
-    }
   }
 
   function disableAnalytics() {
     w.__elxAnalytics = false;
     w.gtag('consent', 'update', { analytics_storage: 'denied' });
-    if (w.clarity) w.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
     // Scripts that already ran stay until the next page load; their cookies are removed below
     // by autoClear, and nothing new is sent because consent is denied.
   }
@@ -158,7 +147,7 @@ const config = {
       categories: {
         necessary: { enabled: true, readOnly: true },
         analytics: {
-          autoClear: { cookies: [{ name: /^_ga/ }, { name: '_gid' }, { name: /^_cl/ }, { name: 'MUID' }] },
+          autoClear: { cookies: [{ name: /^_ga/ }, { name: '_gid' }] },
         },
       },
       onConsent: () => {

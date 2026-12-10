@@ -27,7 +27,7 @@ const cols = [
   { title: s.footerCompany, items: await links(['case-studies', 'how-we-work', 'about', 'contact', 'imprint', 'privacy']) },
 ];
 const year = new Date().getFullYear();
-const needsConsent = Boolean(site.googleAnalyticsId || site.clarityId);
+const needsConsent = Boolean(site.googleAnalyticsId);
 const legal = legalFor(lang);
 // The full address stays on the Imprint page; the footer shows the company and city.
 const holder = site.legalName ? `${site.name}, ${legal.shortName}, ${legal.city}` : site.name;
