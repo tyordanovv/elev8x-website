@@ -26,4 +26,4 @@ Our own product, [Autolensio](/case-studies/autolensio/), a data platform for ca
 
 ## Company details
 
-Legal details are in the [Imprint](/imprint/). Write to us at [info@elev8x.eu](mailto:info@elev8x.eu).
+Legal details are in the [Imprint](/imprint/). Write to us at [contact@elev8x.eu](mailto:contact@elev8x.eu).

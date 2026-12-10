@@ -26,4 +26,4 @@ related: ["how-we-work", "case-studies", "contact"]
 
 ## Данни за компанията
 
-Правната информация е на страницата [Правна информация](/bg/pravna-informatsiya/). Пишете ни на [info@elev8x.eu](mailto:info@elev8x.eu).
+Правната информация е на страницата [Правна информация](/bg/pravna-informatsiya/). Пишете ни на [contact@elev8x.eu](mailto:contact@elev8x.eu).
